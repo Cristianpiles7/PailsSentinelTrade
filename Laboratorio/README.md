@@ -47,7 +47,7 @@ fechas dentro del periodo reservado), pero el backtest que valide un veto o un c
 ## Límite de CPU (temperatura)
 
 El 2026-12-09 las optimizaciones con los 16 agentes al 100 % llevaron la CPU a 95 °C. Desde entonces
-`mt5lab.ejecutar` limita, mientras corre el tester, la **afinidad a los hilos 0-7** (unos 4 núcleos físicos con SMT; probado 2026-12-09: ~88 °C y ~116 W, frente a ~95 °C y ~155 W repartiendo un hilo por cada uno de los 8 núcleos con `LAB_REPARTO=fisicos`) y la prioridad a "por debajo
+`mt5lab.ejecutar` limita, mientras corre el tester, la **afinidad a los hilos 0-11** (6 núcleos físicos con SMT; los hilos se toman seguidos: repartir uno por núcleo físico con `LAB_REPARTO=fisicos` calentó más). Pruebas del 2026-12-09: 16 hilos sin ajustes ~95,8 °C / 158 W; 8 hilos ~88 °C / 116 W; con Curve Optimizer -15 y límite térmico de 89 °C en BIOS, 16 hilos se quedan en ~89,8 °C / 151 W sin perder velocidad (~20 s por optimización de 162 pasadas) y la prioridad a "por debajo
 de lo normal"** de `terminal64.exe` y `metatester64.exe` de esa copia de pruebas (nunca del MT5 vivo).
 Se cambia con `--nucleos N --prioridad baja|minima|normal` en `lanzador.py trabajar` y `embudo.py`,
 o con las variables `LAB_NUCLEOS` y `LAB_PRIORIDAD`.

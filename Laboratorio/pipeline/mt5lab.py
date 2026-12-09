@@ -123,7 +123,7 @@ def escribir_ini(tester: Path, spec: dict, nombre: str) -> Path:
 # la afinidad (nº de núcleos) y la prioridad de terminal64/metatester64 de ESA copia de pruebas.
 # Configurable con variables de entorno o con limitar_cpu().
 LIMITE = {
-    "nucleos": int(os.environ.get("LAB_NUCLEOS", "8")),
+    "nucleos": int(os.environ.get("LAB_NUCLEOS", "12")),
     "prioridad": os.environ.get("LAB_PRIORIDAD", "baja"),  # baja = por debajo de lo normal, minima = inactiva
     "reparto": os.environ.get("LAB_REPARTO", "seguidos"),  # seguidos = hilos 0..n-1 (menos núcleos físicos, menos calor); fisicos = uno por núcleo
 }

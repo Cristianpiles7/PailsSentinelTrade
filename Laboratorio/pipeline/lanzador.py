@@ -221,7 +221,7 @@ def main() -> None:
     t = sub.add_parser("trabajar")
     t.add_argument("--pool", default="tester_2", help="terminales separados por comas")
     t.add_argument("--continuo", action="store_true", help="seguir esperando trabajos nuevos")
-    t.add_argument("--nucleos", type=int, default=None, help="núcleos por terminal (por defecto 8, o LAB_NUCLEOS)")
+    t.add_argument("--nucleos", type=int, default=None, help="núcleos por terminal (por defecto 12, o LAB_NUCLEOS)")
     t.add_argument("--prioridad", choices=("baja", "minima", "normal"), default=None)
     sub.add_parser("estado")
     a = ap.parse_args()

@@ -378,7 +378,7 @@ def main() -> None:
     ap.add_argument("--tester", default="tester_2")
     ap.add_argument("--sin-cortar", action="store_true",
                     help="no parar en el primer fallo (anota y sigue; nunca hace el examen si algo falló)")
-    ap.add_argument("--nucleos", type=int, default=None, help="núcleos para el tester (por defecto 8)")
+    ap.add_argument("--nucleos", type=int, default=None, help="núcleos para el tester (por defecto 12)")
     ap.add_argument("--prioridad", choices=("baja", "minima", "normal"), default=None)
     ap.add_argument("--id", help="otro id de hipótesis (p. ej. para un estudio --sin-cortar aparte)")
     a = ap.parse_args()
