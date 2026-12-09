@@ -90,6 +90,19 @@ def nombre_fichero(simbolo: str) -> str:
     return "".join(c if c.isalnum() or c in "-_." else "_" for c in simbolo)
 
 
+def leer_lista(valor: str) -> list[str]:
+    """'A,B,C' o ruta a un fichero con un símbolo por línea (# = comentario)."""
+    if not valor:
+        return []
+    ruta = Path(valor)
+    if not ruta.is_absolute():
+        ruta = (Path.cwd() / ruta) if (Path.cwd() / ruta).exists() else LAB / valor
+    if ruta.suffix.lower() == ".txt" and ruta.exists():
+        lineas = ruta.read_text(encoding="utf-8").splitlines()
+        return [x.split("#")[0].strip() for x in lineas if x.split("#")[0].strip()]
+    return [s.strip() for s in valor.split(",") if s.strip()]
+
+
 def cargar_progreso(simbolo: str) -> dict:
     ruta = DIR_PROG / f"{nombre_fichero(simbolo)}.json"
     if ruta.exists():
@@ -269,7 +282,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--terminal", type=Path, default=TERMINAL_DEF)
     ap.add_argument("--anios", type=float, default=5.0, help="años de historial (por defecto 5)")
-    ap.add_argument("--simbolos", default="", help="lista separada por comas (por defecto todos)")
+    ap.add_argument("--simbolos", default="",
+                    help="lista separada por comas o ruta a un .txt (uno por línea); por defecto todos")
+    ap.add_argument("--excluir", default="",
+                    help="igual que --simbolos, para saltarse esos (p. ej. el núcleo ya descargado)")
     ap.add_argument("--solo-m1", action="store_true")
     ap.add_argument("--solo-ticks", action="store_true")
     ap.add_argument("--umbral-hueco-horas", type=float, default=96.0,
@@ -291,8 +307,12 @@ def main() -> None:
 
     todos = mt5.symbols_get() or ()
     infos = {s.name: s for s in todos}
-    pedidos = [s.strip() for s in a.simbolos.split(",") if s.strip()]
-    nombres = pedidos or sorted(infos)
+    pedidos = leer_lista(a.simbolos)
+    excluir = set(leer_lista(a.excluir))
+    desconocidos = [s for s in pedidos if s not in infos]
+    if desconocidos:
+        log.warning("No existen en el servidor (se ignoran): %s", ", ".join(desconocidos))
+    nombres = [s for s in (pedidos or sorted(infos)) if s in infos and s not in excluir]
     log.info("%d símbolos a procesar (%s -> %s)", len(nombres), desde.date(), hasta.date())
 
     filas = leer_inventario()
