@@ -346,6 +346,10 @@ def ejecutar_embudo(cand: dict, tester: Path, sin_cortar: bool = False) -> None:
         p("6/6 examen final en el periodo reservado")
         previo = con.execute("SELECT 1 FROM experimentos WHERE hipotesis_id=? AND etapa='examen'",
                              (cand["id"],)).fetchone()
+        aceptados = cand.get("aceptar_fallos") or {}
+        for et, mot in [f for f in fallos if f[0] in aceptados]:
+            p(f"   fallo en {et} ACEPTADO por el usuario ({aceptados[et]}): {mot}")
+        fallos = [f for f in fallos if f[0] not in aceptados]
         if fallos:
             raise Descartado(fallos[0][0], f"{fallos[0][1]} (+{len(fallos) - 1} fallos más; examen no realizado)")
         if previo:
@@ -380,11 +384,16 @@ def main() -> None:
                     help="no parar en el primer fallo (anota y sigue; nunca hace el examen si algo falló)")
     ap.add_argument("--nucleos", type=int, default=None, help="núcleos para el tester (por defecto 12)")
     ap.add_argument("--prioridad", choices=("baja", "minima", "normal"), default=None)
+    ap.add_argument("--aceptar", action="append", default=[], metavar="ETAPA:MOTIVO",
+                    help="fallo que el usuario acepta expresamente para llegar al examen (p. ej. 'criba:OK del usuario 2026-12-09')")
     ap.add_argument("--id", help="otro id de hipótesis (p. ej. para un estudio --sin-cortar aparte)")
     a = ap.parse_args()
     cand = json.loads(a.candidato.read_text(encoding="utf-8"))
     if a.id:
         cand["id"] = a.id
+    for x in a.aceptar:
+        et, _, mot = x.partition(":")
+        cand.setdefault("aceptar_fallos", {})[et.strip()] = mot.strip() or "aceptado por el usuario"
     mt5lab.limitar_cpu(a.nucleos, a.prioridad)
     p(f"límite de CPU: {mt5lab.LIMITE['nucleos']} núcleos, prioridad {mt5lab.LIMITE['prioridad']}")
     for k in ("id", "texto_previo", "optimizar"):
