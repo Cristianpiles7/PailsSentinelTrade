@@ -484,6 +484,9 @@ def bucle_frenado():
 def pasada(mt5, cfg):
     hechas = 0
     revision_prueba(mt5)
+    # Memoria de lecciones al dia antes de revisar (sin MT5 ni modelo; si falla, se revisa igual)
+    for c in lecciones.actualizar() or []:
+        print(f"[lecciones] {c[0]} · {c[1]}: {c[2] or '-'} -> {c[3]}", flush=True)
     if bucle_frenado():
         print("[mejora] más de la mitad de los criterios aprobados se han revertido: bucle detenido hasta revisarlo "
               "(plan v3 §4). Para reanudarlo, resuelve las propuestas revertidas.", flush=True)

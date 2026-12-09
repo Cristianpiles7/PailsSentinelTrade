@@ -182,6 +182,24 @@ def para_revisor(clase, ruta=None):
     return vacio
 
 
+def actualizar(db=None, salida=None, desde=None):
+    """Una pasada completa: lee el diario (solo lectura) y actualiza la SQLite de lecciones. Nunca lanza: la llama
+    el bucle de mejora antes de revisar, y un fallo aqui no puede parar la revision. Devuelve los cambios o None."""
+    try:
+        if not db:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+            from PST_Core.config import DB_PATH
+            db = DB_PATH
+        con = sqlite3.connect(salida or ruta_defecto(), timeout=15)
+        try:
+            return guardar(con, evaluar_todo(diario.leer_flota(db, desde or diario.DESDE_DEFECTO)))
+        finally:
+            con.close()
+    except Exception as e:                                    # noqa: BLE001  (ver docstring)
+        print(f"[lecciones] no se pudieron actualizar: {type(e).__name__}: {e}", flush=True)
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--actualizar", action="store_true")

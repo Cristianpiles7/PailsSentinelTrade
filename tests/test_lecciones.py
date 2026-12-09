@@ -89,5 +89,13 @@ class ParaRevisor(unittest.TestCase):
             self.assertFalse(any("cripto" in t for t in r["validadas"] + r["en_sospecha"]))
 
 
+class Actualizar(unittest.TestCase):
+    def test_no_lanza_si_la_bbdd_no_existe(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIsNone(lecciones.actualizar(db=Path(d) / "no.db", salida=Path(d) / "l.db"))
+
+
 if __name__ == "__main__":
     unittest.main()
