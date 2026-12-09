@@ -126,5 +126,29 @@ class Diario(unittest.TestCase):
         self.assertIn("nunca_a_favor", txt)
 
 
+class RegimenOrdenPendiente(unittest.TestCase):
+    """La orden pendiente disparada se anota sin estado: el regimen sale de la llamada que la puso."""
+
+    def test_toma_el_estado_de_la_llamada_anterior(self):
+        import json
+        import operaciones
+        with tempfile.TemporaryDirectory() as d:
+            db = Path(d) / "llm_trader_X.db"
+            con = sqlite3.connect(db)
+            con.execute("CREATE TABLE decisions (id INTEGER PRIMARY KEY, ts TEXT, symbol TEXT, action TEXT, "
+                        "sl_mult REAL, tp_r REAL, horizonte TEXT, prompt_version TEXT, ticket INTEGER, "
+                        "exec_result TEXT, state_json TEXT, executed INTEGER, llm_called INTEGER)")
+            estado = {"timeframes": {"H1": {"candles_ohlc": [[1, 2, 0, 1.5]], "ind": {"ema200": 1.0}},
+                                     "H4": {"candles_ohlc": [[1, 2, 0, 0.5]], "ind": {"ema200": 1.0}}}}
+            con.execute("INSERT INTO decisions VALUES (1,'2026-11-27 10:00:00','GER40.cash','buy',1.5,2,'M15',"
+                        "'v',NULL,'orden puesta',?,0,1)", (json.dumps(estado),))
+            con.execute("INSERT INTO decisions VALUES (2,'2026-11-27 10:20:00','GER40.cash','buy',1.5,2,'M15',"
+                        "'v',777,'disparada',NULL,1,1)")
+            con.commit()
+            con.close()
+            filas = operaciones._decisiones(db)
+            self.assertEqual(operaciones.regimen(filas[0]["state_json"]), "H1+/H4-")
+
+
 if __name__ == "__main__":
     unittest.main()

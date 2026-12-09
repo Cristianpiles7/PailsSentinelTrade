@@ -95,6 +95,7 @@ def _decisiones(db_file, solo_tickets=None):
         filas = c.execute(f"SELECT ts, symbol, action, sl_mult, tp_r, {opcional}, ticket, exec_result, "
                           "state_json FROM decisions WHERE executed=1 AND action IN ('buy','sell') "
                           "AND ticket IS NOT NULL ORDER BY id").fetchall()
+        filas = [_con_estado(c, r) for r in filas]
     finally:
         c.close()
     vistos, out = set(), []
@@ -104,6 +105,22 @@ def _decisiones(db_file, solo_tickets=None):
         vistos.add(r["ticket"])
         out.append(r)
     return out
+
+
+def _con_estado(c, r):
+    """Las ordenes pendientes disparadas (llm_trader.vigilar de ordenes) se anotan sin state_json, y el regimen
+    salia 'H1?/H4?' en todas (medido el 2026-12-09). Se toma el estado de la ultima llamada al modelo de ese
+    simbolo anterior a la entrada: es la que dejo la orden puesta."""
+    if r["state_json"] and r["state_json"] != "{}":
+        return r
+    previo = c.execute("SELECT state_json FROM decisions WHERE symbol=? AND ts<=? AND llm_called=1 "
+                       "AND state_json IS NOT NULL AND state_json!='{}' ORDER BY id DESC LIMIT 1",
+                       (r["symbol"], r["ts"])).fetchone()
+    if not previo:
+        return r
+    fila = dict(r)
+    fila["state_json"] = previo[0]
+    return fila
 
 
 def _riesgo_y_coste(exec_result):
