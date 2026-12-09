@@ -39,6 +39,11 @@ y es lo que permite aprender de los errores. Esquema en `pipeline\registro_schem
 **Periodo reservado común: del 2026-09-01 hasta hoy.** Solo se usa para la validación final de una
 estrategia ya cerrada. Cualquier backtest que lo toque queda marcado con `toca_periodo_reservado = 1`.
 
+**Lecciones del diario real.** Una lección puede nacer del diario de operaciones reales (aunque sean de
+fechas dentro del periodo reservado), pero el backtest que valide un veto o un cambio derivado de esa lección
+**no puede usar velas posteriores al 2026-08-31**, salvo como validación final, registrada con
+`origen = 'leccion'` y `toca_periodo_reservado = 1`.
+
 ## Reglas
 
 - Nunca se toca el terminal vivo (`C:\Program Files\FTMO Global Markets MT5 Terminal`) ni su carpeta de datos: solo se copian sus programas.
