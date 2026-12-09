@@ -95,6 +95,11 @@ class Diario(unittest.TestCase):
             (3, "GER40.cash", "indice", "sell", "2026-10-01 10:00:00", "M15", 0.05, 1.0, 50, None, None, None,
              None, None, "trades"),
         ])
+        con.execute("CREATE TABLE trades (ticket INTEGER, time_out TEXT)")
+        con.execute("INSERT INTO trades VALUES (3, '2026-10-01 11:00:00')")
+        con.execute("INSERT INTO llm_operaciones VALUES (4,'GER40.cash','indice','buy','2026-11-05 09:00:00','M15',"
+                    "NULL,-1.0,-50,NULL,NULL,NULL,'H1+/H4+',NULL,'trades')")
+        con.execute("INSERT INTO trades VALUES (4, '2026-11-05 09:30:00')")
         con.commit()
         con.close()
         self.datos = d / "data"
@@ -113,7 +118,8 @@ class Diario(unittest.TestCase):
     def test_lee_solo_desde_la_fecha_y_no_escribe(self):
         antes = os.path.getmtime(self.db)
         ops = diario.leer_flota(self.db, "2026-10-30")
-        self.assertEqual([o["id"] for o in ops], [1, 2])
+        self.assertEqual([o["id"] for o in ops], [1, 2, 4])
+        self.assertEqual(ops[2]["cerrada"], datetime(2026, 11, 5, 9, 30))
         self.assertEqual(ops[0]["cerrada"], datetime(2026, 11, 2, 10, 30))
         self.assertEqual(os.path.getmtime(self.db), antes)
 

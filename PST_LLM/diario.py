@@ -56,12 +56,16 @@ def leer_flota(db, desde):
     con = _ro(db)
     try:
         filas = _filas(con, "SELECT * FROM llm_operaciones WHERE abierta >= ? ORDER BY abierta", (desde,))
+        # minutos solo existe en las filas con fuente 'mt5' (26 % en el PC antiguo): el cierre sale de trades
+        cierres = {r["ticket"]: r["time_out"] for r in _filas(
+            con, "SELECT ticket, time_out FROM trades WHERE ticket > 0 AND time_out IS NOT NULL AND time_out != ''")}
     finally:
         con.close()
     out = []
     for f in filas:
         abre = _fecha(f.get("abierta"))
-        cierra = abre + timedelta(minutes=f["minutos"]) if abre and f.get("minutos") is not None else None
+        cierra = (abre + timedelta(minutes=f["minutos"]) if abre and f.get("minutos") is not None
+                  else _fecha(cierres.get(f.get("ticket"))))
         out.append({"origen": "flota", "id": f.get("ticket"), "symbol": f.get("symbol"), "clase": f.get("clase"),
                     "lado": f.get("lado"), "abierta": abre, "cerrada": cierra, "marco_stop": f.get("marco_stop"),
                     "coste_r": f.get("coste_r"), "r_real": f.get("r_real"), "neto": f.get("neto"),
