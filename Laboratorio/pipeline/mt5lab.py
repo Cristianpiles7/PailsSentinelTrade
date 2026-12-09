@@ -94,6 +94,26 @@ def _valor_input(nombre: str, valor, rango: list | None) -> str:
     return f"{nombre}={ini}||{ini}||{paso}||{fin}||Y"
 
 
+_RE_INPUT = re.compile(r"^\s*(?:sinput|input)\s+(?!group\b)[\w:]+\s+(\w+)\s*=\s*([^;]+);", re.M)
+
+
+def inputs_por_defecto(fuente: Path) -> dict[str, str]:
+    """Valores por defecto de todos los `input` del .mq5 (texto tal cual, sin comillas).
+
+    Hace falta porque el tester, para cada input que el .ini NO nombra, usa el último valor
+    guardado en MQL5\\Profiles\\Tester\\<EA>.set, es decir, el de la prueba anterior de ese EA
+    (incidente 2026-12-09: la criba "por defecto" heredó los inputs de otra variante)."""
+    texto = leer_texto(fuente)
+    texto = re.sub(r"/\*.*?\*/", "", texto, flags=re.S)
+    res = {}
+    for nombre, valor in _RE_INPUT.findall(texto):
+        valor = re.sub(r"//.*$", "", valor).strip()
+        if valor.startswith('"') and valor.endswith('"'):
+            valor = valor[1:-1]
+        res[nombre] = valor
+    return res
+
+
 def escribir_ini(tester: Path, spec: dict, nombre: str) -> Path:
     if spec["tf"] not in TF_VALIDOS:
         raise ErrorMT5(f"TF no válido: {spec['tf']}")
@@ -108,7 +128,10 @@ def escribir_ini(tester: Path, spec: dict, nombre: str) -> Path:
               "ShutdownTerminal=1", "Visual=0"]
     if algoritmo:
         lineas.append(f"OptimizationCriterion={int(spec.get('criterio', 0))}")
-    entradas = {**spec.get("inputs", {})}
+    # TODOS los inputs explícitos: los del .mq5 por defecto, encima los del trabajo
+    fuente = Path(spec["fuente"])
+    fuente = fuente if fuente.is_absolute() else (REPO / fuente)
+    entradas = {**inputs_por_defecto(fuente), **spec.get("inputs", {})}
     lineas.append("[TesterInputs]")
     lineas += [_valor_input(k, v, None) for k, v in entradas.items() if k not in optim]
     lineas += [_valor_input(k, entradas.get(k, r[0]), r) for k, r in optim.items()]
