@@ -1,0 +1,14 @@
+[
+  {
+    "fuente": "MT5/Experts/MeanReversion/PST_BollingerRsi_GBPUSD_H4.mq5",
+    "estrategia": "MeanReversion",
+    "simbolo": "GBPUSD", "tf": "H4",
+    "desde": "2023-01-01", "hasta": "2026-08-31",
+    "modelo": 1, "deposito": 10000, "apalancamiento": 100,
+    "inputs": {"InpMaxTotalLossAmount": 1000000},
+    "optimizar": {"InpBbPeriod": [14, 2, 30], "InpBbStd": [1.6, 0.2, 2.6], "InpRsiOversold": [25, 5, 35]},
+    "algoritmo": "completo", "criterio": 0,
+    "tramo": "is", "origen": "laboratorio",
+    "hipotesis_previa": "Prueba del lanzador: rejilla pequeña de Bollinger+RSI en GBPUSD H4 para medir pasadas/minuto (no es una búsqueda real)"
+  }
+]
