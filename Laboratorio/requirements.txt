@@ -1,0 +1,8 @@
+# Python 3.12.10 portatil (NuGet) en Laboratorio\datos\python
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+metatrader5==5.0.6231
+numpy==2.5.5
+pandas==3.1.2
+python-dateutil==4.0.0
+tzdata==2026.6
