@@ -27,6 +27,7 @@ Plan completo: https://claude.ai/artifact/5ct1JRExbCVU7A5Pn3JEqD
 
 - Nunca se toca el terminal vivo (`C:\Program Files\FTMO Global Markets MT5 Terminal`) ni su carpeta de datos: solo se copian sus programas.
 - `mt5.initialize()` siempre con `path=` explícito a una copia de `datos\mt5\` y `portable=True`.
+- Cada copia de MT5 necesita `MaxBars=2147483647` en `[Charts]` de `Config\common.ini` (con el terminal cerrado). Si no, solo sirve 100.000 barras (unos 3 meses de M1) y la descarga no llega a 5 años.
 - La contraseña de la cuenta demo la introduce el usuario en la ventana del terminal; no se guarda en el repo.
 
 ## Uso rápido
