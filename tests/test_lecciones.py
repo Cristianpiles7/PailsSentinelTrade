@@ -72,5 +72,22 @@ class Guardar(unittest.TestCase):
         self.assertEqual(self.con.execute("SELECT motivo FROM lecciones_log ORDER BY id DESC").fetchone()[0], "caducada")
 
 
+class ParaRevisor(unittest.TestCase):
+    def test_lee_todo_y_su_clase_y_no_falla_sin_fichero(self):
+        import tempfile
+        from pathlib import Path
+        self.assertEqual(lecciones.para_revisor("indice", "/no/existe.db"),
+                         {"validadas": [], "en_sospecha": [], "descartadas": []})
+        with tempfile.TemporaryDirectory() as d:
+            ruta = Path(d) / "l.db"
+            con = sqlite3.connect(ruta)
+            lecciones.guardar(con, lecciones.evaluar_todo(serie(60, 60) + serie(5, 40, clase="cripto")),
+                              datetime(2026, 12, 9))
+            con.close()
+            r = lecciones.para_revisor("indice", ruta)
+            self.assertEqual(len(r["validadas"]), 2)          # 'todo' y 'clase:indice', no la de cripto
+            self.assertFalse(any("cripto" in t for t in r["validadas"] + r["en_sospecha"]))
+
+
 if __name__ == "__main__":
     unittest.main()

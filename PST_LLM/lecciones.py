@@ -154,6 +154,34 @@ def listar(con):
         "ORDER BY CASE estado WHEN 'validada' THEN 0 WHEN 'aplicada' THEN 1 WHEN 'sospecha' THEN 2 ELSE 3 END, ambito")]
 
 
+def ruta_defecto():
+    import rutas
+    return rutas.DATOS / ".agents" / "data" / "lecciones.db"
+
+
+def para_revisor(clase, ruta=None):
+    """Lecciones que afectan a una clase (las de 'todo' y las de su clase), para el revisor de criterio.
+    Solo lectura. Nunca lanza: sin fichero o con error devuelve listas vacias (el revisor sigue como antes)."""
+    vacio = {"validadas": [], "en_sospecha": [], "descartadas": []}
+    ruta = Path(ruta or ruta_defecto())
+    if not ruta.exists():
+        return vacio
+    try:
+        con = sqlite3.connect(f"file:{ruta.as_posix()}?mode=ro", uri=True, timeout=5)
+        try:
+            filas = con.execute("SELECT estado, texto FROM lecciones WHERE ambito IN ('todo', ?) "
+                                "ORDER BY actualizada DESC", (f"clase:{clase}",)).fetchall()
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return vacio
+    claves = {"validada": "validadas", "aplicada": "validadas", "sospecha": "en_sospecha", "retirada": "descartadas"}
+    for estado, texto in filas:
+        if estado in claves:
+            vacio[claves[estado]].append(texto)
+    return vacio
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--actualizar", action="store_true")
@@ -162,9 +190,7 @@ def main():
     ap.add_argument("--db", help="pst_trading.db (solo lectura)")
     ap.add_argument("--salida", help="SQLite de lecciones (por defecto .agents/data/lecciones.db)")
     a = ap.parse_args()
-    if not a.salida:
-        import rutas
-        a.salida = rutas.DATOS / ".agents" / "data" / "lecciones.db"
+    a.salida = a.salida or ruta_defecto()
     if not a.db and a.actualizar:
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         from PST_Core.config import DB_PATH
