@@ -23,6 +23,22 @@ Plan completo: https://claude.ai/artifact/5ct1JRExbCVU7A5Pn3JEqD
 - `datos\inventario\inventario.csv` — qué historial M1 y de ticks hay por símbolo.
 - `datos\logs\` — logs de los scripts del pipeline.
 
+## Registro de experimentos (`datos\laboratorio.db`)
+
+Todo backtest se apunta, también los que salen mal: saber cuántos intentos se hicieron es parte del resultado
+y es lo que permite aprender de los errores. Esquema en `pipeline\registro_schema.sql`; se usa desde
+`pipeline\registro.py` (`abrir()`, `registrar_experimento(...)`). Esquema acordado con el hilo de "IA que aprende de errores".
+
+| Tabla / vista | Para qué |
+|---|---|
+| `hipotesis` | La idea escrita **antes** de ver resultados (`texto_previo`), su familia, origen y estado. |
+| `experimentos` | Una fila por backtest: origen (`laboratorio`, `taller_eas`, `leccion`, `criterio_prompt`), EA, versión del código, símbolo/TF, parámetros, modelo del tester, tramo (`completo`, `is`, `oos`, `wfo_N`, `reservado`), periodo, métricas, veredicto y motivo. |
+| `costes_ftmo` | Spread, comisión y swaps de FTMO por símbolo y fecha, para modelar costes. |
+| `v_intentos_semana` | Nº de intentos por origen y semana ISO. |
+
+**Periodo reservado común: del 2026-09-01 hasta hoy.** Solo se usa para la validación final de una
+estrategia ya cerrada. Cualquier backtest que lo toque queda marcado con `toca_periodo_reservado = 1`.
+
 ## Reglas
 
 - Nunca se toca el terminal vivo (`C:\Program Files\FTMO Global Markets MT5 Terminal`) ni su carpeta de datos: solo se copian sus programas.

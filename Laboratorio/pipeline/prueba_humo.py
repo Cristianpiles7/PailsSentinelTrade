@@ -20,6 +20,9 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # con python -I no se añade solo
+import registro  # noqa: E402
+
 LAB = Path(__file__).resolve().parent.parent
 REPO = LAB.parent
 EXPERTS_REPO = REPO / "MT5" / "Experts"
@@ -118,6 +121,7 @@ def main() -> None:
     if "Laboratorio" not in str(tester) or not (tester / "terminal64.exe").exists():
         sys.exit(f"Terminal de pruebas no válido: {tester}")
 
+    con = registro.abrir()
     filas = []
     for ea, carpeta, simbolo, tf, inputs, (r_neto, r_pf, r_ops) in EAS:
         ok, resumen = compilar(tester, ea, carpeta)
@@ -127,6 +131,17 @@ def main() -> None:
             continue
         m, seg, informe = backtest(tester, ea, simbolo, tf, inputs, a)
         print(f"{ea}: neto {m['neto']} PF {m['pf']} ops {m['ops']} ({seg:.0f}s) -> {informe.name}", flush=True)
+        coincide = (m["ops"] == r_ops and m["neto"] is not None and abs(m["neto"] - r_neto) < 0.01)
+        registro.registrar_experimento(
+            con, origen="laboratorio", hipotesis_previa="Prueba de humo: el laboratorio reproduce la línea base",
+            estrategia=carpeta, ea_id=ea, version_codigo=registro.version_git(EXPERTS_REPO / carpeta / f"{ea}.mq5"),
+            simbolo=simbolo, tf=tf, parametros_json={**SIN_FRENO_TOTAL, **inputs}, modelo_tester=a.modelo,
+            tramo="completo", periodo_desde=a.desde, periodo_hasta=a.hasta, metrica_principal="neto_eur",
+            neto_eur=m["neto"], pf=m["pf"], dd_pct=m["dd_equity_pct"],
+            n_operaciones=int(m["ops"]) if m["ops"] is not None else None, veredicto="pendiente",
+            motivo=("reproduce la línea base" if coincide else
+                    f"difiere de la línea base (ref neto {r_neto}, PF {r_pf}, {r_ops} ops)"),
+            informe_ruta=str(informe), duracion_s=round(seg, 1))
         filas.append({"ea": ea, "simbolo": simbolo, "tf": tf, "compilacion": resumen,
                       "neto": m["neto"], "ref_neto": r_neto, "pf": m["pf"], "ref_pf": r_pf,
                       "ops": m["ops"], "ref_ops": r_ops, "dd_equity_pct": m["dd_equity_pct"],
