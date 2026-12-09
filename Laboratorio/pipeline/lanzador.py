@@ -209,6 +209,8 @@ def main() -> None:
     t = sub.add_parser("trabajar")
     t.add_argument("--pool", default="tester_2", help="terminales separados por comas")
     t.add_argument("--continuo", action="store_true", help="seguir esperando trabajos nuevos")
+    t.add_argument("--nucleos", type=int, default=None, help="núcleos por terminal (por defecto 8, o LAB_NUCLEOS)")
+    t.add_argument("--prioridad", choices=("baja", "minima", "normal"), default=None)
     sub.add_parser("estado")
     a = ap.parse_args()
     con = registro.abrir()
@@ -218,6 +220,8 @@ def main() -> None:
         ids = encolar(con, datos if isinstance(datos, list) else [datos])
         print(f"Encolados: {ids}")
     elif a.cmd == "trabajar":
+        mt5lab.limitar_cpu(a.nucleos, a.prioridad)
+        log(f"límite de CPU: {mt5lab.LIMITE['nucleos']} núcleos por terminal, prioridad {mt5lab.LIMITE['prioridad']}")
         hilos = [threading.Thread(target=trabajador, args=(n.strip(), not a.continuo, registro.DB_DEF), daemon=True)
                  for n in a.pool.split(",") if n.strip()]
         for h in hilos:

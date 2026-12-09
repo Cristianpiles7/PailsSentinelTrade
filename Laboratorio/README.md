@@ -44,6 +44,14 @@ fechas dentro del periodo reservado), pero el backtest que valide un veto o un c
 **no puede usar velas posteriores al 2026-08-31**, salvo como validación final, registrada con
 `origen = 'leccion'` y `toca_periodo_reservado = 1`.
 
+## Límite de CPU (temperatura)
+
+El 2026-12-09 las optimizaciones con los 16 agentes al 100 % llevaron la CPU a 95 °C. Desde entonces
+`mt5lab.ejecutar` limita, mientras corre el tester, la **afinidad a 8 núcleos y la prioridad a "por debajo
+de lo normal"** de `terminal64.exe` y `metatester64.exe` de esa copia de pruebas (nunca del MT5 vivo).
+Se cambia con `--nucleos N --prioridad baja|minima|normal` en `lanzador.py trabajar` y `embudo.py`,
+o con las variables `LAB_NUCLEOS` y `LAB_PRIORIDAD`.
+
 ## Reglas
 
 - Nunca se toca el terminal vivo (`C:\Program Files\FTMO Global Markets MT5 Terminal`) ni su carpeta de datos: solo se copian sus programas.

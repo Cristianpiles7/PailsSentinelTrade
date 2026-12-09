@@ -378,11 +378,15 @@ def main() -> None:
     ap.add_argument("--tester", default="tester_2")
     ap.add_argument("--sin-cortar", action="store_true",
                     help="no parar en el primer fallo (anota y sigue; nunca hace el examen si algo falló)")
+    ap.add_argument("--nucleos", type=int, default=None, help="núcleos para el tester (por defecto 8)")
+    ap.add_argument("--prioridad", choices=("baja", "minima", "normal"), default=None)
     ap.add_argument("--id", help="otro id de hipótesis (p. ej. para un estudio --sin-cortar aparte)")
     a = ap.parse_args()
     cand = json.loads(a.candidato.read_text(encoding="utf-8"))
     if a.id:
         cand["id"] = a.id
+    mt5lab.limitar_cpu(a.nucleos, a.prioridad)
+    p(f"límite de CPU: {mt5lab.LIMITE['nucleos']} núcleos, prioridad {mt5lab.LIMITE['prioridad']}")
     for k in ("id", "texto_previo", "optimizar"):
         if not cand.get(k):
             sys.exit(f"falta '{k}' en el candidato")

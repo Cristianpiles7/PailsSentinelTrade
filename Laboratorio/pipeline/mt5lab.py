@@ -118,11 +118,61 @@ def escribir_ini(tester: Path, spec: dict, nombre: str) -> Path:
     return ini
 
 
+# Límite de CPU para no recalentar el PC (incidente 2026-12-09: CPU a 95 °C con 16 agentes al 100 %).
+# MT5 no deja limitar los agentes locales por línea de comandos, así que mientras corre el tester se fija
+# la afinidad (nº de núcleos) y la prioridad de terminal64/metatester64 de ESA copia de pruebas.
+# Configurable con variables de entorno o con limitar_cpu().
+LIMITE = {
+    "nucleos": int(os.environ.get("LAB_NUCLEOS", "8")),
+    "prioridad": os.environ.get("LAB_PRIORIDAD", "baja"),  # baja = por debajo de lo normal, minima = inactiva
+}
+
+
+def limitar_cpu(nucleos: int | None = None, prioridad: str | None = None) -> None:
+    if nucleos is not None:
+        LIMITE["nucleos"] = max(1, int(nucleos))
+    if prioridad is not None:
+        if prioridad not in ("baja", "minima", "normal"):
+            raise ValueError("prioridad: baja, minima o normal")
+        LIMITE["prioridad"] = prioridad
+
+
+def _aplicar_limites(tester: Path, vistos: set[int]) -> None:
+    import psutil
+    total = psutil.cpu_count(logical=True) or 1
+    nucleos = list(range(min(LIMITE["nucleos"], total)))
+    clase = {"baja": psutil.BELOW_NORMAL_PRIORITY_CLASS, "minima": psutil.IDLE_PRIORITY_CLASS,
+             "normal": psutil.NORMAL_PRIORITY_CLASS}[LIMITE["prioridad"]]
+    raiz = str(tester).lower().rstrip("\\") + "\\"  # con la barra: tester_1 no casa con tester_10
+    for pr in psutil.process_iter(["pid", "name", "exe"]):
+        try:
+            if pr.info["pid"] in vistos or pr.info["name"] not in ("terminal64.exe", "metatester64.exe"):
+                continue
+            if not (pr.info["exe"] or "").lower().startswith(raiz):
+                continue  # nunca se toca el MT5 vivo ni otras copias
+            pr.cpu_affinity(nucleos)
+            pr.nice(clase)
+            vistos.add(pr.info["pid"])
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            continue
+
+
 def ejecutar(tester: Path, ini: Path, timeout_s: int) -> float:
     if terminal_abierto(tester):
         raise ErrorMT5(f"{tester.name} ya está abierto: el tester por CLI necesita el terminal cerrado")
     t0 = time.time()
-    subprocess.run([str(tester / "terminal64.exe"), "/portable", f"/config:{ini}"], cwd=str(tester), timeout=timeout_s)
+    proc = subprocess.Popen([str(tester / "terminal64.exe"), "/portable", f"/config:{ini}"], cwd=str(tester))
+    vistos: set[int] = set()
+    try:
+        while proc.poll() is None:
+            _aplicar_limites(tester, vistos)  # los agentes nacen al empezar la prueba: se revisa cada segundo
+            if time.time() - t0 > timeout_s:
+                proc.terminate()
+                raise ErrorMT5(f"{tester.name}: el tester superó {timeout_s} s")
+            time.sleep(1)
+    finally:
+        if proc.poll() is None:
+            proc.kill()
     return time.time() - t0
 
 
