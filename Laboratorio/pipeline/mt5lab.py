@@ -125,6 +125,7 @@ def escribir_ini(tester: Path, spec: dict, nombre: str) -> Path:
 LIMITE = {
     "nucleos": int(os.environ.get("LAB_NUCLEOS", "8")),
     "prioridad": os.environ.get("LAB_PRIORIDAD", "baja"),  # baja = por debajo de lo normal, minima = inactiva
+    "reparto": os.environ.get("LAB_REPARTO", "fisicos"),   # fisicos = un hilo por núcleo físico; seguidos = 0..n-1
 }
 
 
@@ -137,10 +138,24 @@ def limitar_cpu(nucleos: int | None = None, prioridad: str | None = None) -> Non
         LIMITE["prioridad"] = prioridad
 
 
+def hilos_permitidos(n: int) -> list[int]:
+    """Hilos lógicos a usar. Con SMT (2 hilos por núcleo, hermanos contiguos en Windows) se toma primero
+    un hilo de cada núcleo físico (0, 2, 4...) para repartir el calor por todo el chip; si se piden más
+    hilos que núcleos físicos, se completan con los hermanos (1, 3, 5...)."""
+    import psutil
+    logicos = psutil.cpu_count(logical=True) or 1
+    fisicos = psutil.cpu_count(logical=False) or logicos
+    n = max(1, min(n, logicos))
+    if LIMITE.get("reparto", "fisicos") == "fisicos" and logicos == 2 * fisicos:
+        orden = list(range(0, logicos, 2)) + list(range(1, logicos, 2))
+    else:
+        orden = list(range(logicos))
+    return sorted(orden[:n])
+
+
 def _aplicar_limites(tester: Path, vistos: set[int]) -> None:
     import psutil
-    total = psutil.cpu_count(logical=True) or 1
-    nucleos = list(range(min(LIMITE["nucleos"], total)))
+    nucleos = hilos_permitidos(LIMITE["nucleos"])
     clase = {"baja": psutil.BELOW_NORMAL_PRIORITY_CLASS, "minima": psutil.IDLE_PRIORITY_CLASS,
              "normal": psutil.NORMAL_PRIORITY_CLASS}[LIMITE["prioridad"]]
     raiz = str(tester).lower().rstrip("\\") + "\\"  # con la barra: tester_1 no casa con tester_10
