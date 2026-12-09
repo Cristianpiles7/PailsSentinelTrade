@@ -1,0 +1,210 @@
+"""Funciones comunes para manejar las copias de MT5 de pruebas (datos\\mt5\\tester_N).
+
+Compilar con MetaEditor, escribir el .ini del Strategy Tester, lanzarlo con /portable /config
+y leer el informe (.htm de un backtest, .xml de una optimización).
+Basado en PST_Core/ea/mt5cli.py, sin depender de la app.
+"""
+from __future__ import annotations
+
+import html
+import os
+import re
+import shutil
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+LAB = Path(__file__).resolve().parent.parent
+REPO = LAB.parent
+DIR_MT5 = LAB / "datos" / "mt5"
+INCLUDE_REPO = REPO / "MT5" / "Include"
+TF_VALIDOS = ("M1", "M5", "M15", "M30", "H1", "H4", "D1", "W1")
+ALGORITMOS = {"no": 0, "completo": 1, "genetico": 2}
+
+
+class ErrorMT5(RuntimeError):
+    pass
+
+
+def leer_texto(ruta: Path) -> str:
+    raw = ruta.read_bytes()
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return raw.decode("utf-16", "ignore")
+    return raw.decode("utf-8-sig", "ignore")
+
+
+def resolver_tester(nombre: str | Path) -> Path:
+    p = Path(nombre)
+    p = p if p.is_absolute() else (DIR_MT5 / p if not (LAB / p).exists() else LAB / p)
+    p = p.resolve()
+    if DIR_MT5.resolve() not in p.parents or not (p / "terminal64.exe").exists():
+        raise ErrorMT5(f"no es una copia de pruebas del laboratorio: {p}")
+    return p
+
+
+def terminal_abierto(tester: Path) -> bool:
+    """True si el terminal64.exe de esa copia está en marcha (un .exe en uso no se puede abrir para escribir)."""
+    try:
+        fd = os.open(tester / "terminal64.exe", os.O_RDWR)
+        os.close(fd)
+        return False
+    except PermissionError:
+        return True
+
+
+# ------------------------------------------------------------------ compilar
+def compilar(tester: Path, fuente: Path) -> tuple[bool, str]:
+    """Copia includes (MQL5\\Include\\PST_V2) y la fuente (MQL5\\Experts\\PST_V2) y compila.
+
+    Si el .ex5 ya está y es más nuevo que la fuente, no recompila."""
+    inc = tester / "MQL5" / "Include" / "PST_V2"
+    inc.mkdir(parents=True, exist_ok=True)
+    for f in INCLUDE_REPO.glob("*.mqh"):
+        if not (inc / f.name).exists() or (inc / f.name).read_bytes() != f.read_bytes():
+            shutil.copy2(f, inc / f.name)
+    dst = tester / "MQL5" / "Experts" / "PST_V2"
+    dst.mkdir(parents=True, exist_ok=True)
+    mq5 = dst / fuente.name
+    ex5 = mq5.with_suffix(".ex5")
+    if mq5.exists() and mq5.read_bytes() == fuente.read_bytes() and ex5.exists() \
+            and ex5.stat().st_mtime >= max(f.stat().st_mtime for f in [mq5, *inc.glob("*.mqh")]):
+        return True, "ya compilado"
+    shutil.copy2(fuente, mq5)
+    ex5.unlink(missing_ok=True)
+    log = mq5.with_suffix(".compile.log")
+    log.unlink(missing_ok=True)
+    subprocess.run([str(tester / "MetaEditor64.exe"), f"/compile:{mq5}", f"/inc:{tester / 'MQL5'}", f"/log:{log}"],
+                   capture_output=True, timeout=300)
+    texto = leer_texto(log) if log.exists() else ""
+    m = re.search(r"Result:\s*(\d+)\s*errors?,\s*(\d+)\s*warnings?", texto)
+    resumen = m.group(0) if m else "sin log de compilación"
+    if not (ex5.exists() and m and m.group(1) == "0"):
+        errores = [l.strip() for l in texto.splitlines() if "error" in l.lower()][:10]
+        return False, resumen + (" | " + " | ".join(errores) if errores else "")
+    return True, resumen
+
+
+# ------------------------------------------------------------------ ini y ejecución
+def _valor_input(nombre: str, valor, rango: list | None) -> str:
+    if rango is None:
+        return f"{nombre}={valor}"
+    ini, paso, fin = rango
+    # formato del tester: valor||inicio||paso||fin||Y (Y = se optimiza)
+    return f"{nombre}={ini}||{ini}||{paso}||{fin}||Y"
+
+
+def escribir_ini(tester: Path, spec: dict, nombre: str) -> Path:
+    if spec["tf"] not in TF_VALIDOS:
+        raise ErrorMT5(f"TF no válido: {spec['tf']}")
+    optim = spec.get("optimizar") or {}
+    algoritmo = ALGORITMOS[spec.get("algoritmo", "completo" if optim else "no")] if optim else 0
+    lineas = ["[Tester]", f"Expert=PST_V2\\{Path(spec['fuente']).stem}.ex5",
+              f"Symbol={spec['simbolo']}", f"Period={spec['tf']}", f"Model={int(spec.get('modelo', 1))}",
+              f"FromDate={spec['desde'].replace('-', '.')}", f"ToDate={spec['hasta'].replace('-', '.')}",
+              f"Deposit={int(spec.get('deposito', 10000))}", f"Currency={spec.get('divisa', 'EUR')}",
+              f"Leverage={int(spec.get('apalancamiento', 100))}",
+              f"Optimization={algoritmo}", f"Report=informes\\{nombre}", "ReplaceReport=1",
+              "ShutdownTerminal=1", "Visual=0"]
+    if algoritmo:
+        lineas.append(f"OptimizationCriterion={int(spec.get('criterio', 0))}")
+    entradas = {**spec.get("inputs", {})}
+    lineas.append("[TesterInputs]")
+    lineas += [_valor_input(k, v, None) for k, v in entradas.items() if k not in optim]
+    lineas += [_valor_input(k, entradas.get(k, r[0]), r) for k, r in optim.items()]
+    (tester / "informes").mkdir(exist_ok=True)
+    ini = tester / "informes" / f"{nombre}.ini"
+    ini.write_text("\r\n".join(lineas) + "\r\n", encoding="utf-8")
+    return ini
+
+
+def ejecutar(tester: Path, ini: Path, timeout_s: int) -> float:
+    if terminal_abierto(tester):
+        raise ErrorMT5(f"{tester.name} ya está abierto: el tester por CLI necesita el terminal cerrado")
+    t0 = time.time()
+    subprocess.run([str(tester / "terminal64.exe"), "/portable", f"/config:{ini}"], cwd=str(tester), timeout=timeout_s)
+    return time.time() - t0
+
+
+# ------------------------------------------------------------------ lectura de informes
+_ETIQUETAS = {
+    "neto": ("Beneficio Neto", "Total Net Profit"),
+    "pf": ("Factor de Beneficio", "Profit Factor"),
+    "sharpe": ("Ratio de Sharpe", "Sharpe Ratio"),
+    "ops": ("Total de operaciones ejecutadas", "Total Trades"),
+    "dd_equity_pct": ("Reducción relativa de la equidad", "Equity Drawdown Relative"),
+    "calidad_pct": ("Calidad del historial", "History Quality"),
+}
+
+
+def _num(texto: str | None) -> float | None:
+    m = re.search(r"-?\d[\d\s]*(?:[.,]\d+)?", (texto or "").replace("\xa0", " "))
+    return float(m.group(0).replace(" ", "").replace(",", ".")) if m else None
+
+
+def metricas_informe(informe: Path) -> dict:
+    texto = leer_texto(informe)
+    celdas = [html.unescape(re.sub(r"<[^>]+>", "", c)).strip()
+              for c in re.findall(r"<td[^>]*>(.*?)</td>", texto, re.S)]
+    pares: dict[str, str] = {}
+    for i, c in enumerate(celdas[:-1]):
+        if c.endswith(":") and celdas[i + 1]:
+            pares.setdefault(c[:-1].strip(), celdas[i + 1])
+    res = {k: _num(next((pares[e] for e in etqs if e in pares), None)) for k, etqs in _ETIQUETAS.items()}
+    if res["ops"] is not None:
+        res["ops"] = int(res["ops"])
+    return res
+
+
+# columnas del .xml de optimización (inglés / español), por contenido del encabezado
+_COLS_OPT = [
+    ("pasada", ("pass", "pasada")),
+    ("pf", ("profit factor", "factor de beneficio")),
+    ("sharpe", ("sharpe",)),
+    ("dd_equity_pct", ("equity dd", "dd %", "reducción", "drawdown")),
+    ("ops", ("trades", "operaciones", "transacciones")),
+    ("esperado", ("expected payoff", "beneficio esperado", "rentabilidad esperada")),
+    ("recuperacion", ("recovery", "recuperación")),
+    ("resultado", ("result", "resultado")),
+    ("neto", ("profit", "beneficio", "ganancia")),
+]
+
+
+def leer_optimizacion(xml: Path, parametros: list[str]) -> list[dict]:
+    """Lee el informe de optimización (XML de Excel 2003) y devuelve una lista de pasadas."""
+    ns = {"ss": "urn:schemas-microsoft-com:office:spreadsheet"}
+    raiz = ET.fromstring(leer_texto(xml).encode("utf-8"))
+    filas = []
+    for fila in raiz.iterfind(".//ss:Row", ns):
+        filas.append([(c.findtext("ss:Data", default="", namespaces=ns) or "").strip()
+                      for c in fila.iterfind("ss:Cell", ns)])
+    if not filas:
+        return []
+    cab = filas[0]
+    asignadas: dict[int, str] = {}
+    for i, h in enumerate(cab):
+        if h in parametros:
+            asignadas[i] = "param:" + h
+            continue
+        hl = h.lower()
+        for clave, pistas in _COLS_OPT:
+            if clave not in asignadas.values() and any(p in hl for p in pistas):
+                asignadas[i] = clave
+                break
+    pasadas = []
+    for f in filas[1:]:
+        d: dict = {"params": {}}
+        for i, v in enumerate(f):
+            k = asignadas.get(i)
+            if not k:
+                continue
+            if k.startswith("param:"):
+                d["params"][k[6:]] = _num(v) if _num(v) is not None else v
+            else:
+                d[k] = _num(v)
+        if d.get("ops") is not None:
+            d["ops"] = int(d["ops"])
+        if d.get("pasada") is not None:
+            d["pasada"] = int(d["pasada"])
+        pasadas.append(d)
+    return pasadas

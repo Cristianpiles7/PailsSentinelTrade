@@ -116,14 +116,17 @@ def main() -> None:
     ap.add_argument("--modelo", type=int, default=1, help="0 todos los ticks, 1 OHLC M1, 4 ticks reales")
     ap.add_argument("--deposito", type=int, default=10000)
     ap.add_argument("--apalancamiento", type=int, default=100)
+    ap.add_argument("--eas", default="", help="filtro por texto, p. ej. GBPUSD,GER40 (por defecto las 3)")
     a = ap.parse_args()
+    filtro = [x.strip() for x in a.eas.split(",") if x.strip()]
+    eas = [e for e in EAS if not filtro or any(f in e[0] for f in filtro)]
     tester = a.tester.resolve()
     if "Laboratorio" not in str(tester) or not (tester / "terminal64.exe").exists():
         sys.exit(f"Terminal de pruebas no válido: {tester}")
 
     con = registro.abrir()
     filas = []
-    for ea, carpeta, simbolo, tf, inputs, (r_neto, r_pf, r_ops) in EAS:
+    for ea, carpeta, simbolo, tf, inputs, (r_neto, r_pf, r_ops) in eas:
         ok, resumen = compilar(tester, ea, carpeta)
         print(f"{ea}: compilación {resumen}", flush=True)
         if not ok:

@@ -55,12 +55,30 @@ CREATE TABLE IF NOT EXISTS experimentos (
     veredicto               TEXT CHECK (veredicto IN ('aprobado', 'descartado', 'pendiente')),
     motivo                  TEXT,
     informe_ruta            TEXT,
-    duracion_s              REAL
+    duracion_s              REAL,
+    cola_id                 INTEGER,            -- trabajo del lanzador que lo produjo
+    pasada                  INTEGER             -- nº de pasada si viene de una optimización
 );
 
 CREATE INDEX IF NOT EXISTS ix_exp_creado ON experimentos (creado_en);
 CREATE INDEX IF NOT EXISTS ix_exp_hipotesis ON experimentos (hipotesis_id);
 CREATE INDEX IF NOT EXISTS ix_exp_ea ON experimentos (ea_id, simbolo, tf);
+
+-- Cola de trabajos del lanzador (pipeline\lanzador.py). spec_json describe el backtest u optimización.
+CREATE TABLE IF NOT EXISTS cola (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    creado_en     TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+    prioridad     INTEGER NOT NULL DEFAULT 5,          -- menor = antes
+    estado        TEXT NOT NULL DEFAULT 'pendiente' CHECK (estado IN ('pendiente', 'en_curso', 'hecho', 'error')),
+    spec_json     TEXT NOT NULL,
+    terminal      TEXT,
+    inicio        TEXT,
+    fin           TEXT,
+    n_pasadas     INTEGER,
+    resultado_json TEXT,
+    error         TEXT
+);
+CREATE INDEX IF NOT EXISTS ix_cola_estado ON cola (estado, prioridad, id);
 
 -- Intentos por origen y semana ISO (para vigilar cuántas pruebas se hacen).
 CREATE VIEW IF NOT EXISTS v_intentos_semana AS

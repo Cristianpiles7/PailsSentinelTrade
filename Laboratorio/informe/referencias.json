@@ -1,0 +1,6 @@
+{
+  "_nota": "Resultados de referencia (línea base de la app, CATALOGO_EAS.md) para comparar en la ficha. Clave: ea_id|desde|hasta",
+  "PST_DonchianVolumen_TSLA_H1|2024-11-01|2026-11-01": {"neto_eur": 833.50, "pf": 2.61, "n_operaciones": 41},
+  "PST_BollingerRsi_GBPUSD_H4|2024-11-01|2026-11-01": {"neto_eur": 381.73, "pf": 1.28, "n_operaciones": 58},
+  "PST_Ichimoku_GER40_H1|2024-11-01|2026-11-01": {"neto_eur": 1168.12, "pf": 1.20, "n_operaciones": 168}
+}

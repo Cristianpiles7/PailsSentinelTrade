@@ -25,7 +25,7 @@ COLUMNAS = (
     "origen", "hipotesis_id", "hipotesis_previa", "estrategia", "ea_id", "version_codigo", "simbolo", "tf",
     "parametros_json", "modelo_tester", "tramo", "periodo_desde", "periodo_hasta", "toca_periodo_reservado",
     "coste_modelo_id", "metrica_principal", "neto_eur", "pf", "sharpe", "r_medio", "dd_pct", "n_operaciones",
-    "veredicto", "motivo", "informe_ruta", "duracion_s",
+    "veredicto", "motivo", "informe_ruta", "duracion_s", "cola_id", "pasada",
 )
 
 
@@ -35,6 +35,12 @@ def abrir(ruta: Path = DB_DEF) -> sqlite3.Connection:
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
     con.executescript(SCHEMA.read_text(encoding="utf-8"))
+    # migración suave: columnas añadidas después de crear la BBDD
+    actuales = {r[1] for r in con.execute("PRAGMA table_info(experimentos)")}
+    for col, tipo in (("cola_id", "INTEGER"), ("pasada", "INTEGER")):
+        if col not in actuales:
+            con.execute(f"ALTER TABLE experimentos ADD COLUMN {col} {tipo}")
+    con.commit()
     return con
 
 
@@ -55,7 +61,7 @@ def version_git(ruta: Path) -> str | None:
         return None
 
 
-def registrar_experimento(con: sqlite3.Connection, **campos) -> str:
+def registrar_experimento(con: sqlite3.Connection, commit: bool = True, **campos) -> str:
     desconocidos = set(campos) - set(COLUMNAS)
     if desconocidos:
         raise ValueError(f"campos desconocidos: {sorted(desconocidos)}")
@@ -66,7 +72,8 @@ def registrar_experimento(con: sqlite3.Connection, **campos) -> str:
     cols = ["id", *campos]
     con.execute(f"INSERT INTO experimentos ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})",
                 [eid, *campos.values()])
-    con.commit()
+    if commit:
+        con.commit()
     return eid
 
 
