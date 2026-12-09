@@ -38,6 +38,7 @@ import llm_trader as lt   # noqa: E402
 import sesgo              # noqa: E402  vigía de sesgo direccional: ve también los hold
 import contrafactual      # noqa: E402  qué habría pasado en los hold (entradas que no se tomaron)
 import validacion_propuesta  # noqa: E402  valida la propuesta con decisiones pasadas antes de avisar
+import lecciones          # noqa: E402  memoria de lecciones del diario (solo lectura)
 
 DATA = rutas.DATOS / ".agents" / "data"
 STOP_FILE = DATA / "llm_mejora_prompt.STOP"
@@ -137,6 +138,10 @@ Reglas:
   añade una regla de venta para un régimen bajista debe decir qué hace el agente en el régimen alcista, y al revés;
   si dejas sin cubrir un lado que el criterio ya cubría, la propuesta se descarta sola. En 'lado_contrario' explica
   en una frase qué hace el agente con el lado que tu cambio NO toca (o con el régimen contrario).
+- 'lecciones': lo aprendido del diario de TODAS las operaciones (de todos los agentes), medido por código.
+  'validadas' se cumplen dentro y fuera de muestra: no propongas un criterio que las contradiga. 'en_sospecha'
+  aún no tienen muestra: no bastan por sí solas para cambiar nada. 'descartadas' dejaron de cumplirse: no las
+  uses como argumento. Las lecciones son de la clase o de toda la flota; confirma el patrón en este símbolo.
 - No ves las últimas 48 h de operaciones: se guardan para comprobar tu propuesta fuera de muestra.
 - Un criterio aprobado se mide 2 semanas antes de poder tocar ese símbolo otra vez, y se revierte solo si empeora:
   propón solo cambios que esperes que mejoren el R medio, no cambios por probar.
@@ -346,6 +351,7 @@ def revisar(mt5, symbol, cfg, forzar=False, seco=False):
                "versiones_anteriores": _versiones_previas(mt5, symbol),
                "parte_fija_del_prompt": lt.PROMPT_FIJO}
     entrada["holds_contrafactual"] = contrafactual.resumen(contrafactual.evaluar(mt5, symbol, dias=SESGO_DIAS))
+    entrada["lecciones"] = lecciones.para_revisor(clase)
     entrada["clase"] = _contexto_clase(mt5, symbol, clase)
     if alerta:
         entrada["sesgo_direccional"] = {"ventana_dias": SESGO_DIAS, "alertas": alerta["marcas"],
@@ -478,6 +484,9 @@ def bucle_frenado():
 def pasada(mt5, cfg):
     hechas = 0
     revision_prueba(mt5)
+    # Memoria de lecciones al dia antes de revisar (sin MT5 ni modelo; si falla, se revisa igual)
+    for c in lecciones.actualizar() or []:
+        print(f"[lecciones] {c[0]} · {c[1]}: {c[2] or '-'} -> {c[3]}", flush=True)
     if bucle_frenado():
         print("[mejora] más de la mitad de los criterios aprobados se han revertido: bucle detenido hasta revisarlo "
               "(plan v3 §4). Para reanudarlo, resuelve las propuestas revertidas.", flush=True)
