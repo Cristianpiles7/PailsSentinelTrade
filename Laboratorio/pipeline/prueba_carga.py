@@ -28,6 +28,7 @@ def main() -> None:
     ap.add_argument("--minutos", type=float, default=5)
     ap.add_argument("--nucleos", type=int, default=16)
     ap.add_argument("--prioridad", default="normal", choices=("baja", "minima", "normal"))
+    ap.add_argument("--desfase", type=int, default=0, help="días de desplazamiento inicial (evita la caché de pruebas previas)")
     a = ap.parse_args()
     mt5lab.limitar_cpu(a.nucleos, a.prioridad)
     tester = mt5lab.resolver_tester(a.tester)
@@ -55,7 +56,7 @@ def main() -> None:
     try:
         while time.time() < fin:
             # se desplaza la fecha de inicio un día por vuelta para que el tester no use su caché de pasadas
-            s = {**spec, "desde": (date.fromisoformat(spec["desde"]) + timedelta(days=vueltas)).isoformat()}
+            s = {**spec, "desde": (date.fromisoformat(spec["desde"]) + timedelta(days=a.desfase + vueltas)).isoformat()}
             ini = mt5lab.escribir_ini(tester, s, f"carga_{vueltas}")
             seg = mt5lab.ejecutar(tester, ini, 1800)
             vueltas += 1
