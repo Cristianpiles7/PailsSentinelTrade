@@ -111,7 +111,7 @@ def ejecutar_trabajo(con: sqlite3.Connection, tester: Path, fila: sqlite3.Row) -
                 tf=spec["tf"], modelo_tester=int(spec.get("modelo", 1)), tramo=spec.get("tramo", "completo"),
                 periodo_desde=spec["desde"], periodo_hasta=spec["hasta"],
                 metrica_principal=spec.get("metrica_principal", "neto_eur"), veredicto="pendiente",
-                cola_id=fila["id"])
+                cola_id=fila["id"], etapa=spec.get("etapa"))
     fijos = {k: v for k, v in (spec.get("inputs") or {}).items() if k not in optim}
 
     if not optim:
@@ -119,10 +119,11 @@ def ejecutar_trabajo(con: sqlite3.Connection, tester: Path, fila: sqlite3.Row) -
         if not informe.exists():
             raise mt5lab.ErrorMT5(f"el tester terminó sin informe (mira {tester / 'Tester' / 'logs'})")
         m = mt5lab.metricas_informe(informe)
-        registro.registrar_experimento(con, **base, parametros_json=fijos, neto_eur=m["neto"], pf=m["pf"],
-                                       sharpe=m["sharpe"], dd_pct=m["dd_equity_pct"], n_operaciones=m["ops"],
-                                       informe_ruta=str(informe), duracion_s=round(seg, 1))
-        return {"segundos": round(seg, 1), "n_pasadas": 1, "metricas": m, "informe": str(informe)}
+        eid = registro.registrar_experimento(con, **base, parametros_json=fijos, neto_eur=m["neto"], pf=m["pf"],
+                                             sharpe=m["sharpe"], dd_pct=m["dd_equity_pct"], n_operaciones=m["ops"],
+                                             informe_ruta=str(informe), duracion_s=round(seg, 1))
+        return {"segundos": round(seg, 1), "n_pasadas": 1, "metricas": m, "informe": str(informe),
+                "experimento_id": eid}
 
     xml = tester / "informes" / f"{nombre}.xml"
     if not xml.exists():
@@ -138,7 +139,28 @@ def ejecutar_trabajo(con: sqlite3.Connection, tester: Path, fila: sqlite3.Row) -
     mejor = max(pasadas, key=lambda p: p.get("neto") or -1e18) if pasadas else None
     return {"segundos": round(seg, 1), "n_pasadas": len(pasadas),
             "pasadas_por_minuto": round(len(pasadas) / (seg / 60), 1) if seg else None,
-            "mejor": mejor, "informe": str(xml)}
+            "mejor": mejor, "informe": str(xml), "pasadas": pasadas}
+
+
+def correr(con: sqlite3.Connection, tester: Path, spec: dict) -> dict:
+    """Encola un trabajo y lo ejecuta ya en ese terminal (uso síncrono, p. ej. desde el embudo)."""
+    validar(spec)
+    cid = encolar(con, [spec])[0]
+    con.execute("UPDATE cola SET estado='en_curso', terminal=?, inicio=? WHERE id=?", (tester.name, ahora(), cid))
+    con.commit()
+    fila = con.execute("SELECT * FROM cola WHERE id=?", (cid,)).fetchone()
+    try:
+        res = ejecutar_trabajo(con, tester, fila)
+    except Exception as e:
+        con.execute("UPDATE cola SET estado='error', fin=?, error=? WHERE id=?", (ahora(), str(e), cid))
+        con.commit()
+        raise
+    guardado = {k: v for k, v in res.items() if k != "pasadas"}
+    con.execute("UPDATE cola SET estado='hecho', fin=?, n_pasadas=?, resultado_json=? WHERE id=?",
+                (ahora(), res["n_pasadas"], json.dumps(guardado, ensure_ascii=False), cid))
+    con.commit()
+    res["cola_id"] = cid
+    return res
 
 
 def trabajador(nombre_tester: str, una_vez: bool, db: Path) -> None:
@@ -165,8 +187,9 @@ def trabajador(nombre_tester: str, una_vez: bool, db: Path) -> None:
                 f"{' (optimización)' if spec.get('optimizar') else ''}")
             try:
                 res = ejecutar_trabajo(con, tester, fila)
+                guardado = {k: v for k, v in res.items() if k != "pasadas"}
                 con.execute("UPDATE cola SET estado='hecho', fin=?, n_pasadas=?, resultado_json=? WHERE id=?",
-                            (ahora(), res["n_pasadas"], json.dumps(res, ensure_ascii=False), fila["id"]))
+                            (ahora(), res["n_pasadas"], json.dumps(guardado, ensure_ascii=False), fila["id"]))
                 log(f"[{tester.name}] trabajo {fila['id']} hecho: {res['n_pasadas']} pasada(s) en {res['segundos']} s"
                     + (f" ({res['pasadas_por_minuto']} pasadas/min)" if res.get("pasadas_por_minuto") else ""))
             except Exception as e:  # noqa: BLE001

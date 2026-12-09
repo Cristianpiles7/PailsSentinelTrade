@@ -156,6 +156,38 @@ def metricas_informe(informe: Path) -> dict:
     return res
 
 
+def operaciones(informe: Path) -> dict | None:
+    """Tabla de transacciones (deals) del .htm del tester.
+
+    Devuelve {"curva": [[fecha, balance], ...], "trades": [{"fecha", "simbolo", "volumen", "resultado"}, ...]}
+    donde resultado = beneficio + swap + comisiones de entrada y salida de cada cierre."""
+    if not informe or not Path(informe).exists():
+        return None
+    texto = leer_texto(Path(informe))
+    i = max(texto.find(">Transacciones<"), texto.find(">Deals<"))
+    if i < 0:
+        return None
+    curva, trades = [], []
+    comision_entrada: dict[str, float] = {}
+    for f in re.findall(r"<tr[^>]*>(.*?)</tr>", texto[i:], re.S):
+        c = [html.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<td[^>]*>(.*?)</td>", f, re.S)]
+        if len(c) < 12 or not re.match(r"\d{4}\.\d\d\.\d\d", c[0]):
+            continue
+        balance = _num(c[11])
+        if balance is None:
+            continue
+        fecha, simbolo, tipo, direccion = c[0][:16].replace(".", "-"), c[2], c[3], c[4]
+        comision, swap, beneficio = _num(c[8]) or 0.0, _num(c[9]) or 0.0, _num(c[10]) or 0.0
+        curva.append([fecha, round(balance, 2)])
+        if tipo in ("buy", "sell"):
+            if direccion == "in":
+                comision_entrada[simbolo] = comision_entrada.get(simbolo, 0.0) + comision
+            elif direccion in ("out", "in/out", "out by"):
+                trades.append({"fecha": fecha, "simbolo": simbolo, "volumen": _num(c[5]) or 0.0,
+                               "resultado": round(beneficio + swap + comision + comision_entrada.pop(simbolo, 0.0), 2)})
+    return {"curva": curva, "trades": trades}
+
+
 # columnas del .xml de optimización (inglés / español), por contenido del encabezado
 _COLS_OPT = [
     ("pasada", ("pass", "pasada")),

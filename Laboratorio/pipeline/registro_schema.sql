@@ -57,7 +57,9 @@ CREATE TABLE IF NOT EXISTS experimentos (
     informe_ruta            TEXT,
     duracion_s              REAL,
     cola_id                 INTEGER,            -- trabajo del lanzador que lo produjo
-    pasada                  INTEGER             -- nº de pasada si viene de una optimización
+    pasada                  INTEGER,            -- nº de pasada si viene de una optimización
+    etapa                   TEXT                -- paso del embudo: criba, optimizacion, meseta, wfo_is, wfo_oos,
+                                                -- estres_ticks, estres_spread, montecarlo, examen
 );
 
 CREATE INDEX IF NOT EXISTS ix_exp_creado ON experimentos (creado_en);

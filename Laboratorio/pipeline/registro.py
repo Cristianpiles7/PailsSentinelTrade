@@ -25,7 +25,7 @@ COLUMNAS = (
     "origen", "hipotesis_id", "hipotesis_previa", "estrategia", "ea_id", "version_codigo", "simbolo", "tf",
     "parametros_json", "modelo_tester", "tramo", "periodo_desde", "periodo_hasta", "toca_periodo_reservado",
     "coste_modelo_id", "metrica_principal", "neto_eur", "pf", "sharpe", "r_medio", "dd_pct", "n_operaciones",
-    "veredicto", "motivo", "informe_ruta", "duracion_s", "cola_id", "pasada",
+    "veredicto", "motivo", "informe_ruta", "duracion_s", "cola_id", "pasada", "etapa",
 )
 
 
@@ -37,7 +37,7 @@ def abrir(ruta: Path = DB_DEF) -> sqlite3.Connection:
     con.executescript(SCHEMA.read_text(encoding="utf-8"))
     # migración suave: columnas añadidas después de crear la BBDD
     actuales = {r[1] for r in con.execute("PRAGMA table_info(experimentos)")}
-    for col, tipo in (("cola_id", "INTEGER"), ("pasada", "INTEGER")):
+    for col, tipo in (("cola_id", "INTEGER"), ("pasada", "INTEGER"), ("etapa", "TEXT")):
         if col not in actuales:
             con.execute(f"ALTER TABLE experimentos ADD COLUMN {col} {tipo}")
     con.commit()

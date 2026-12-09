@@ -59,6 +59,15 @@ tbody tr.sel{background:var(--fila-sel)}
 svg{display:block;width:100%;height:auto;overflow:visible}
 svg text{fill:var(--tinta2);font-size:11px}
 .tooltip{position:fixed;pointer-events:none;background:var(--superficie);border:1px solid var(--borde);border-radius:6px;padding:5px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;font-variant-numeric:tabular-nums}
+.cand{display:grid;grid-template-columns:minmax(220px,1.2fr) repeat(6,minmax(110px,1fr));gap:6px;align-items:stretch;margin-bottom:8px}
+.cand .nom{font-weight:600}.cand .nom .sub{font-weight:400;display:block;white-space:normal}
+.paso{border:1px solid var(--borde);border-radius:8px;padding:6px 8px;font-size:12px;cursor:pointer;background:var(--plano)}
+.paso:hover{border-color:var(--eje)}
+.paso .t{color:var(--tinta2);font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+.paso .e{font-weight:600}
+.paso.ok .e::before{content:"✓ ";color:var(--bien)}.paso.ko .e::before{content:"✕ ";color:var(--mal)}.paso.nd{opacity:.55}
+.paso.ko{border-color:var(--mal)}
+@media (max-width:1100px){.cand{grid-template-columns:repeat(3,1fr)}.cand .nom{grid-column:1/-1}}
 .vacio{color:var(--tinta2);padding:20px;text-align:center}
 </style>
 </head>
@@ -70,6 +79,10 @@ svg text{fill:var(--tinta2);font-size:11px}
 </header>
 <main>
   <section class="tarjetas" id="resumen"></section>
+  <section class="panel" id="embudo-panel" style="display:none">
+    <h2 style="font-size:15px;margin:0 0 10px">Embudo por candidato</h2>
+    <div id="embudo"></div>
+  </section>
   <section class="panel">
     <div class="filtros" id="filtros"></div>
     <div class="tabla-wrap"><table id="tabla"><thead></thead><tbody></tbody></table></div>
@@ -119,7 +132,41 @@ const COLS = [
   ["dd_pct", "DD %", v => fmt(v), true], ["n_operaciones", "Ops", v => fmt(v,0), true],
   ["veredicto", "Veredicto", v => v ? `<span class="chip ${esc(v)}">${esc(v)}</span>` : "–"],
 ];
-const FILTROS = [["estrategia","Estrategia"],["simbolo","Símbolo"],["tf","TF"],["veredicto","Veredicto"],["tramo","Tramo"],["origen","Origen"]];
+const FILTROS = [["hipotesis_id","Candidato"],["etapa","Etapa"],["estrategia","Estrategia"],["simbolo","Símbolo"],["tf","TF"],["veredicto","Veredicto"],["tramo","Tramo"],["origen","Origen"]];
+
+// ---------- embudo por candidato
+const PASOS = [
+  ["Criba", ["criba"]], ["Optimización", ["optimizacion"]], ["Meseta", ["meseta"]],
+  ["Walk-forward", ["wfo", "wfo_is", "wfo_oos"]], ["Estrés", ["estres_ticks", "estres_spread", "montecarlo"]], ["Examen", ["examen"]],
+];
+function embudo() {
+  const H = DATOS.hipotesis || [];
+  if (!H.length) return;
+  $("#embudo-panel").style.display = "";
+  $("#embudo").innerHTML = H.map(h => {
+    const filas = E.filter(e => e.hipotesis_id === h.id);
+    const celdas = PASOS.map(([nombre, etapas]) => {
+      const f = filas.filter(e => etapas.includes(e.etapa));
+      if (!f.length) return `<div class="paso nd"><div class="t">${nombre}</div><div class="e">—</div></div>`;
+      // el resumen del paso: la fila de cálculo (meseta, wfo, montecarlo...) o la última descartada
+      const clave = f.find(e => e.etapa === etapas[0] && e.pasada == null) || f[0];
+      const ko = nombre === "Walk-forward" ? (f.find(e => e.etapa === "wfo") || {}).veredicto === "descartado"
+               : f.some(e => e.veredicto === "descartado");
+      const ok = !ko && (nombre === "Optimización" || f.some(e => e.veredicto === "aprobado"));
+      const det = nombre === "Optimización" ? `${f.length} pasadas` : esc((ko ? f.find(e => e.veredicto === "descartado") : clave).motivo || "").slice(0, 90);
+      return `<div class="paso ${ko ? "ko" : ok ? "ok" : "nd"}" data-h="${esc(h.id)}" data-e="${etapas[0]}" title="${esc((ko ? f.find(e => e.veredicto === "descartado") : clave).motivo || "")}">
+        <div class="t">${nombre}</div><div class="e">${ko ? "descartado" : ok ? "superado" : "pendiente"}</div><div class="sub">${det}</div></div>`;
+    }).join("");
+    return `<div class="cand"><div class="nom">${esc(h.id)}<span class="sub">${esc(h.estado)} · ${esc(h.familia || "")}</span>
+      <span class="sub" title="${esc(h.texto_previo)}">${esc((h.texto_previo || "").slice(0, 110))}…</span></div>${celdas}</div>`;
+  }).join("");
+  document.querySelectorAll(".paso[data-h]").forEach(el => el.onclick = () => {
+    filtro = {hipotesis_id: el.dataset.h};
+    document.querySelectorAll("#filtros select").forEach(s => s.value = s.dataset.k === "hipotesis_id" ? el.dataset.h : "");
+    pintarTabla();
+    $("#tabla").scrollIntoView({behavior: "smooth", block: "start"});
+  });
+}
 let orden = {col: "creado_en", asc: false}, filtro = {}, seleccionado = null;
 
 function pintarFiltros() {
@@ -269,7 +316,7 @@ function histograma(res, cont) {
   cont.insertAdjacentHTML("beforeend", `<div class="sub" style="margin-top:4px">${res.length} operaciones · ${g.length} ganadoras (media ${fmt(g.reduce((a,b)=>a+b,0)/(g.length||1))} €) · ${p.length} perdedoras (media ${fmt(p.reduce((a,b)=>a+b,0)/(p.length||1))} €)</div>`);
 }
 
-resumen(); pintarFiltros(); pintarTabla();
+resumen(); pintarFiltros(); embudo(); pintarTabla();
 if (E.length) { seleccionado = filtrados()[0]; pintarTabla(); ficha(seleccionado); }
 </script>
 </body>

@@ -1,6 +1,6 @@
 """Genera el informe HTML del Laboratorio a partir de datos\\laboratorio.db.
 
-Un único fichero autocontenido (CSS y JS en línea, sin internet):
+Un Ãºnico fichero autocontenido (CSS y JS en lÃ­nea, sin internet):
     datos\\informes\\informe_<fecha>.html  y una copia  datos\\informes\\ultimo.html
 
     .\\datos\\python\\python.exe informe\\generar_informe.py [--abrir]
@@ -21,50 +21,11 @@ from pathlib import Path
 LAB = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(LAB / "pipeline"))
 import registro  # noqa: E402
-from mt5lab import leer_texto  # noqa: E402
+import mt5lab  # noqa: E402
 
 DIR_SALIDA = LAB / "datos" / "informes"
 REFERENCIAS = Path(__file__).resolve().parent / "referencias.json"
 PLANTILLA = Path(__file__).resolve().parent / "plantilla_informe.html"
-
-
-def _num(t: str) -> float | None:
-    t = (t or "").replace("\xa0", " ").replace(" ", "")
-    try:
-        return float(t)
-    except ValueError:
-        return None
-
-
-def operaciones_de_informe(ruta: str | None) -> dict | None:
-    """Lee la tabla de transacciones (deals) del .htm del tester.
-
-    Devuelve la curva de balance (fecha, balance) y el resultado de cada cierre
-    (beneficio + swap + comisión de entrada y salida)."""
-    if not ruta or not Path(ruta).exists():
-        return None
-    texto = leer_texto(Path(ruta))
-    i = max(texto.find(">Transacciones<"), texto.find(">Deals<"))
-    if i < 0:
-        return None
-    filas = re.findall(r"<tr[^>]*>(.*?)</tr>", texto[i:], re.S)
-    curva, resultados = [], []
-    comision_entrada: dict[str, float] = {}
-    for f in filas:
-        c = [html.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<td[^>]*>(.*?)</td>", f, re.S)]
-        if len(c) < 12 or not re.match(r"\d{4}\.\d\d\.\d\d", c[0]):
-            continue
-        fecha, tipo, direccion, orden = c[0], c[3], c[4], c[7]
-        comision, swap, beneficio, balance = _num(c[8]) or 0, _num(c[9]) or 0, _num(c[10]) or 0, _num(c[11])
-        if balance is None:
-            continue
-        curva.append([fecha[:16].replace(".", "-"), round(balance, 2)])
-        if tipo in ("buy", "sell"):
-            if direccion == "in":
-                comision_entrada[c[2]] = comision_entrada.get(c[2], 0) + comision
-            elif direccion in ("out", "in/out", "out by"):
-                resultados.append(round(beneficio + swap + comision + comision_entrada.pop(c[2], 0), 2))
-    return {"curva": curva, "resultados": resultados}
 
 
 def cargar_datos() -> dict:
@@ -76,11 +37,12 @@ def cargar_datos() -> dict:
         d = dict(r)
         d["parametros"] = json.loads(d.pop("parametros_json") or "{}")
         d["referencia"] = refs.get(f"{d['ea_id']}|{d['periodo_desde']}|{d['periodo_hasta']}")
-        ops = operaciones_de_informe(d.get("informe_ruta")) if d.get("pasada") is None else None
+        ops = mt5lab.operaciones(d.get("informe_ruta")) if d.get("pasada") is None else None
         d["curva"] = ops["curva"] if ops else []
-        d["resultados"] = ops["resultados"] if ops else []
+        d["resultados"] = [t["resultado"] for t in ops["trades"]] if ops else []
         exps.append(d)
-    return {"generado": datetime.now().strftime("%Y-%m-%d %H:%M"),
+    hipotesis = [dict(h) for h in con.execute("SELECT * FROM hipotesis ORDER BY creado_en DESC")]
+    return {"generado": datetime.now().strftime("%Y-%m-%d %H:%M"), "hipotesis": hipotesis,
             "periodo_reservado_desde": registro.PERIODO_RESERVADO_DESDE, "experimentos": exps}
 
 

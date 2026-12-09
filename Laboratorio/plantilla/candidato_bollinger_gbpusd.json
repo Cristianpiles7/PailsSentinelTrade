@@ -1,0 +1,16 @@
+{
+  "id": "bollrsi_gbpusd_h4_v1",
+  "texto_previo": "Reversión a la media en GBPUSD H4: entrar contra el movimiento cuando el precio cierra fuera de la banda de Bollinger y el RSI confirma sobreventa/sobrecompra; stop a 3 ATR. Debe funcionar con un rango amplio de periodo y desviación, no solo en un punto.",
+  "familia": "reversion",
+  "origen": "laboratorio",
+  "estrategia": "MeanReversion",
+  "fuente": "MT5/Experts/MeanReversion/PST_BollingerRsi_GBPUSD_H4.mq5",
+  "simbolo": "GBPUSD", "tf": "H4",
+  "modelo": 1, "deposito": 10000, "apalancamiento": 100,
+  "inputs": {"InpMaxTotalLossAmount": 1000000},
+  "optimizar": {"InpBbPeriod": [14, 2, 30], "InpBbStd": [1.6, 0.2, 2.6], "InpRsiOversold": [25, 5, 35]},
+  "algoritmo": "completo", "criterio": 0,
+  "is_desde": "2022-01-01",
+  "wfo": {"ventanas": 6, "meses_is": 12, "meses_oos": 3},
+  "umbrales": {"pf_min": 1.05, "ops_min": 30, "eficiencia_min": 0.5, "mc_dd95_max_pct": 10}
+}
