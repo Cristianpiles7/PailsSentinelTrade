@@ -125,7 +125,7 @@ def escribir_ini(tester: Path, spec: dict, nombre: str) -> Path:
 LIMITE = {
     "nucleos": int(os.environ.get("LAB_NUCLEOS", "8")),
     "prioridad": os.environ.get("LAB_PRIORIDAD", "baja"),  # baja = por debajo de lo normal, minima = inactiva
-    "reparto": os.environ.get("LAB_REPARTO", "fisicos"),   # fisicos = un hilo por núcleo físico; seguidos = 0..n-1
+    "reparto": os.environ.get("LAB_REPARTO", "seguidos"),  # seguidos = hilos 0..n-1 (menos núcleos físicos, menos calor); fisicos = uno por núcleo
 }
 
 
@@ -146,7 +146,7 @@ def hilos_permitidos(n: int) -> list[int]:
     logicos = psutil.cpu_count(logical=True) or 1
     fisicos = psutil.cpu_count(logical=False) or logicos
     n = max(1, min(n, logicos))
-    if LIMITE.get("reparto", "fisicos") == "fisicos" and logicos == 2 * fisicos:
+    if LIMITE.get("reparto", "seguidos") == "fisicos" and logicos == 2 * fisicos:
         orden = list(range(0, logicos, 2)) + list(range(1, logicos, 2))
     else:
         orden = list(range(logicos))
