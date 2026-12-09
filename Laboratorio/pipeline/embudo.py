@@ -391,6 +391,9 @@ def main() -> None:
         if not cand.get(k):
             sys.exit(f"falta '{k}' en el candidato")
     ejecutar_embudo(cand, mt5lab.resolver_tester(a.tester), a.sin_cortar)
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "informe"))
+    import generar_informe  # noqa: E402
+    generar_informe.regenerar_silencioso()
 
 
 if __name__ == "__main__":

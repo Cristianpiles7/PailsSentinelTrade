@@ -75,7 +75,7 @@ svg text{fill:var(--tinta2);font-size:11px}
 <header>
   <h1>Laboratorio MT5</h1>
   <span class="sub" id="generado"></span>
-  <span class="der"><button id="tema" title="Cambiar entre modo claro y oscuro">◐ Tema</button></span>
+  <span class="der"><label title="Recarga la página cada minuto para ver los resultados nuevos (el laboratorio regenera ultimo.html al acabar cada trabajo)"><input type="checkbox" id="auto"> Actualizar sola</label> <button id="tema" title="Cambiar entre modo claro y oscuro">◐ Tema</button></span>
 </header>
 <main>
   <section class="tarjetas" id="resumen"></section>
@@ -104,6 +104,17 @@ $("#tema").onclick = () => {
   raiz.dataset.tema = oscuro ? "claro" : "oscuro";
   if (seleccionado) ficha(seleccionado);
 };
+
+// ---------- recarga automática (se recuerda entre recargas)
+const auto = $("#auto");
+try { auto.checked = localStorage.getItem("lab_auto") !== "0"; } catch { auto.checked = true; }
+let temporizador = null;
+function programarRecarga() {
+  clearTimeout(temporizador);
+  if (auto.checked) temporizador = setTimeout(() => location.reload(), 60000);
+}
+auto.onchange = () => { try { localStorage.setItem("lab_auto", auto.checked ? "1" : "0"); } catch {} programarRecarga(); };
+programarRecarga();
 
 // ---------- resumen
 $("#generado").textContent = `Generado ${DATOS.generado} · periodo reservado desde ${DATOS.periodo_reservado_desde}`;

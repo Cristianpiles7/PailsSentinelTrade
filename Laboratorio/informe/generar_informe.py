@@ -46,10 +46,8 @@ def cargar_datos() -> dict:
             "periodo_reservado_desde": registro.PERIODO_RESERVADO_DESDE, "experimentos": exps}
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--abrir", action="store_true", help="abre ultimo.html en el navegador predeterminado")
-    a = ap.parse_args()
+def generar(abrir: bool = False) -> Path:
+    """Regenera el informe y lo copia a ultimo.html. Lo llaman también el embudo y el lanzador al acabar."""
     datos = cargar_datos()
     js = json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")
     pagina = PLANTILLA.read_text(encoding="utf-8").replace("/*__DATOS__*/null", js)
@@ -59,8 +57,23 @@ def main() -> None:
     ultimo = DIR_SALIDA / "ultimo.html"
     shutil.copy2(salida, ultimo)
     print(f"{len(datos['experimentos'])} experimentos -> {salida}")
-    if a.abrir:
+    if abrir:
         os.startfile(ultimo)  # noqa: S606 (Windows: navegador predeterminado)
+    return salida
+
+
+def regenerar_silencioso() -> None:
+    """Para llamar desde otros scripts: si falla el informe, no tumba el trabajo."""
+    try:
+        generar()
+    except Exception as e:  # noqa: BLE001
+        print(f"aviso: no se pudo regenerar el informe: {e}")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--abrir", action="store_true", help="abre ultimo.html en el navegador predeterminado")
+    generar(ap.parse_args().abrir)
 
 
 if __name__ == "__main__":

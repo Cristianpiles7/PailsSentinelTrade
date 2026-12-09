@@ -163,6 +163,17 @@ def correr(con: sqlite3.Connection, tester: Path, spec: dict) -> dict:
     return res
 
 
+_informe_lock = threading.Lock()
+
+
+def _regenerar_informe() -> None:
+    """Tras cada trabajo, ultimo.html se pone al día (con varios terminales, de uno en uno)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "informe"))
+    import generar_informe  # noqa: E402
+    with _informe_lock:
+        generar_informe.regenerar_silencioso()
+
+
 def trabajador(nombre_tester: str, una_vez: bool, db: Path) -> None:
     tester = mt5lab.resolver_tester(nombre_tester)
     con = registro.abrir(db)
@@ -197,6 +208,7 @@ def trabajador(nombre_tester: str, una_vez: bool, db: Path) -> None:
                             (ahora(), f"{e}\n{traceback.format_exc()[-1500:]}", fila["id"]))
                 log(f"[{tester.name}] trabajo {fila['id']} ERROR: {e}")
             con.commit()
+            _regenerar_informe()
     finally:
         lock.unlink(missing_ok=True)
 
