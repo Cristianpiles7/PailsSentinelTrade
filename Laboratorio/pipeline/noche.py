@@ -29,6 +29,15 @@ AZAR = LAB / "datos" / "inventario" / "linea_azar_H1.json"
 RE_FILA = re.compile(r"\s+(\S+)\s+neto\s+(-?[\d.]+)\s+\S\s+PF\s+([\d.]+)\s+(\d+)\s+ops\s+DD\s+([\d.]+)")
 
 
+def leer(ruta: Path) -> str:
+    """Los subprocesos van con -I (ignoran PYTHONIOENCODING) y escriben en cp1252."""
+    b = ruta.read_bytes()
+    try:
+        return b.decode("utf-8")
+    except UnicodeDecodeError:
+        return b.decode("cp1252", errors="replace")
+
+
 def ahora() -> str:
     return time.strftime("%H:%M:%S")
 
@@ -47,7 +56,7 @@ def criba(idea: dict, log: Path) -> list[dict]:
         subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, cwd=str(LAB), env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
     az = json.loads(AZAR.read_text(encoding="utf-8"))["simbolos"]
     filas = []
-    for l in log.read_text(encoding="utf-8", errors="replace").splitlines():
+    for l in leer(log).splitlines():
         m = RE_FILA.match(l)
         if m:
             s = m[1]
@@ -57,12 +66,14 @@ def criba(idea: dict, log: Path) -> list[dict]:
 
 
 def embudo(cand: dict, log: Path) -> str:
+    if log.exists() and "RESULTADO" in leer(log):  # ya hecho en una tanda anterior: no se repite
+        return leer(log)
     ruta = LAB / "plantilla" / f"candidato_{cand['id']}.json"
     ruta.write_text(json.dumps(cand, ensure_ascii=False, indent=1), encoding="utf-8")
     with log.open("w", encoding="utf-8", errors="replace") as f:
         subprocess.run([PY, "-I", "-u", str(LAB / "pipeline" / "embudo.py"), str(ruta), "--sin-cortar"],
                        stdout=f, stderr=subprocess.STDOUT, cwd=str(LAB), env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
-    return log.read_text(encoding="utf-8", errors="replace")
+    return leer(log)
 
 
 def linea(texto: str, clave: str) -> str:
@@ -73,6 +84,7 @@ def linea(texto: str, clave: str) -> str:
 
 
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     cola = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     md = LAB / "datos" / "logs" / f"noche_{time.strftime('%Y%m%d')}.md"
     anotar(md, f"\n# Tanda automática {time.strftime('%Y-%m-%d %H:%M')} ({len(cola['ideas'])} ideas)\n")

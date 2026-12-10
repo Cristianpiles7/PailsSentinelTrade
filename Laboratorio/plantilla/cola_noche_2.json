@@ -1,0 +1,114 @@
+{
+ "ideas": [
+  {
+   "clave": "momento_d1_sincom",
+   "nombre": "Momento de serie temporal D1 (índices, metales, cripto)",
+   "fuente": "Laboratorio/eas/LAB_MomentumSerie.mq5",
+   "tf": "D1",
+   "estrategia": "TrendFollowing",
+   "familia": "tendencia",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,US2000.cash,UKOIL.cash,XAUUSD,XAGUSD,XPTUSD,XCUUSD,BTCUSD,ETHUSD,SOLUSD,XRPUSD,DOGEUSD",
+   "inputs": {},
+   "ops_min": 20,
+   "hipotesis": "Momento de serie temporal (retorno de 120 velas > 0,5 ATR → posición a favor, stop 4 ATR): falló en divisas, pero es la anomalía más documentada en índices, materias primas y cripto. Sin comisión en índices y energía."
+  },
+  {
+   "clave": "keltner_h4_sincom",
+   "nombre": "Ruptura de Keltner H4 (índices, metales, cripto)",
+   "fuente": "Laboratorio/eas/LAB_KeltnerTendencia.mq5",
+   "tf": "H4",
+   "estrategia": "TrendFollowing",
+   "familia": "tendencia",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,US2000.cash,UKOIL.cash,XAUUSD,XAGUSD,XPTUSD,XCUUSD,BTCUSD,ETHUSD,SOLUSD,XRPUSD,DOGEUSD",
+   "inputs": {},
+   "ops_min": 60,
+   "hipotesis": "Cierre fuera del canal de Keltner (EMA20 ± 2 ATR) con stop chandelier 3 ATR: falló en divisas (0/13); en índices, metales y cripto las tendencias son más persistentes."
+  },
+  {
+   "clave": "extremo_h1_sincom",
+   "nombre": "Reversión tras día extremo (índices y energía)",
+   "fuente": "Laboratorio/eas/LAB_ExtremoDiario.mq5",
+   "tf": "H1",
+   "estrategia": "MeanReversion",
+   "familia": "reversion",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,US2000.cash,UKOIL.cash",
+   "inputs": {
+    "InpHoraEntrada": 10
+   },
+   "ops_min": 40,
+   "hipotesis": "Tras un día con cuerpo >= 1,5 ATR, el índice recupera parte al día siguiente (sobrerreacción): objetivo 0,7 ATR, stop 1 ATR, entrada a las 10 h servidor (apertura europea), cierre 22 h. En divisas falló; en índices la reversión a corto plazo está más documentada."
+  },
+  {
+   "clave": "hueco_europa",
+   "nombre": "Hueco de apertura europea (índices europeos)",
+   "fuente": "Laboratorio/eas/LAB_HuecoApertura.mq5",
+   "tf": "M15",
+   "estrategia": "Breakout",
+   "familia": "hueco",
+   "simbolos": "GER40.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,UK100.cash",
+   "inputs": {
+    "InpModo": 1,
+    "InpHoraApertura": 10,
+    "InpMinApertura": 0
+   },
+   "ops_min": 60,
+   "hipotesis": "El hueco de la apertura de las 10 h (servidor) respecto al cierre de la víspera en los índices europeos sin comisión continúa en su dirección (modo sigue, objetivo 2 R, stop 0,5 ATR, cierre 22:45)."
+  },
+  {
+   "clave": "dia_tendencia_fx",
+   "nombre": "Día de tendencia en divisas",
+   "fuente": "Laboratorio/eas/LAB_DiaTendencia.mq5",
+   "tf": "M15",
+   "estrategia": "Momentum",
+   "familia": "momento",
+   "simbolos": "EURUSD,GBPUSD,USDJPY,AUDUSD,USDCAD,USDCHF,NZDUSD,EURGBP,EURJPY,GBPJPY,AUDJPY,CADJPY,CHFJPY,NZDJPY,EURAUD,GBPAUD",
+   "inputs": {},
+   "ops_min": 80,
+   "hipotesis": "Día de tendencia (a las 18 h, rango >= 0,8 ATR y precio en el 15 % extremo → a favor hasta las 22:45): funciona en ETH y oro; en divisas el cierre de Londres/NY también debería prolongar los días direccionales."
+  },
+  {
+   "clave": "ayer_asia_fx",
+   "nombre": "Ruptura de ayer en la sesión asiática (yenes y oceánicas)",
+   "fuente": "Laboratorio/eas/LAB_NR7.mq5",
+   "tf": "M15",
+   "estrategia": "Breakout",
+   "familia": "ruptura",
+   "simbolos": "USDJPY,EURJPY,GBPJPY,AUDJPY,NZDJPY,CADJPY,AUDUSD,NZDUSD,JP225.cash,AUS200.cash",
+   "inputs": {
+    "InpFiltroNR": "false",
+    "InpHoraDesde": 2,
+    "InpHoraHasta": 9
+   },
+   "ops_min": 80,
+   "hipotesis": "La ruptura del máximo/mínimo de ayer funciona en USDJPY en horario europeo; en la sesión asiática (02-09 h) debería funcionar en los yenes, AUD/NZD y los índices de Japón y Australia."
+  },
+  {
+   "clave": "ayer_10_15_fx",
+   "nombre": "Ruptura de ayer 10-15 h en el resto de divisas",
+   "fuente": "Laboratorio/eas/LAB_NR7.mq5",
+   "tf": "M15",
+   "estrategia": "Breakout",
+   "familia": "ruptura",
+   "simbolos": "EURUSD,GBPUSD,AUDUSD,USDCAD,USDCHF,NZDUSD,EURGBP,EURJPY,GBPJPY,AUDJPY,CADJPY,CHFJPY,EURAUD,GBPAUD,XAUUSD,XAUEUR",
+   "inputs": {
+    "InpFiltroNR": "false",
+    "InpHoraDesde": 10,
+    "InpHoraHasta": 15
+   },
+   "ops_min": 100,
+   "hipotesis": "La ruptura del máximo/mínimo de ayer (10-15 h) es apta en USDJPY; probada igual en el resto de divisas principales y oro."
+  },
+  {
+   "clave": "rsi2_h4_sincom",
+   "nombre": "Retroceso RSI(2) H4 (índices sin comisión)",
+   "fuente": "Laboratorio/eas/LAB_PullbackRsi2.mq5",
+   "tf": "H4",
+   "estrategia": "MeanReversion",
+   "familia": "reversion",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,US2000.cash,UKOIL.cash",
+   "inputs": {},
+   "ops_min": 60,
+   "hipotesis": "Retroceso de Connors en H4 (más operaciones que en D1): RSI(2) < 10 sobre la EMA 200 en índices sin comisión."
+  }
+ ]
+}
