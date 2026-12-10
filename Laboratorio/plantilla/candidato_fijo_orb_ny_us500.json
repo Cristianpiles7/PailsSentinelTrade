@@ -1,0 +1,34 @@
+{
+ "familia": "ruptura",
+ "origen": "laboratorio",
+ "estrategia": "Breakout",
+ "fuente": "Laboratorio/eas/LAB_RupturaSesion.mq5",
+ "tf": "M15",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "id": "fijo_orb_ny_us500_m15_v1",
+ "simbolo": "US500.cash",
+ "inputs": {
+  "InpRangoDesde": 16,
+  "InpRangoHasta": 17,
+  "InpUltimaEntrada": 20,
+  "InpCierre": 22,
+  "InpRangoMinAtr": 0.05,
+  "InpRangoMaxAtr": 1.2
+ },
+ "texto_previo": "Modo FIJO (sin reoptimizar): los parámetros son los de fábrica que se escribieron antes de ver ningún dato (objetivo 1,5 R; rango 16-17 h servidor (Nueva York), entrada hasta 20 h, cierre 22 h). Supera al p90 del azar H1 en la criba. El walk-forward mide esos mismos parámetros en 6 ventanas 12/3 meses: debe conservar >= 50 % y ganar en más de la mitad de los trimestres."
+}

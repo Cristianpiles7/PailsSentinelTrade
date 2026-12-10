@@ -193,7 +193,11 @@ def montecarlo_dd(resultados: list[float], deposito: float, n: int, semilla: int
 def ejecutar_embudo(cand: dict, tester: Path, sin_cortar: bool = False) -> None:
     con = registro.abrir()
     u = {**UMBRALES_DEF, **cand.get("umbrales", {})}
-    optim = cand["optimizar"]
+    # modo "fijo" (acordado con el usuario el 2026-12-10): los parámetros se deciden ANTES de mirar
+    # datos y van en "inputs"; no hay optimización ni meseta, y el walk-forward mide esos mismos
+    # parámetros en cada ventana (sin reoptimizar), con la misma exigencia.
+    modo_fijo = cand.get("modo") == "fijo"
+    optim = {} if modo_fijo else cand["optimizar"]
     fijos = cand.get("inputs", {})
     is_desde = cand.get("is_desde", "2022-01-01")
     base = {k: cand[k] for k in ("fuente", "simbolo", "tf", "estrategia", "origen", "deposito", "apalancamiento",
@@ -226,29 +230,37 @@ def ejecutar_embudo(cand: dict, tester: Path, sin_cortar: bool = False) -> None:
         marcar(con, r["cola_id"], "aprobado", f"criba superada: PF {m['pf']}, {m['ops']} ops, neto {m['neto']} €")
         p(f"   PF {m['pf']}, {m['ops']} ops, neto {m['neto']} € -> pasa")
 
+        if modo_fijo:
+            params = dict(fijos)
+            expl = f"modo fijo: sin optimización ni meseta; parámetros decididos de antemano {fijos}"
+            registrar_calculo(con, cand, "meseta", "is", is_desde, FIN_IS, params, "aprobado", expl,
+                              neto_eur=m["neto"], pf=m["pf"], n_operaciones=m["ops"])
+            resumen["meseta"] = {"params": params, "neto": m["neto"], "pf": m["pf"]}
+            p("2-3/6 " + expl)
         # 2. optimización en IS
-        p("2/6 optimización en todo el IS")
-        r = lanzador.correr(con, tester, {**base, "inputs": fijos, "optimizar": optim, "desde": is_desde,
-                                          "hasta": FIN_IS, "tramo": "is", "etapa": "optimizacion"})
-        pasadas = r["pasadas"]
-        marcar(con, r["cola_id"], "pendiente", f"pasada de optimización IS ({len(pasadas)} pasadas)")
-        positivas = sum(1 for q in pasadas if (q.get("neto") or 0) > 0)
-        p(f"   {len(pasadas)} pasadas en {r['segundos']} s; {positivas} con neto > 0")
+        if not modo_fijo:
+          p("2/6 optimización en todo el IS")
+          r = lanzador.correr(con, tester, {**base, "inputs": fijos, "optimizar": optim, "desde": is_desde,
+                                            "hasta": FIN_IS, "tramo": "is", "etapa": "optimizacion"})
+          pasadas = r["pasadas"]
+          marcar(con, r["cola_id"], "pendiente", f"pasada de optimización IS ({len(pasadas)} pasadas)")
+          positivas = sum(1 for q in pasadas if (q.get("neto") or 0) > 0)
+          p(f"   {len(pasadas)} pasadas en {r['segundos']} s; {positivas} con neto > 0")
 
-        # 3. meseta
-        p("3/6 meseta")
-        elegida, expl = elegir_meseta(pasadas, optim, u["pf_min"])
-        if elegida is None:
-            registrar_calculo(con, cand, "meseta", "is", is_desde, FIN_IS, {}, "descartado", expl)
-            fallo("meseta", expl)
-            elegida = max(pasadas, key=lambda q: q.get("neto") or -1e18)
-            expl = "sin meseta; para seguir se usa el mejor bruto " + str(elegida["params"])
-        params = {**fijos, **elegida["params"]}
-        registrar_calculo(con, cand, "meseta", "is", is_desde, FIN_IS, params, "aprobado", expl,
-                          neto_eur=elegida.get("neto"), pf=elegida.get("pf"), sharpe=elegida.get("sharpe"),
-                          dd_pct=elegida.get("dd_equity_pct"), n_operaciones=elegida.get("ops"))
-        resumen["meseta"] = {"params": elegida["params"], "neto": elegida.get("neto"), "pf": elegida.get("pf")}
-        p(f"   {expl}")
+          # 3. meseta
+          p("3/6 meseta")
+          elegida, expl = elegir_meseta(pasadas, optim, u["pf_min"])
+          if elegida is None:
+              registrar_calculo(con, cand, "meseta", "is", is_desde, FIN_IS, {}, "descartado", expl)
+              fallo("meseta", expl)
+              elegida = max(pasadas, key=lambda q: q.get("neto") or -1e18)
+              expl = "sin meseta; para seguir se usa el mejor bruto " + str(elegida["params"])
+          params = {**fijos, **elegida["params"]}
+          registrar_calculo(con, cand, "meseta", "is", is_desde, FIN_IS, params, "aprobado", expl,
+                            neto_eur=elegida.get("neto"), pf=elegida.get("pf"), sharpe=elegida.get("sharpe"),
+                            dd_pct=elegida.get("dd_equity_pct"), n_operaciones=elegida.get("ops"))
+          resumen["meseta"] = {"params": elegida["params"], "neto": elegida.get("neto"), "pf": elegida.get("pf")}
+          p(f"   {expl}")
 
         # 4. walk-forward
         w = {"ventanas": 6, "meses_is": 12, "meses_oos": 3, **cand.get("wfo", {})}
@@ -260,13 +272,19 @@ def ejecutar_embudo(cand: dict, tester: Path, sin_cortar: bool = False) -> None:
             oos_fin = sumar_meses(oos_ini, w["meses_oos"]) - timedelta(days=1)
             is_ini = sumar_meses(oos_ini, -w["meses_is"])
             is_fin = oos_ini - timedelta(days=1)
-            ro = lanzador.correr(con, tester, {**base, "inputs": fijos, "optimizar": optim,
-                                               "desde": is_ini.isoformat(), "hasta": is_fin.isoformat(),
-                                               "tramo": f"wfo_{k + 1}", "etapa": "wfo_is"})
-            el, ex = elegir_meseta(ro["pasadas"], optim, u["pf_min"])
-            if el is None:  # sin meseta en esta ventana: se usa el mejor bruto, y se anota
-                el = max(ro["pasadas"], key=lambda q: q.get("neto") or -1e18)
-                ex = "sin meseta, se usa el mejor bruto: " + ex
+            if modo_fijo:
+                ro = lanzador.correr(con, tester, {**base, "inputs": fijos,
+                                                   "desde": is_ini.isoformat(), "hasta": is_fin.isoformat(),
+                                                   "tramo": f"wfo_{k + 1}", "etapa": "wfo_is"})
+                el, ex = {"params": {}, "neto": ro["metricas"]["neto"]}, "parámetros fijos"
+            else:
+                ro = lanzador.correr(con, tester, {**base, "inputs": fijos, "optimizar": optim,
+                                                   "desde": is_ini.isoformat(), "hasta": is_fin.isoformat(),
+                                                   "tramo": f"wfo_{k + 1}", "etapa": "wfo_is"})
+                el, ex = elegir_meseta(ro["pasadas"], optim, u["pf_min"])
+                if el is None:  # sin meseta en esta ventana: se usa el mejor bruto, y se anota
+                    el = max(ro["pasadas"], key=lambda q: q.get("neto") or -1e18)
+                    ex = "sin meseta, se usa el mejor bruto: " + ex
             marcar(con, ro["cola_id"], "pendiente", f"ventana {k + 1} IS; elegido {el['params']} ({ex[:120]})")
             rt = lanzador.correr(con, tester, {**base, "inputs": {**fijos, **el["params"]},
                                                "desde": oos_ini.isoformat(), "hasta": oos_fin.isoformat(),
@@ -396,7 +414,7 @@ def main() -> None:
         cand.setdefault("aceptar_fallos", {})[et.strip()] = mot.strip() or "aceptado por el usuario"
     mt5lab.limitar_cpu(a.nucleos, a.prioridad)
     p(f"límite de CPU: {mt5lab.LIMITE['nucleos']} núcleos, prioridad {mt5lab.LIMITE['prioridad']}")
-    for k in ("id", "texto_previo", "optimizar"):
+    for k in ("id", "texto_previo") + (() if cand.get("modo") == "fijo" else ("optimizar",)):
         if not cand.get(k):
             sys.exit(f"falta '{k}' en el candidato")
     ejecutar_embudo(cand, mt5lab.resolver_tester(a.tester), a.sin_cortar)

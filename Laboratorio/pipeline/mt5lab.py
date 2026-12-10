@@ -195,7 +195,44 @@ def _aplicar_limites(tester: Path, vistos: set[int]) -> None:
             continue
 
 
+def _cerrojo(tester: Path, espera_max_s: int = 3 * 3600):
+    """Cerrojo exclusivo por copia del tester (incidente 2026-12-10: dos embudos a la vez chocaban).
+    Si otro proceso del laboratorio usa esta copia, se espera en vez de fallar. El sistema libera
+    el cerrojo si el proceso muere."""
+    import msvcrt
+    f = open(tester / "lab.lock", "a+b")
+    t0 = time.time()
+    while True:
+        try:
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+            return f
+        except OSError:
+            if time.time() - t0 > espera_max_s:
+                f.close()
+                raise ErrorMT5(f"{tester.name} lleva más de {espera_max_s // 60} min ocupado por otro proceso")
+            time.sleep(5)
+
+
 def ejecutar(tester: Path, ini: Path, timeout_s: int) -> float:
+    cerrojo = _cerrojo(tester)
+    try:
+        return _ejecutar(tester, ini, timeout_s)
+    finally:
+        try:
+            import msvcrt
+            cerrojo.seek(0)
+            msvcrt.locking(cerrojo.fileno(), msvcrt.LK_UNLCK, 1)
+        except OSError:
+            pass
+        cerrojo.close()
+
+
+def _ejecutar(tester: Path, ini: Path, timeout_s: int) -> float:
+    for _ in range(12):  # un terminal que se está cerrando tarda unos segundos en soltar la copia
+        if not terminal_abierto(tester):
+            break
+        time.sleep(5)
     if terminal_abierto(tester):
         raise ErrorMT5(f"{tester.name} ya está abierto: el tester por CLI necesita el terminal cerrado")
     t0 = time.time()
