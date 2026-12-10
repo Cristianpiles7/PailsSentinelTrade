@@ -24,6 +24,23 @@
    ]
   },
   {
+   "id": "orb_fijo_us100_ny",
+   "nombre": "Ruptura de la 1.ª hora de Nueva York en US100 (parámetros fijos)",
+   "familia": "Ruptura intradía",
+   "donde": "US100 M15",
+   "estado": "aprobada",
+   "cayo_en": "",
+   "resumen": "Modo fijo (parámetros de fábrica, sin reoptimizar): rango 16-17 h servidor, entrada hasta las 20 h, objetivo 1,5 R, rango máx. 1,2 ATR, cierre 22 h, riesgo 0,30 %. Walk-forward 97 % (4/6), ticks +755 €, spread ×2 +313 €, Monte Carlo DD95 9,7 %. Examen aprobado por poco: ventaja pequeña.",
+   "clave": "examen sep-dic +34 €, PF 1,07, DD 1,6 %",
+   "cestas": [
+    "apertura de Nueva York (16-17"
+   ],
+   "hipotesis": [
+    "fijo_orb_ny_us100_m15_v2_r030",
+    "fijo_orb_ny_us100_m15_v1"
+   ]
+  },
+  {
    "id": "ruptura_asiatica_tendencia",
    "nombre": "Ruptura asiática + filtro de tendencia",
    "familia": "Ruptura intradía",
@@ -318,6 +335,48 @@
     "primera hora y media de Nueva York"
    ],
    "hipotesis": []
+  },
+  {
+   "id": "rupturas_fijas",
+   "nombre": "Rupturas con parámetros fijos (resto)",
+   "familia": "Ruptura intradía",
+   "donde": "Índices y divisas M15",
+   "estado": "descartada",
+   "cayo_en": "walk-forward / examen",
+   "resumen": "Las rupturas que superaban al azar, repetidas sin reoptimizar. USDJPY asiática pasó todo con riesgo 0,40 % pero SUSPENDIÓ el examen (−88 €). US100 apertura europea: spread ×2 la deja a cero. US500, GER40, GBPJPY, GBPAUD y EURUSD fallan el walk-forward.",
+   "clave": "USDJPY: examen −88 €",
+   "cestas": [],
+   "hipotesis": [
+    "fijo_asia_usdjpy_m15_v2_r040",
+    "fijo_asia_usdjpy_m15_v1",
+    "fijo_orb_eu_us100_m15_v1",
+    "fijo_orb_ny_us500_m15_v1",
+    "fijo_orb_eu_ger40_m15_v1",
+    "fijo_asia_eurusd_m15_v1",
+    "fijo_asia_gbpjpy_m15_v1",
+    "fijo_asia_gbpaud_m15_v1"
+   ]
+  },
+  {
+   "id": "compresion",
+   "nombre": "Ruptura tras compresión de volatilidad",
+   "familia": "Volatilidad",
+   "donde": "34 símbolos M15",
+   "estado": "descartada",
+   "cayo_en": "examen",
+   "resumen": "Ancho de Bollinger(20,2) en mínimos de 100 velas → primer cierre fuera de bandas (9-19 h), objetivo 2 R, cierre 22 h. Supera al azar en 8 de 34. En modo fijo GER40 pasó todo (walk-forward 127 %, 5/6) con riesgo 0,30 %, pero SUSPENDIÓ el examen (−58 €, 19 ops). TSLA, GBPAUD, GBPJPY y USDJPY fallan el walk-forward.",
+   "clave": "GER40: examen −58 €",
+   "cestas": [
+    "Ruptura tras compresión de volatilidad"
+   ],
+   "hipotesis": [
+    "fijo_compresion_ger40_m15_v2_r030",
+    "fijo_compresion_ger40_m15_v1",
+    "fijo_compresion_tsla_m15_v1",
+    "fijo_compresion_gbpaud_m15_v1",
+    "fijo_compresion_gbpjpy_m15_v1",
+    "fijo_compresion_usdjpy_m15_v1"
+   ]
   }
  ]
 }
