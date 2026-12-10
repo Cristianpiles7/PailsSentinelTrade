@@ -397,6 +397,34 @@
     "fijo_nr7_jp225_m15_v1",
     "fijo_nr7_usoil_m15_v1"
    ]
+  },
+  {
+   "id": "ruptura_volumen",
+   "nombre": "Ruptura del canal con volumen alto",
+   "familia": "Ruptura",
+   "donde": "34 símbolos H1",
+   "estado": "descartada",
+   "cayo_en": "cesta",
+   "resumen": "Cierre H1 fuera del canal de 20 velas con volumen de ticks ≥ 1,8× la media; stop 1 ATR, objetivo 2 R, cierre 22 h. Solo 5 de 34 superan al azar (lo esperable por suerte) y 25 pierden: el volumen no filtra las rupturas buenas.",
+   "clave": "5/34 superan al azar",
+   "cestas": [
+    "Ruptura con volumen"
+   ],
+   "hipotesis": []
+  },
+  {
+   "id": "momento_intradia",
+   "nombre": "Momento intradía (1.ª media hora → última)",
+   "familia": "Momento",
+   "donde": "Índices, acciones, petróleo y metales M5",
+   "estado": "descartada",
+   "cayo_en": "cesta",
+   "resumen": "El signo de 16:30-17:00 servidor decide la operación de 22:30-22:55. Pierde en 17 de 19 (PF mediano 0,82): el efecto académico no sobrevive al spread de un CFD en 25 minutos.",
+   "clave": "2/19 positivos",
+   "cestas": [
+    "Momento intradía"
+   ],
+   "hipotesis": []
   }
  ]
 }
