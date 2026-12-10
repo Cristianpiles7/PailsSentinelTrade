@@ -7,328 +7,208 @@
 <style>
 :root{
   --plano:#f9f9f9;--superficie:#ffffff;--tinta:#191919;--tinta2:#666666;--rejilla:#e7e7e7;--eje:#c2c2c2;
-  --borde:#e2e2e2;--serie:#257de0;--ganancia:#257de0;--perdida:#f47230;--bien:#006c10;--mal:#c2302f;
-  --fila-hover:#f1f6fd;--fila-sel:#e3eefc;--chip:#f0f0f0;
+  --borde:#e2e2e2;--chip:#f0f0f0;--bien:#0a7a1f;--bien-f:#e6f4e8;--mal:#c2302f;--mal-f:#fbe9e8;
+  --aviso:#9a6200;--aviso-f:#fdf2dc;--info:#1f6fc7;--info-f:#e5effb;--gris:#8a8a8a;--gris-f:#f0f0f0;
 }
 @media (prefers-color-scheme: dark){:root:not([data-tema=claro]){
   --plano:#0b0b0b;--superficie:#191919;--tinta:#efefef;--tinta2:#9c9c9c;--rejilla:#303030;--eje:#474747;
-  --borde:#2c2c2c;--serie:#338ced;--ganancia:#338ced;--perdida:#e76624;--bien:#53c556;--mal:#eb6263;
-  --fila-hover:#1f2a38;--fila-sel:#22334a;--chip:#262626;}}
+  --borde:#2c2c2c;--chip:#262626;--bien:#5cc96a;--bien-f:#16301a;--mal:#ef6b6a;--mal-f:#3a1817;
+  --aviso:#e8b04a;--aviso-f:#3a2a0c;--info:#6aa9ef;--info-f:#14263b;--gris:#8a8a8a;--gris-f:#242424;}}
 :root[data-tema=oscuro]{
   --plano:#0b0b0b;--superficie:#191919;--tinta:#efefef;--tinta2:#9c9c9c;--rejilla:#303030;--eje:#474747;
-  --borde:#2c2c2c;--serie:#338ced;--ganancia:#338ced;--perdida:#e76624;--bien:#53c556;--mal:#eb6263;
-  --fila-hover:#1f2a38;--fila-sel:#22334a;--chip:#262626;}
+  --borde:#2c2c2c;--chip:#262626;--bien:#5cc96a;--bien-f:#16301a;--mal:#ef6b6a;--mal-f:#3a1817;
+  --aviso:#e8b04a;--aviso-f:#3a2a0c;--info:#6aa9ef;--info-f:#14263b;--gris:#8a8a8a;--gris-f:#242424;}
 *{box-sizing:border-box}
 body{margin:0;background:var(--plano);color:var(--tinta);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
-header{display:flex;align-items:baseline;gap:16px;padding:20px 28px 8px}
+header{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px 16px;padding:20px 28px 6px}
 h1{font-size:20px;margin:0;font-weight:600}
+h2{font-size:16px;margin:4px 0 10px;font-weight:600}
 .sub{color:var(--tinta2);font-size:13px}
-.der{margin-left:auto}
-button,select{font:inherit;color:var(--tinta);background:var(--superficie);border:1px solid var(--borde);border-radius:6px;padding:5px 10px;cursor:pointer}
-button:hover,select:hover{border-color:var(--eje)}
-main{padding:8px 28px 40px;display:grid;gap:16px}
-.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.der{margin-left:auto;display:flex;gap:10px;align-items:center}
+button{font:inherit;color:var(--tinta);background:var(--superficie);border:1px solid var(--borde);border-radius:6px;padding:5px 10px;cursor:pointer}
+button:hover{border-color:var(--eje)}
+button.activo{background:var(--tinta);color:var(--superficie);border-color:var(--tinta)}
+main{padding:8px 28px 40px;display:grid;gap:16px;max-width:1300px}
+.panel{background:var(--superficie);border:1px solid var(--borde);border-radius:10px;padding:14px 16px}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .tarjeta{background:var(--superficie);border:1px solid var(--borde);border-radius:10px;padding:12px 14px}
 .tarjeta .et{color:var(--tinta2);font-size:12px}
-.tarjeta .v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
-.tarjeta .d{color:var(--tinta2);font-size:12px}
-.panel{background:var(--superficie);border:1px solid var(--borde);border-radius:10px;padding:14px}
-.filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-.filtros label{color:var(--tinta2);font-size:12px;display:flex;gap:6px;align-items:center}
-.tabla-wrap{overflow:auto;max-height:52vh}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:6px 10px;border-bottom:1px solid var(--rejilla);white-space:nowrap;text-align:left}
-th{position:sticky;top:0;background:var(--superficie);color:var(--tinta2);font-weight:600;font-size:12px;cursor:pointer;user-select:none}
-th.num,td.num{text-align:right}
-th .flecha{opacity:.6}
-tbody tr{cursor:pointer}
-tbody tr:hover{background:var(--fila-hover)}
-tbody tr.sel{background:var(--fila-sel)}
-.pos{color:var(--bien)}.neg{color:var(--mal)}
-.chip{display:inline-block;padding:1px 8px;border-radius:10px;background:var(--chip);font-size:12px}
-.chip.aprobado::before{content:"✓ "}.chip.descartado::before{content:"✕ "}.chip.pendiente::before{content:"… "}
-.reservado{font-size:11px;color:var(--tinta2)}
-.ficha{display:none}
-.ficha.visible{display:grid;gap:14px;grid-template-columns:minmax(260px,1fr) 2fr}
-@media (max-width:900px){.ficha.visible{grid-template-columns:1fr}}
-.ficha h2{font-size:16px;margin:0 0 6px}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px}
-.kv dt{color:var(--tinta2)}.kv dd{margin:0;font-variant-numeric:tabular-nums}
-.ficha>div{min-width:0}
-.graf h3{font-size:13px;margin:4px 0;color:var(--tinta2);font-weight:600}
-svg{display:block;width:100%;height:auto;overflow:visible}
-svg text{fill:var(--tinta2);font-size:11px}
-.tooltip{position:fixed;pointer-events:none;background:var(--superficie);border:1px solid var(--borde);border-radius:6px;padding:5px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;font-variant-numeric:tabular-nums}
-.cand{display:grid;grid-template-columns:minmax(220px,1.2fr) repeat(6,minmax(110px,1fr));gap:6px;align-items:stretch;margin-bottom:8px}
-.cand .nom{font-weight:600}.cand .nom .sub{font-weight:400;display:block;white-space:normal}
-.paso{border:1px solid var(--borde);border-radius:8px;padding:6px 8px;font-size:12px;cursor:pointer;background:var(--plano)}
-.paso:hover{border-color:var(--eje)}
-.paso .t{color:var(--tinta2);font-size:11px;text-transform:uppercase;letter-spacing:.03em}
-.paso .e{font-weight:600}
-.paso.ok .e::before{content:"✓ ";color:var(--bien)}.paso.ko .e::before{content:"✕ ";color:var(--mal)}.paso.nd{opacity:.55}
-.paso.ko{border-color:var(--mal)}
-@media (max-width:1100px){.cand{grid-template-columns:repeat(3,1fr)}.cand .nom{grid-column:1/-1}}
-.vacio{color:var(--tinta2);padding:20px;text-align:center}
+.tarjeta .v{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.pasos{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.pasos .n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--chip);font-size:12px;font-weight:600;margin-right:4px}
+.flecha{color:var(--tinta2)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.idea{background:var(--superficie);border:1px solid var(--borde);border-left:4px solid var(--gris);border-radius:10px;padding:12px 16px}
+.idea.aprobada{border-left-color:var(--bien)} .idea.descartada{border-left-color:var(--mal)}
+.idea.en_curso{border-left-color:var(--info)} .idea.pendiente{border-left-color:var(--gris)}
+.idea-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;cursor:pointer}
+.idea-cab .nombre{font-weight:600;font-size:15px}
+.idea .meta{color:var(--tinta2);font-size:13px}
+.idea .clave{font-variant-numeric:tabular-nums;font-size:13px;margin-left:auto}
+.idea .resumen{margin:6px 0 0;font-size:13.5px}
+.insignia{display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.i-aprobada,.p-ok{color:var(--bien);background:var(--bien-f)}
+.i-descartada,.p-mal{color:var(--mal);background:var(--mal-f)}
+.i-en_curso{color:var(--info);background:var(--info-f)}
+.i-pendiente,.p-no{color:var(--gris);background:var(--gris-f)}
+.p-aceptado{color:var(--aviso);background:var(--aviso-f)}
+.detalle{margin-top:12px;display:none;gap:14px}
+.idea.abierta .detalle{display:grid}
+.flechita{color:var(--tinta2);font-size:12px}
+.tabla-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}
+th,td{padding:5px 9px;border-bottom:1px solid var(--rejilla);white-space:nowrap;text-align:left}
+th{color:var(--tinta2);font-weight:600;font-size:12px}
+td.num,th.num{text-align:right}
+.pos{color:var(--bien)} .neg{color:var(--mal)}
+.chip-paso{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;cursor:help}
+.tit-sec{font-size:13px;font-weight:600;margin:2px 0 6px}
+.texto-h{color:var(--tinta2);font-size:12.5px;white-space:normal;max-width:900px}
+details>summary{cursor:pointer;font-weight:600;padding:2px 0}
+.leyenda{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--tinta2);align-items:center}
+@media (max-width:700px){header,main{padding-left:12px;padding-right:12px}.idea .clave{margin-left:0}}
 </style>
 </head>
 <body>
 <header>
   <h1>Laboratorio MT5</h1>
   <span class="sub" id="generado"></span>
-  <span class="der"><label title="Recarga la página cada minuto para ver los resultados nuevos (el laboratorio regenera ultimo.html al acabar cada trabajo)"><input type="checkbox" id="auto"> Actualizar sola</label> <button id="tema" title="Cambiar entre modo claro y oscuro">◐ Tema</button></span>
+  <span class="der"><label class="sub" title="Recarga la página cada minuto (el laboratorio regenera el informe al acabar cada trabajo)"><input type="checkbox" id="auto"> Actualizar sola</label>
+  <button id="tema" title="Cambiar entre modo claro y oscuro">◐ Tema</button></span>
 </header>
 <main>
-  <section class="tarjetas" id="resumen"></section>
-  <section class="panel" id="embudo-panel" style="display:none">
-    <h2 style="font-size:15px;margin:0 0 10px">Embudo por candidato</h2>
-    <div id="embudo"></div>
+  <section class="tarjetas" id="tarjetas"></section>
+
+  <section class="panel">
+    <h2>Cómo se juzga una idea</h2>
+    <div class="pasos">
+      <span><span class="n">1</span><b>Criba</b>: gana al 90 % mejor del azar en el mismo símbolo</span><span class="flecha">→</span>
+      <span><span class="n">2</span><b>Meseta</b>: una zona de parámetros estable, no un pico</span><span class="flecha">→</span>
+      <span><span class="n">3</span><b>Walk-forward</b>: optimiza 12 meses, prueba los 3 siguientes (×6); conserva ≥ 50 %</span><span class="flecha">→</span>
+      <span><span class="n">4</span><b>Estrés</b>: ticks reales, spread ×2, Monte Carlo (caída 95 % ≤ 10 %)</span><span class="flecha">→</span>
+      <span><span class="n">5</span><b>Examen</b>: una sola vez, en meses que nada ha tocado (desde <span id="reservado"></span>)</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="filtros" id="filtros"></div>
+  </section>
+  <section id="ideas" style="display:grid;gap:10px"></section>
+
+  <section class="panel">
+    <details id="sueltos-d"><summary>Embudos antiguos o sin idea asignada (<span id="n-sueltos"></span>)</summary>
+      <p class="sub">Los ids sin «_corregido» de tus EAs reales son anteriores al arreglo del 9-dic (el tester heredaba parámetros de la prueba anterior): no son fiables.</p>
+      <div id="sueltos"></div></details>
   </section>
   <section class="panel">
-    <div class="filtros" id="filtros"></div>
-    <div class="tabla-wrap"><table id="tabla"><thead></thead><tbody></tbody></table></div>
+    <details><summary>Últimos 200 experimentos (registro técnico)</summary><div class="tabla-wrap" id="recientes"></div></details>
   </section>
-  <section class="panel ficha" id="ficha"></section>
 </main>
-<div class="tooltip" id="tip"></div>
 <script>
 const DATOS = /*__DATOS__*/null;
-const E = DATOS.experimentos;
 const $ = s => document.querySelector(s);
-const fmt = (v, d=2) => v == null || isNaN(v) ? "–" : Number(v).toLocaleString("es-ES", {minimumFractionDigits:d, maximumFractionDigits:d});
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur = v => v == null ? "—" : (v >= 0 ? "+" : "−") + Math.abs(v).toLocaleString("es-ES", {maximumFractionDigits: 0}) + " €";
+const num = (v, d=2) => v == null ? "—" : Number(v).toLocaleString("es-ES", {minimumFractionDigits: d, maximumFractionDigits: d});
+const cls = v => v == null ? "" : (v > 0 ? "pos" : v < 0 ? "neg" : "");
 
-// ---------- tema
+// ---------- tema y recarga automática
 const raiz = document.documentElement;
+try { const t = localStorage.getItem("lab_tema"); if (t) raiz.dataset.tema = t; } catch {}
 $("#tema").onclick = () => {
-  const oscuro = raiz.dataset.tema ? raiz.dataset.tema === "oscuro" : matchMedia("(prefers-color-scheme: dark)").matches;
-  raiz.dataset.tema = oscuro ? "claro" : "oscuro";
-  if (seleccionado) ficha(seleccionado);
+  const oscuroAhora = raiz.dataset.tema ? raiz.dataset.tema === "oscuro" : matchMedia("(prefers-color-scheme: dark)").matches;
+  raiz.dataset.tema = oscuroAhora ? "claro" : "oscuro";
+  try { localStorage.setItem("lab_tema", raiz.dataset.tema); } catch {}
 };
-
-// ---------- recarga automática (se recuerda entre recargas)
 const auto = $("#auto");
 try { auto.checked = localStorage.getItem("lab_auto") !== "0"; } catch { auto.checked = true; }
 let temporizador = null;
-function programarRecarga() {
-  clearTimeout(temporizador);
-  if (auto.checked) temporizador = setTimeout(() => location.reload(), 60000);
-}
+function programarRecarga() { clearTimeout(temporizador); if (auto.checked) temporizador = setTimeout(() => location.reload(), 60000); }
 auto.onchange = () => { try { localStorage.setItem("lab_auto", auto.checked ? "1" : "0"); } catch {} programarRecarga(); };
 programarRecarga();
 
-// ---------- resumen
-$("#generado").textContent = `Generado ${DATOS.generado} · periodo reservado desde ${DATOS.periodo_reservado_desde}`;
-function resumen() {
-  const cuenta = k => E.filter(e => e.veredicto === k).length;
-  const porOrigen = {};
-  E.forEach(e => porOrigen[e.origen] = (porOrigen[e.origen] || 0) + 1);
-  const t = [
-    ["Experimentos", E.length, Object.entries(porOrigen).map(([k,v]) => `${k}: ${v}`).join(" · ") || "—"],
-    ["Aprobados", cuenta("aprobado"), ""],
-    ["Descartados", cuenta("descartado"), ""],
-    ["Pendientes", cuenta("pendiente"), ""],
-    ["Tocan el reservado", E.filter(e => e.toca_periodo_reservado).length, `desde ${DATOS.periodo_reservado_desde}`],
-  ];
-  $("#resumen").innerHTML = t.map(([et, v, d]) =>
-    `<div class="tarjeta"><div class="et">${et}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
-}
+// ---------- cabecera y tarjetas
+$("#generado").textContent = "Actualizado " + DATOS.generado;
+$("#reservado").textContent = DATOS.periodo_reservado_desde;
+const ESTADOS = {aprobada: ["✓", "Aprobada"], descartada: ["✗", "Descartada"], en_curso: ["◔", "En curso"], pendiente: ["○", "Por probar"]};
+const cuenta = e => DATOS.ideas.filter(i => i.estado === e).length;
+$("#tarjetas").innerHTML = [
+  ["Aprobadas", cuenta("aprobada")], ["Descartadas", cuenta("descartada")], ["En curso", cuenta("en_curso")],
+  ["Por probar", cuenta("pendiente")], ["Experimentos", DATOS.total_experimentos.toLocaleString("es-ES")],
+  ["Símbolos descargados", DATOS.simbolos_descargados]
+].map(([e, v]) => `<div class="tarjeta"><div class="et">${e}</div><div class="v">${v}</div></div>`).join("");
 
-// ---------- tabla
-const COLS = [
-  ["creado_en", "Fecha", v => esc((v||"").slice(0,16).replace("T"," "))],
-  ["origen", "Origen"], ["estrategia", "Estrategia"], ["ea_id", "EA"], ["simbolo", "Símbolo"], ["tf", "TF"],
-  ["tramo", "Tramo"], ["modelo_tester", "Modelo", v => ({0:"todos ticks",1:"OHLC M1",4:"ticks reales"}[v] ?? esc(v))],
-  ["neto_eur", "Neto €", v => `<span class="${v>0?"pos":v<0?"neg":""}">${fmt(v)}</span>`, true],
-  ["pf", "PF", v => fmt(v), true], ["sharpe", "Sharpe", v => fmt(v), true],
-  ["dd_pct", "DD %", v => fmt(v), true], ["n_operaciones", "Ops", v => fmt(v,0), true],
-  ["veredicto", "Veredicto", v => v ? `<span class="chip ${esc(v)}">${esc(v)}</span>` : "–"],
-];
-const FILTROS = [["hipotesis_id","Candidato"],["etapa","Etapa"],["estrategia","Estrategia"],["simbolo","Símbolo"],["tf","TF"],["veredicto","Veredicto"],["tramo","Tramo"],["origen","Origen"]];
-
-// ---------- embudo por candidato
-const PASOS = [
-  ["Criba", ["criba"]], ["Optimización", ["optimizacion"]], ["Meseta", ["meseta"]],
-  ["Walk-forward", ["wfo", "wfo_is", "wfo_oos"]], ["Estrés", ["estres_ticks", "estres_spread", "montecarlo"]], ["Examen", ["examen"]],
-];
-function embudo() {
-  const H = DATOS.hipotesis || [];
-  if (!H.length) return;
-  $("#embudo-panel").style.display = "";
-  $("#embudo").innerHTML = H.map(h => {
-    const filas = E.filter(e => e.hipotesis_id === h.id);
-    const celdas = PASOS.map(([nombre, etapas]) => {
-      const f = filas.filter(e => etapas.includes(e.etapa));
-      if (!f.length) return `<div class="paso nd"><div class="t">${nombre}</div><div class="e">—</div></div>`;
-      // el resumen del paso: la fila de cálculo (meseta, wfo, montecarlo...) o la última descartada
-      const clave = f.find(e => e.etapa === etapas[0] && e.pasada == null) || f[0];
-      const ko = nombre === "Walk-forward" ? (f.find(e => e.etapa === "wfo") || {}).veredicto === "descartado"
-               : f.some(e => e.veredicto === "descartado");
-      const ok = !ko && (nombre === "Optimización" || f.some(e => e.veredicto === "aprobado"));
-      const det = nombre === "Optimización" ? `${f.length} pasadas` : esc((ko ? f.find(e => e.veredicto === "descartado") : clave).motivo || "").slice(0, 90);
-      return `<div class="paso ${ko ? "ko" : ok ? "ok" : "nd"}" data-h="${esc(h.id)}" data-e="${etapas[0]}" title="${esc((ko ? f.find(e => e.veredicto === "descartado") : clave).motivo || "")}">
-        <div class="t">${nombre}</div><div class="e">${ko ? "descartado" : ok ? "superado" : "pendiente"}</div><div class="sub">${det}</div></div>`;
-    }).join("");
-    return `<div class="cand"><div class="nom">${esc(h.id)}<span class="sub">${esc(h.estado)} · ${esc(h.familia || "")}</span>
-      <span class="sub" title="${esc(h.texto_previo)}">${esc((h.texto_previo || "").slice(0, 110))}…</span></div>${celdas}</div>`;
-  }).join("");
-  document.querySelectorAll(".paso[data-h]").forEach(el => el.onclick = () => {
-    filtro = {hipotesis_id: el.dataset.h};
-    document.querySelectorAll("#filtros select").forEach(s => s.value = s.dataset.k === "hipotesis_id" ? el.dataset.h : "");
-    pintarTabla();
-    $("#tabla").scrollIntoView({behavior: "smooth", block: "start"});
-  });
-}
-let orden = {col: "creado_en", asc: false}, filtro = {}, seleccionado = null;
-
+// ---------- filtros
+let filtro = "todas";
+const FILTROS = [["todas", "Todas"], ["aprobada", "✓ Aprobadas"], ["descartada", "✗ Descartadas"], ["en_curso", "◔ En curso"], ["pendiente", "○ Por probar"]];
 function pintarFiltros() {
-  const html = FILTROS.map(([k, et]) => {
-    const vals = [...new Set(E.map(e => e[k]).filter(v => v != null && v !== ""))].sort();
-    return `<label>${et}<select data-k="${k}"><option value="">Todos</option>${vals.map(v => `<option>${esc(v)}</option>`).join("")}</select></label>`;
-  }).join("") + `<span class="der"><span class="sub" id="cuenta"></span> <button id="csv">Exportar CSV</button></span>`;
-  $("#filtros").innerHTML = html;
-  document.querySelectorAll("#filtros select").forEach(s => s.onchange = () => { filtro[s.dataset.k] = s.value; pintarTabla(); });
-  $("#csv").onclick = exportarCSV;
-}
-function filtrados() {
-  const f = E.filter(e => Object.entries(filtro).every(([k, v]) => !v || String(e[k]) === v));
-  const {col, asc} = orden;
-  return f.sort((a, b) => {
-    const x = a[col], y = b[col];
-    if (x == null) return 1; if (y == null) return -1;
-    return (x > y ? 1 : x < y ? -1 : 0) * (asc ? 1 : -1);
-  });
-}
-function pintarTabla() {
-  $("#tabla thead").innerHTML = "<tr>" + COLS.map(([k, et, , num]) =>
-    `<th data-k="${k}" class="${num?"num":""}">${et} <span class="flecha">${orden.col===k?(orden.asc?"▲":"▼"):""}</span></th>`).join("") + "</tr>";
-  document.querySelectorAll("#tabla th").forEach(th => th.onclick = () => {
-    const k = th.dataset.k; orden = {col: k, asc: orden.col === k ? !orden.asc : false}; pintarTabla();
-  });
-  const filas = filtrados();
-  $("#cuenta").textContent = `${filas.length} de ${E.length}`;
-  $("#tabla tbody").innerHTML = filas.length ? filas.map(e => "<tr data-id=\"" + e.id + "\"" + (seleccionado && seleccionado.id === e.id ? " class=sel" : "") + ">" +
-    COLS.map(([k, , f, num]) => `<td class="${num?"num":""}">${f ? f(e[k]) : esc(e[k] ?? "–")}${k==="tramo" && e.toca_periodo_reservado ? ' <span class="reservado" title="Toca el periodo reservado">◆</span>' : ""}</td>`).join("") + "</tr>").join("")
-    : `<tr><td class="vacio" colspan="${COLS.length}">Sin experimentos con estos filtros</td></tr>`;
-  document.querySelectorAll("#tabla tbody tr[data-id]").forEach(tr => tr.onclick = () => {
-    seleccionado = E.find(e => e.id === tr.dataset.id); pintarTabla(); ficha(seleccionado);
-    $("#ficha").scrollIntoView({behavior: "smooth", block: "nearest"});
-  });
-}
-function exportarCSV() {
-  const cols = ["creado_en","origen","hipotesis_previa","estrategia","ea_id","version_codigo","simbolo","tf","tramo","modelo_tester",
-    "periodo_desde","periodo_hasta","toca_periodo_reservado","neto_eur","pf","sharpe","r_medio","dd_pct","n_operaciones","veredicto","motivo","informe_ruta"];
-  const q = v => { v = v == null ? "" : String(v); return /[;"\n]/.test(v) ? `"${v.replace(/"/g,'""')}"` : v; };
-  const txt = "﻿" + [cols.join(";"), ...filtrados().map(e => cols.map(c => q(e[c])).join(";"))].join("\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([txt], {type: "text/csv;charset=utf-8"}));
-  a.download = `experimentos_${DATOS.generado.replace(/[: ]/g,"-")}.csv`; a.click();
+  $("#filtros").innerHTML = FILTROS.map(([k, t]) => `<button data-f="${k}" class="${k === filtro ? "activo" : ""}">${t}</button>`).join("");
+  $("#filtros").querySelectorAll("button").forEach(b => b.onclick = () => { filtro = b.dataset.f; pintarFiltros(); pintarIdeas(); });
 }
 
-// ---------- ficha
-const css = v => getComputedStyle(raiz).getPropertyValue(v).trim();
-function ficha(e) {
-  const r = e.referencia;
-  const comp = (k, et, d=2) => r && r[k] != null
-    ? `<dt>${et}</dt><dd>${fmt(e[k], d)} <span class="sub">vs ref ${fmt(r[k], d)} (${e[k]-r[k] >= 0 ? "+" : ""}${fmt(e[k]-r[k], d)})</span></dd>`
-    : `<dt>${et}</dt><dd>${fmt(e[k], d)}</dd>`;
-  const params = Object.entries(e.parametros || {}).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("") || "<dt>—</dt><dd></dd>";
-  $("#ficha").innerHTML = `
-    <div>
-      <h2>${esc(e.ea_id)} · ${esc(e.simbolo)} ${esc(e.tf)}</h2>
-      <div class="sub">${esc(e.periodo_desde)} → ${esc(e.periodo_hasta)} · tramo ${esc(e.tramo)}${e.toca_periodo_reservado ? " · ◆ toca el periodo reservado" : ""}</div>
-      <h3 class="sub" style="margin:12px 0 4px">Métricas</h3>
-      <dl class="kv">${comp("neto_eur","Neto €")}${comp("pf","PF")}${comp("n_operaciones","Operaciones",0)}
-        <dt>Sharpe</dt><dd>${fmt(e.sharpe)}</dd><dt>DD equity %</dt><dd>${fmt(e.dd_pct)}</dd>
-        <dt>Veredicto</dt><dd>${esc(e.veredicto ?? "–")}</dd><dt>Motivo</dt><dd style="white-space:normal">${esc(e.motivo ?? "–")}</dd>
-        <dt>Hipótesis</dt><dd style="white-space:normal">${esc(e.hipotesis_previa ?? e.hipotesis_id ?? "–")}</dd>
-        <dt>Código</dt><dd>${esc(e.version_codigo ?? "–")}</dd><dt>Duración</dt><dd>${fmt(e.duracion_s,0)} s</dd></dl>
-      <h3 class="sub" style="margin:12px 0 4px">Parámetros</h3>
-      <dl class="kv">${params}</dl>
+// ---------- piezas
+const PASO_ICONO = {ok: "✓", mal: "✗", aceptado: "!", no: "–"};
+function chipPaso(p) {
+  const extra = p.estado === "aceptado" ? " (fallo aceptado por el usuario)" : "";
+  return `<span class="chip-paso p-${p.estado}" title="${esc(p.nombre + ": " + (p.motivo || "") + extra)}">${PASO_ICONO[p.estado]} ${esc(p.nombre)}</span>`;
+}
+function tablaEmbudos(embudos) {
+  if (!embudos.length) return "";
+  const cab = embudos[0].pasos.map(p => `<th>${esc(p.nombre)}</th>`).join("");
+  const filas = embudos.map(e => `<tr><td><b>${esc(e.simbolo || "")}</b> <span class="sub">${esc(e.tf || "")}</span></td>
+    <td><span class="insignia ${e.estado === "aprobada" ? "i-aprobada" : "i-descartada"}">${e.estado === "aprobada" ? "✓ aprobada" : "✗ " + esc(e.estado.replace("descartada en ", "cayó en "))}</span></td>
+    ${e.pasos.map(p => `<td>${chipPaso(p)}${p.neto != null && ["estres_ticks", "examen", "wfo"].includes(p.etapa) ? `<div class="sub ${cls(p.neto)}">${eur(p.neto)}</div>` : ""}</td>`).join("")}</tr>`).join("");
+  return `<div><div class="tit-sec">Embudo completo (pasa el ratón por cada paso para ver el motivo)</div>
+    <div class="tabla-wrap"><table><thead><tr><th>Símbolo</th><th>Resultado</th>${cab}</tr></thead><tbody>${filas}</tbody></table></div></div>`;
+}
+function tablaCesta(c) {
+  const filas = [...c.filas].sort((a, b) => (b.neto ?? -1e9) - (a.neto ?? -1e9)).map(f => `<tr>
+    <td><b>${esc(f.simbolo)}</b></td><td class="num ${cls(f.neto)}">${eur(f.neto)}</td><td class="num">${num(f.pf)}</td>
+    <td class="num">${f.ops ?? "—"}</td><td class="num">${num(f.dd, 1)} %</td>
+    <td class="num">${eur(f.azar_p50)}</td><td class="num">${eur(f.azar_p90)}</td>
+    <td>${f.azar_p90 == null ? '<span class="sub">sin azar</span>' : f.supera ? '<span class="chip-paso p-ok">✓ supera</span>' : '<span class="chip-paso p-no">– no</span>'}</td></tr>`).join("");
+  return `<div><div class="tit-sec">Criba en cesta · ${esc(c.ea)} ${esc(c.tf)} · ${esc(c.fecha)} · ${c.positivos}/${c.filas.length} en positivo · ${c.superan}/${c.filas.length} superan al azar</div>
+    <div class="texto-h">${esc(c.hipotesis)}</div>
+    <div class="tabla-wrap"><table><thead><tr><th>Símbolo</th><th class="num">Neto</th><th class="num">PF</th><th class="num">Ops</th><th class="num">Caída</th>
+    <th class="num">Azar mediana</th><th class="num">Azar 90 % mejor</th><th>¿Supera?</th></tr></thead><tbody>${filas}</tbody></table></div></div>`;
+}
+function tarjetaIdea(i) {
+  const [ic, et] = ESTADOS[i.estado] || ["", i.estado];
+  const tieneDetalle = i.embudos.length || i.cestas_det.length;
+  return `<article class="idea ${i.estado}" data-id="${esc(i.id)}">
+    <div class="idea-cab">
+      <span class="insignia i-${i.estado}">${ic} ${et}</span>
+      <span class="nombre">${esc(i.nombre)}</span>
+      <span class="meta">${esc(i.familia)} · ${esc(i.donde)}${i.cayo_en ? ` · cayó en <b>${esc(i.cayo_en)}</b>` : ""}</span>
+      <span class="clave">${esc(i.clave || "")}</span>
+      ${tieneDetalle ? '<span class="flechita">▸ detalle</span>' : ""}
     </div>
-    <div class="graf">
-      <h3>Balance tras cada operación (€)</h3><div id="g-equity"></div>
-      <h3 style="margin-top:14px">Resultado por operación (€) · <span style="color:var(--ganancia)">■</span> ganancia <span style="color:var(--perdida)">■</span> pérdida</h3><div id="g-hist"></div>
-    </div>`;
-  $("#ficha").classList.add("visible");
-  graficoEquity(e.curva || [], $("#g-equity"));
-  histograma(e.resultados || [], $("#g-hist"));
+    <p class="resumen">${esc(i.resumen)}</p>
+    ${tieneDetalle ? `<div class="detalle">${tablaEmbudos(i.embudos)}${i.cestas_det.map(tablaCesta).join("")}</div>` : ""}
+  </article>`;
 }
-
-const tip = $("#tip");
-function mostrarTip(ev, html) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = (ev.clientX + 12) + "px"; tip.style.top = (ev.clientY + 12) + "px"; }
-function ocultarTip() { tip.style.display = "none"; }
-function ticks(min, max, n) {
-  const paso = Math.pow(10, Math.floor(Math.log10((max - min) / n || 1)));
-  const k = [1, 2, 2.5, 5, 10].find(m => (max - min) / (paso * m) <= n) * paso;
-  const out = []; for (let v = Math.ceil(min / k) * k; v <= max + 1e-9; v += k) out.push(+v.toFixed(6)); return out;
-}
-
-function graficoEquity(curva, cont) {
-  if (curva.length < 2) { cont.innerHTML = '<div class="vacio">Sin operaciones en el informe del tester</div>'; return; }
-  const W = 760, H = 260, m = {l: 62, r: 12, t: 10, b: 26};
-  const ys = curva.map(p => p[1]), t0 = Date.parse(curva[0][0]), t1 = Date.parse(curva.at(-1)[0]) || t0 + 1;
-  let ymin = Math.min(...ys), ymax = Math.max(...ys); const pad = (ymax - ymin) * .08 || 1; ymin -= pad; ymax += pad;
-  const X = t => m.l + (Date.parse(t) - t0) / (t1 - t0 || 1) * (W - m.l - m.r);
-  const Y = v => m.t + (ymax - v) / (ymax - ymin) * (H - m.t - m.b);
-  const yt = ticks(ymin, ymax, 5);
-  const años = []; for (let y = new Date(t0).getFullYear(); y <= new Date(t1).getFullYear(); y++) for (const mes of [0, 6]) {
-    const d = Date.UTC(y, mes, 1); if (d >= t0 && d <= t1) años.push([d, mes ? `jul ${y}` : `${y}`]); }
-  const inicio = ys[0];
-  const path = curva.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join("");
-  cont.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
-    ${yt.map(v => `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--rejilla")}"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v,0)}</text>`).join("")}
-    ${años.map(([d, et]) => { const x = m.l + (d - t0) / (t1 - t0) * (W - m.l - m.r); return `<text x="${x}" y="${H-6}" text-anchor="middle">${et}</text>`; }).join("")}
-    <line x1="${m.l}" x2="${W-m.r}" y1="${Y(inicio)}" y2="${Y(inicio)}" stroke="${css("--eje")}" stroke-dasharray="4 3"/>
-    <path d="${path}" fill="none" stroke="${css("--serie")}" stroke-width="2" stroke-linejoin="round"/>
-    <line id="cruz" y1="${m.t}" y2="${H-m.b}" stroke="${css("--eje")}" visibility="hidden"/>
-    <circle id="punto" r="4" fill="${css("--serie")}" stroke="${css("--superficie")}" stroke-width="2" visibility="hidden"/>
-    <rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent" id="zona"/></svg>`;
-  const svg = cont.querySelector("svg"), cruz = svg.querySelector("#cruz"), punto = svg.querySelector("#punto");
-  svg.querySelector("#zona").onmousemove = ev => {
-    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
-    const x = pt.matrixTransform(svg.getScreenCTM().inverse()).x;
-    let best = 0, bd = 1e9; curva.forEach((p, i) => { const d = Math.abs(X(p[0]) - x); if (d < bd) { bd = d; best = i; } });
-    const p = curva[best];
-    cruz.setAttribute("x1", X(p[0])); cruz.setAttribute("x2", X(p[0])); cruz.setAttribute("visibility", "visible");
-    punto.setAttribute("cx", X(p[0])); punto.setAttribute("cy", Y(p[1])); punto.setAttribute("visibility", "visible");
-    mostrarTip(ev, `${p[0]}<br><b>${fmt(p[1])} €</b> (${p[1]-inicio>=0?"+":""}${fmt(p[1]-inicio)})`);
-  };
-  svg.querySelector("#zona").onmouseleave = () => { cruz.setAttribute("visibility","hidden"); punto.setAttribute("visibility","hidden"); ocultarTip(); };
-}
-
-function histograma(res, cont) {
-  if (!res.length) { cont.innerHTML = '<div class="vacio">Sin operaciones cerradas</div>'; return; }
-  const W = 760, H = 200, m = {l: 40, r: 12, t: 10, b: 26};
-  const min = Math.min(...res, 0), max = Math.max(...res, 0);
-  const nb = Math.min(30, Math.max(8, Math.ceil(Math.sqrt(res.length) * 2)));
-  const ancho = (max - min) / nb || 1;
-  // bins alineados para que el 0 sea un borde (ganancias y pérdidas no comparten barra)
-  const inicio = Math.floor(min / ancho) * ancho, n = Math.floor((max - inicio) / ancho) + 1;
-  const bins = Array.from({length: n}, (_, i) => ({a: inicio + i * ancho, b: inicio + (i + 1) * ancho, n: 0}));
-  res.forEach(v => { const i = Math.min(n - 1, Math.floor((v - inicio) / ancho)); bins[i].n++; });
-  const top = Math.max(...bins.map(b => b.n));
-  const X = v => m.l + (v - inicio) / (n * ancho) * (W - m.l - m.r), Y = c => m.t + (1 - c / top) * (H - m.t - m.b);
-  const yt = ticks(0, top, 4).filter(v => Number.isInteger(v));
-  const xt = ticks(inicio, inicio + n * ancho, 8);
-  cont.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
-    ${yt.map(v => `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--rejilla")}"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join("")}
-    ${xt.map(v => `<text x="${X(v)}" y="${H-6}" text-anchor="middle">${fmt(v,0)}</text>`).join("")}
-    ${bins.map((b, i) => { if (!b.n) return ""; const x = X(b.a) + 1, w = Math.max(1, X(b.b) - X(b.a) - 2), y = Y(b.n), h = H - m.b - y;
-      const col = b.a >= 0 ? css("--ganancia") : css("--perdida");
-      return `<path data-i="${i}" d="M${x},${H-m.b}V${y+Math.min(4,h)}q0,-4 4,-4h${Math.max(0,w-8)}q4,0 4,4V${H-m.b}Z" fill="${col}"/>`; }).join("")}
-    <line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${H-m.b}" stroke="${css("--eje")}"/>
-    <line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="${css("--eje")}"/></svg>`;
-  cont.querySelectorAll("path[data-i]").forEach(p => {
-    const b = bins[+p.dataset.i];
-    p.onmousemove = ev => mostrarTip(ev, `${fmt(b.a,0)} € a ${fmt(b.b,0)} €<br><b>${b.n} operaciones</b>`);
-    p.onmouseleave = ocultarTip;
+const ORDEN = {aprobada: 0, en_curso: 1, descartada: 2, pendiente: 3};
+function pintarIdeas() {
+  const lista = DATOS.ideas.filter(i => filtro === "todas" || i.estado === filtro).sort((a, b) => ORDEN[a.estado] - ORDEN[b.estado]);
+  $("#ideas").innerHTML = lista.map(tarjetaIdea).join("") || '<p class="sub">Nada en este filtro.</p>';
+  document.querySelectorAll(".idea").forEach(el => {
+    const cab = el.querySelector(".idea-cab");
+    if (!el.querySelector(".detalle")) return;
+    cab.onclick = () => { el.classList.toggle("abierta"); const f = el.querySelector(".flechita"); if (f) f.textContent = el.classList.contains("abierta") ? "▾ ocultar" : "▸ detalle"; };
   });
-  const g = res.filter(v => v > 0), p = res.filter(v => v <= 0);
-  cont.insertAdjacentHTML("beforeend", `<div class="sub" style="margin-top:4px">${res.length} operaciones · ${g.length} ganadoras (media ${fmt(g.reduce((a,b)=>a+b,0)/(g.length||1))} €) · ${p.length} perdedoras (media ${fmt(p.reduce((a,b)=>a+b,0)/(p.length||1))} €)</div>`);
 }
+pintarFiltros(); pintarIdeas();
 
-resumen(); pintarFiltros(); embudo(); pintarTabla();
-if (E.length) { seleccionado = filtrados()[0]; pintarTabla(); ficha(seleccionado); }
+// ---------- sueltos y registro
+$("#n-sueltos").textContent = DATOS.sueltos.length;
+$("#sueltos").innerHTML = DATOS.sueltos.length ? tablaEmbudos(DATOS.sueltos).replace("<div class=\"tit-sec\">", "<div class=\"tit-sec\" hidden>")
+  + DATOS.sueltos.map(e => `<div class="texto-h"><b>${esc(e.id)}</b>: ${esc(e.texto)}</div>`).join("") : '<p class="sub">Ninguno.</p>';
+$("#recientes").innerHTML = `<table><thead><tr><th>Fecha</th><th>Etapa</th><th>EA</th><th>Símbolo</th><th>TF</th><th>Tramo</th>
+  <th class="num">Neto</th><th class="num">PF</th><th class="num">Ops</th><th>Veredicto</th><th>Motivo</th></tr></thead><tbody>` +
+  DATOS.recientes.map(r => `<tr><td>${esc((r.creado_en || "").replace("T", " ").slice(0, 16))}</td><td>${esc(r.etapa || "")}</td><td>${esc(r.ea_id)}</td>
+  <td>${esc(r.simbolo)}</td><td>${esc(r.tf)}</td><td>${esc(r.tramo)}</td><td class="num ${cls(r.neto_eur)}">${eur(r.neto_eur)}</td>
+  <td class="num">${num(r.pf)}</td><td class="num">${r.n_operaciones ?? "—"}</td><td>${esc(r.veredicto || "")}</td>
+  <td class="texto-h">${esc(r.motivo || "")}</td></tr>`).join("") + "</tbody></table>";
 </script>
 </body>
 </html>
