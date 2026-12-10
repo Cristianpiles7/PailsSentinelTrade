@@ -2,6 +2,25 @@
  "_nota": "Lista curada de ideas del Laboratorio para el informe. 'cestas' son trozos del texto de la hipotesis de cada criba de cesta (etapa criba_cesta) y 'hipotesis' son ids de la tabla hipotesis (embudos). Lo demas lo rellena el informe desde laboratorio.db. Estados: aprobada, descartada, en_curso, pendiente.",
  "ideas": [
   {
+   "id": "dia_tendencia",
+   "nombre": "Día de tendencia (metales y cripto)",
+   "familia": "Momento",
+   "donde": "XAUUSD, ETHUSD M15",
+   "estado": "aprobada",
+   "cayo_en": "",
+   "resumen": "APTA PARA DEMO en ETHUSD y XAUUSD (modo fijo, sin examen por regla del usuario). A las 18 h servidor, con rango del día >= 0,8 ATR D1 y precio en el 15 % extremo, a favor hasta las 22:45; stop 0,4 ATR D1; riesgo 0,5 %. ETHUSD: walk-forward 189 % (5/6), ticks +1.375 €, spread ×2 +1.198 €, DD95 6,9 %. XAUUSD: walk-forward 81 % (4/6), ticks +683 €, spread ×2 +225 € (justo), DD95 5,6 %. XAGUSD cae por spread ×2; BTCUSD por walk-forward (3/6). En divisas e índices pierde.",
+   "clave": "ETHUSD ticks +1.375 €, XAUUSD +683 € (apta para demo)",
+   "cestas": [
+    "Día de tendencia"
+   ],
+   "hipotesis": [
+    "fijo_dia_tendencia_ethusd_m15_v1",
+    "fijo_dia_tendencia_xauusd_m15_v1",
+    "fijo_dia_tendencia_xagusd_m15_v1",
+    "fijo_dia_tendencia_btcusd_m15_v1"
+   ]
+  },
+  {
    "id": "orb_londres_usdjpy",
    "nombre": "Ruptura de la 1.ª hora de Londres en USDJPY (parámetros fijos)",
    "familia": "Ruptura intradía",
@@ -454,6 +473,34 @@
    "clave": "3/34 superan al azar",
    "cestas": [
     "Retroceso a la media en tendencia"
+   ],
+   "hipotesis": []
+  },
+  {
+   "id": "orb_tokio",
+   "nombre": "Ruptura de la 1.ª hora de Tokio",
+   "familia": "Ruptura intradía",
+   "donde": "Divisas, metales y JP225 M15",
+   "estado": "descartada",
+   "cayo_en": "cesta",
+   "resumen": "Rango 02-03 h servidor, entrada hasta 07 h, objetivo 1,5 R, cierre 22 h. Pierde en los 16 símbolos (PF mediano 0,81), también en los cruces del yen y el JP225: el arranque de Tokio no se continúa.",
+   "clave": "0/16 positivos",
+   "cestas": [
+    "primera hora de Tokio"
+   ],
+   "hipotesis": []
+  },
+  {
+   "id": "reversion_asia",
+   "nombre": "Reversión en la sesión asiática",
+   "familia": "Reversión",
+   "donde": "Divisas y metales M15",
+   "estado": "descartada",
+   "cayo_en": "cesta",
+   "resumen": "02-08 h servidor: cierre M15 fuera de Bollinger(20,2) en contra, objetivo la banda media, stop 1,5 ATR, cierre 09 h. Pierde en los 15 (PF mediano 0,82). Confirma que la reversión intradía no paga el spread.",
+   "clave": "0/15 positivos",
+   "cestas": [
+    "Reversión en la sesión asiática"
    ],
    "hipotesis": []
   }
