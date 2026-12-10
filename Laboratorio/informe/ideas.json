@@ -530,7 +530,7 @@
    "donde": "14 índices y petróleos .cash M15",
    "estado": "descartada",
    "cayo_en": "cesta / walk-forward",
-   "resumen": "Rango de la 1.ª hora de cada mercado en su hora local (Europa 10-11, EE. UU. y petróleo 16-17, Hong Kong 04-05, Australia 02-03 h servidor). Solo 3 de 14 superan al azar; GER40 y US500 ya fallaron el walk-forward fijo; HK50 lo falla (3/6). Nota: el spread ×2 de HK50 se calculó en 0 € (valor del punto en HKD sin convertir): revisar si se usa HK50.",
+   "resumen": "Rango de la 1.ª hora de cada mercado en su hora local (Europa 10-11, EE. UU. y petróleo 16-17, Hong Kong 04-05, Australia 02-03 h servidor). Solo 3 de 14 superan al azar; GER40 y US500 ya fallaron el walk-forward fijo; HK50 lo falla (3/6). Nota: el spread ×2 de HK50 se calculó en 0 € (valor del punto en HKD sin convertir): revisar si se usa HK50. Extensión a los 8 índices/petróleos sin comisión fuera del núcleo de las dos ideas que funcionan (ruptura de ayer, día de tendencia): 0/8 y 0/8 válidos (SPN35 en día de tendencia da PF 6,2 con solo 23 ops y DD 22 %: artefacto de datos, no cuenta).",
    "clave": "3/14 superan al azar",
    "cestas": [
     "apertura de cada índice en su sesión local"
