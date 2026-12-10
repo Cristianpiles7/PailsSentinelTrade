@@ -141,6 +141,8 @@ def costes_simbolo(con, tester: Path, simbolo: str) -> dict:
         spread = (ticks["ask"] - ticks["bid"]) / info.point
         med, p90 = float(np.median(spread)), float(np.percentile(spread, 90))
         valor_punto_lote = info.trade_tick_value * info.point / info.trade_tick_size
+        if valor_punto_lote <= 0:  # el tester no convierte la divisa (p. ej. HK50 en HKD): se calcula a mano
+            valor_punto_lote = info.trade_contract_size * info.point * _a_euros(mt5, info.currency_profit)
         extra = {"point": info.point, "valor_punto_lote": valor_punto_lote, "divisa_beneficio": info.currency_profit}
     finally:
         mt5.shutdown()
@@ -154,6 +156,27 @@ def costes_simbolo(con, tester: Path, simbolo: str) -> dict:
     fila = con.execute("SELECT * FROM costes_ftmo WHERE simbolo=? ORDER BY vigente_desde DESC LIMIT 1",
                        (simbolo,)).fetchone()
     return {**dict(fila), **extra}
+
+
+def _a_euros(mt5, divisa: str) -> float:
+    """Euros por 1 unidad de `divisa`, con los precios del terminal (incidente HK50 2026-12-11: valor 0)."""
+    if divisa == "EUR":
+        return 1.0
+    def precio(s):
+        mt5.symbol_select(s, True)
+        tk = mt5.symbol_info_tick(s)
+        return (tk.bid + tk.ask) / 2 if tk and tk.bid > 0 else None
+    if (x := precio("EUR" + divisa)):
+        return 1 / x
+    eurusd = precio("EURUSD")
+    if eurusd and divisa == "USD":
+        return 1 / eurusd
+    if eurusd and (x := precio("USD" + divisa)):
+        return 1 / (x * eurusd)
+    fijos = {"HKD": 1 / 8.4}  # HKD ligado al USD (~7,8) y EURUSD ~1,08
+    if divisa in fijos:
+        return fijos[divisa]
+    raise mt5lab.ErrorMT5(f"no sé convertir {divisa} a euros para el spread x2")
 
 
 def cerrar_terminal(tester: Path) -> None:

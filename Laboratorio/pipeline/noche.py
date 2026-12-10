@@ -135,7 +135,7 @@ def main() -> None:
                 anotar(md, f"    - v2 riesgo {riesgo:.2f} %: {res[:160]} | {linea(txt, 'Monte Carlo')[:90]}")
                 cid = cand2["id"]
             if "APTA PARA DEMO" in res:
-                aptas.append((idea["nombre"], f["s"], cid, linea(txt, "ticks reales")[:90]))
+                aptas.append((idea["nombre"], f["s"], cid, linea(txt, "ticks reales: neto")[:90]))
         anotar(md, "")
     anotar(md, f"## Fin de la tanda {time.strftime('%H:%M')}: {len(aptas)} aptas para demo\n")
     for a in aptas:
