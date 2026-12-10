@@ -219,13 +219,13 @@
   },
   {
    "id": "p_fuerza_relativa",
-   "nombre": "Fuerza relativa acción vs índice",
+   "nombre": "Fuerza relativa acción vs US500",
    "familia": "Intradía",
    "donde": "10 acciones M15",
-   "estado": "en_curso",
-   "cayo_en": "",
-   "resumen": "Comprar la acción más fuerte que su índice en la sesión y cerrar al final del día.",
-   "clave": "",
+   "estado": "descartada",
+   "cayo_en": "criba",
+   "resumen": "A las 18:00 servidor, si la acción se ha movido ≥ 0,5 ATR más (o menos) que el índice desde la apertura: seguir esa diferencia o apostar a que se corrige. Seguirla supera al azar solo en JPM; corregirla, solo en V (1 de 10 cada una: suerte esperable).",
+   "clave": "continúa: 1/10 · revierte: 1/10",
    "cestas": [
     "Fuerza relativa intradía frente a US500"
    ],
@@ -233,50 +233,62 @@
   },
   {
    "id": "p_reversion_apertura",
-   "nombre": "Reversión a la apertura en índices",
+   "nombre": "Vuelta a la apertura de la sesión",
    "familia": "Reversión",
-   "donde": "6 índices",
-   "estado": "pendiente",
-   "cayo_en": "",
-   "resumen": "Tras un alejamiento grande del precio de apertura, apostar por la vuelta antes del cierre.",
-   "clave": "",
-   "cestas": [],
+   "donde": "Índices y acciones M15",
+   "estado": "descartada",
+   "cayo_en": "criba",
+   "resumen": "Si a media sesión el precio está a ≥ 0,6 ATR de la apertura, entra en contra buscando volver a ella. Pierde en casi todo: en índices y acciones el movimiento del día tiende a CONTINUAR, no a volver (coherente con que las rupturas de apertura sí superen al azar).",
+   "clave": "Nueva York 2/13 · Europa 1/2 superan al azar",
+   "cestas": [
+    "Vuelta a la apertura de la sesión"
+   ],
    "hipotesis": []
   },
   {
    "id": "p_dia_semana",
-   "nombre": "Patrón por día de la semana / hora",
+   "nombre": "Efectos de calendario (noche y cambio de mes)",
    "familia": "Estacionalidad",
-   "donde": "Índices y metales",
-   "estado": "pendiente",
-   "cayo_en": "",
-   "resumen": "Buscar horas o días con sesgo estable, validado con walk-forward.",
-   "clave": "",
-   "cestas": [],
+   "donde": "Índices y acciones H1",
+   "estado": "descartada",
+   "cayo_en": "criba",
+   "resumen": "Efecto noche (comprar a las 22 h y vender a las 16 h): pierde en 5 de 6 índices por el swap, y su control (comprar solo en la sesión) gana poco. Cambio de mes (penúltimo día hábil → 3.er día del mes nuevo): neutro, 6 de 16 positivos, sin ventaja clara.",
+   "clave": "noche 1/6 positivos · cambio de mes 6/16",
+   "cestas": [
+    "Efecto noche en índices",
+    "CONTROL del efecto noche",
+    "Cambio de mes"
+   ],
    "hipotesis": []
   },
   {
    "id": "p_oro_sesiones",
-   "nombre": "Oro: ruptura de Londres y Nueva York",
+   "nombre": "Ruptura de la primera hora en metales y petróleo",
    "familia": "Ruptura intradía",
-   "donde": "XAUUSD, XAGUSD",
-   "estado": "pendiente",
-   "cayo_en": "",
-   "resumen": "La ruptura asiática no funciona en oro; probar los rangos de Londres y de Nueva York.",
-   "clave": "",
-   "cestas": [],
-   "hipotesis": []
+   "donde": "XAUUSD, XAGUSD, USOIL M15",
+   "estado": "descartada",
+   "cayo_en": "walk-forward",
+   "resumen": "Rango de la primera hora de Londres (10-11 h) o de Nueva York (16-17 h). Londres pierde en los tres. En Nueva York solo el oro supera al azar (+657 €, PF 1,05), pero su walk-forward se queda en 41 % (3 de 6 trimestres positivos).",
+   "clave": "Oro NY: walk-forward 41 %",
+   "cestas": [
+    "Oro, plata y petróleo"
+   ],
+   "hipotesis": [
+    "orb_ny_xauusd_m15_v1"
+   ]
   },
   {
    "id": "p_cripto_finde",
    "nombre": "Cripto: efecto fin de semana",
    "familia": "Estacionalidad",
    "donde": "BTCUSD, ETHUSD",
-   "estado": "pendiente",
-   "cayo_en": "",
-   "resumen": "Comportamiento distinto con la bolsa cerrada.",
-   "clave": "",
-   "cestas": [],
+   "estado": "descartada",
+   "cayo_en": "criba",
+   "resumen": "Comprar o vender cripto del viernes a las 22 h al lunes a las 2 h: pierde en los dos sentidos (BTC y ETH). «Supera al azar» solo porque el azar en cripto pierde mucho por costes.",
+   "clave": "largo −338 € · corto −1.601 €",
+   "cestas": [
+    "Fin de semana en cripto"
+   ],
    "hipotesis": []
   },
   {
@@ -290,6 +302,20 @@
    "clave": "3/19 en positivo",
    "cestas": [
     "con parámetros de fábrica en el resto"
+   ],
+   "hipotesis": []
+  },
+  {
+   "id": "orb_acciones",
+   "nombre": "Ruptura de la primera hora y media en acciones",
+   "familia": "Ruptura intradía",
+   "donde": "10 acciones M15",
+   "estado": "descartada",
+   "cayo_en": "criba",
+   "resumen": "Rango 16:30-18:00 servidor y ruptura hasta las 20 h. Solo TSLA y JPM en positivo. (La primera versión con rango 16-17 h casi no operaba: las acciones abren a las 16:30.)",
+   "clave": "2/10 positivos",
+   "cestas": [
+    "primera hora y media de Nueva York"
    ],
    "hipotesis": []
   }
