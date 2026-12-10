@@ -1,0 +1,116 @@
+{
+ "ideas": [
+  {
+   "clave": "ayer_h1_metales",
+   "nombre": "Ruptura de ayer en H1 (metales)",
+   "fuente": "Laboratorio/eas/LAB_NR7.mq5",
+   "tf": "H1",
+   "estrategia": "Breakout",
+   "familia": "ruptura",
+   "simbolos": "XAGUSD,XAGEUR,XAGAUD,XAUUSD,XAUEUR,XAUAUD,XPTUSD",
+   "inputs": {
+    "InpFiltroNR": "false",
+    "InpHoraDesde": 10,
+    "InpHoraHasta": 15
+   },
+   "ops_min": 100,
+   "hipotesis": "La ruptura del máximo/mínimo de ayer (10-15 h) tiene ventaja en la plata en M15 pero el spread se la come; en H1 hay menos operaciones falsas y el spread pesa menos. Parámetros de fábrica: objetivo 2 R, stop al otro lado (mín. 0,3 ATR), cierre 22 h."
+  },
+  {
+   "clave": "dia_tendencia_h1_metales",
+   "nombre": "Día de tendencia en H1 (metales)",
+   "fuente": "Laboratorio/eas/LAB_DiaTendencia.mq5",
+   "tf": "H1",
+   "estrategia": "Momentum",
+   "familia": "momento",
+   "simbolos": "XAGUSD,XAGEUR,XAGAUD,XAUUSD,XAUEUR,XAUAUD,XPTUSD",
+   "inputs": {},
+   "ops_min": 80,
+   "hipotesis": "Día de tendencia (decisión a las 18 h con la vela H1 cerrada, 15 % extremo, rango >= 0,8 ATR, stop 0,4 ATR, salida 22:45): en metales tuvo ventaja en M15; en H1 la señal es la misma con menos ruido de entrada."
+  },
+  {
+   "clave": "tortuga_d1_sincom",
+   "nombre": "Tortuga D1 en índices/energía sin comisión, metales y cripto",
+   "fuente": "Laboratorio/eas/LAB_DonchianTortuga.mq5",
+   "tf": "D1",
+   "estrategia": "TrendFollowing",
+   "familia": "tendencia",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,HK50.cash,US2000.cash,UKOIL.cash,XAUUSD,XAGUSD,XPTUSD,XCUUSD,BTCUSD,ETHUSD",
+   "inputs": {},
+   "ops_min": 25,
+   "hipotesis": "Seguimiento de tendencia de varios días (Donchian 55/20, stop 2 ATR, sin objetivo): en divisas no funcionó, pero índices, metales y cripto tienen tendencias más largas y, sin comisión, el coste por operación es mínimo frente a un movimiento de semanas."
+  },
+  {
+   "clave": "tortuga_h4_sincom",
+   "nombre": "Tortuga H4 en índices/energía sin comisión, metales y cripto",
+   "fuente": "Laboratorio/eas/LAB_DonchianTortuga.mq5",
+   "tf": "H4",
+   "estrategia": "TrendFollowing",
+   "familia": "tendencia",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,HK50.cash,US2000.cash,UKOIL.cash,XAUUSD,XAGUSD,XPTUSD,XCUUSD,BTCUSD,ETHUSD",
+   "inputs": {},
+   "ops_min": 60,
+   "hipotesis": "Lo mismo que la Tortuga D1 pero en H4 (tendencias de días): más operaciones para validar."
+  },
+  {
+   "clave": "rsi2_d1_indices",
+   "nombre": "Retroceso RSI(2) en D1 en índices sin comisión",
+   "fuente": "Laboratorio/eas/LAB_PullbackRsi2.mq5",
+   "tf": "D1",
+   "estrategia": "MeanReversion",
+   "familia": "reversion",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,HK50.cash,US2000.cash,UKOIL.cash",
+   "inputs": {},
+   "ops_min": 40,
+   "hipotesis": "El retroceso de Connors (RSI 2 < 10 sobre la EMA 200, salida al cruzar la SMA 5 o 10 velas) es un clásico de índices de acciones, no de divisas (donde ya falló). Sin comisión y con operaciones de pocos días."
+  },
+  {
+   "clave": "asia_indices_eu",
+   "nombre": "Ruptura del rango asiático en índices europeos",
+   "fuente": "Laboratorio/eas/LAB_RupturaSesion.mq5",
+   "tf": "M15",
+   "estrategia": "Breakout",
+   "familia": "ruptura",
+   "simbolos": "GER40.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,UK100.cash",
+   "inputs": {
+    "InpRangoDesde": 2,
+    "InpRangoHasta": 10,
+    "InpUltimaEntrada": 12,
+    "InpCierre": 22,
+    "InpObjetivoR": 1.5,
+    "InpRangoMinAtr": 0.3,
+    "InpRangoMaxAtr": 1.2
+   },
+   "ops_min": 100,
+   "hipotesis": "La ruptura del rango nocturno (02-10 h) al abrir Europa funciona en GBPUSD; en los índices europeos sin comisión la apertura de las 10 h también rompe el rango de la noche."
+  },
+  {
+   "clave": "ayer_sesion_eeuu",
+   "nombre": "Ruptura de ayer en la sesión de EE. UU.",
+   "fuente": "Laboratorio/eas/LAB_NR7.mq5",
+   "tf": "M15",
+   "estrategia": "Breakout",
+   "familia": "ruptura",
+   "simbolos": "US500.cash,US100.cash,US30.cash,US2000.cash,USOIL.cash,UKOIL.cash,XAUUSD,USDJPY,USDCAD",
+   "inputs": {
+    "InpFiltroNR": "false",
+    "InpHoraDesde": 16,
+    "InpHoraHasta": 21
+   },
+   "ops_min": 100,
+   "hipotesis": "La ruptura del máximo/mínimo de ayer funciona en la sesión europea en USDJPY; en la sesión de EE. UU. (16-21 h) debería funcionar en lo que se mueve con EE. UU.: sus índices, el petróleo, el oro y USDJPY/USDCAD."
+  },
+  {
+   "clave": "compresion_h1",
+   "nombre": "Compresión de volatilidad en H1 (sin comisión y metales)",
+   "fuente": "Laboratorio/eas/LAB_Compresion.mq5",
+   "tf": "H1",
+   "estrategia": "Breakout",
+   "familia": "volatilidad",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,HK50.cash,US2000.cash,UKOIL.cash,XAUUSD,XAGUSD,USDJPY,ETHUSD",
+   "inputs": {},
+   "ops_min": 60,
+   "hipotesis": "La ruptura tras compresión de Bollinger (mínimo de ancho en 100 velas) en M15 supera al azar en 8 de 34 pero falla luego; en H1 la compresión dura días y la expansión debería ser mayor que el coste."
+  }
+ ]
+}
