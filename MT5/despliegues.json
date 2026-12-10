@@ -187,6 +187,17 @@
       "version": "1.0",
       "origen": "Laboratorio/eas/LAB_RupturaSesion.mq5",
       "referencia_historica": "Laboratorio: ruptura_sesion_gbpusd_m15_v2_r035 (aprobada 2026-12-09)"
+    },
+    {
+      "id": "PST_RupturaLondres_USDJPY_M15",
+      "estrategia": "Ruptura de la primera hora de Londres",
+      "categoria": "Breakout",
+      "simbolo": "USDJPY",
+      "tf": "M15",
+      "magic": 101904,
+      "version": "1.0",
+      "origen": "Laboratorio/eas/LAB_RupturaSesion.mq5",
+      "referencia_historica": "Laboratorio: fijo_orb_londres_usdjpy_m15_v2_r025 (apta para demo 2026-12-10)"
     }
   ]
 }
