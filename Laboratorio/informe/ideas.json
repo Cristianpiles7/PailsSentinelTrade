@@ -539,6 +539,20 @@
    "hipotesis": [
     "fijo_orb_local_hk50_m15_v1"
    ]
+  },
+  {
+   "id": "asia_cripto",
+   "nombre": "Ruptura del rango asiático en criptos",
+   "familia": "Ruptura intradía",
+   "donde": "12 criptos M15",
+   "estado": "descartada",
+   "cayo_en": "cesta",
+   "resumen": "Rango 02-10 h, entrada hasta 14 h, objetivo 1,5 R, cierre 22 h. Solo SOLUSD gana (PF 1,09, 155 ops); BTC y ETH pierden. Las 8 que «superan al azar» lo hacen porque el azar en criptos es muy negativo por costes.",
+   "clave": "1/12 positivos",
+   "cestas": [
+    "rango asiático (02-10 h) en criptos"
+   ],
+   "hipotesis": []
   }
  ]
 }
