@@ -1,0 +1,35 @@
+{
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "origen": "laboratorio",
+ "tf": "M15",
+ "fuente": "Laboratorio/eas/LAB_RupturaSesion.mq5",
+ "estrategia": "Breakout",
+ "familia": "ruptura",
+ "inputs": {
+  "InpRangoDesde": 16,
+  "InpRangoHasta": 18,
+  "InpUltimaEntrada": 21,
+  "InpCierre": 22,
+  "InpObjetivoR": 1.5,
+  "InpRangoMinAtr": 0.05,
+  "InpRangoMaxAtr": 1.2
+ },
+ "id": "fijo_orb_ny_nke_m15_v1",
+ "simbolo": "NKE",
+ "texto_previo": "Modo FIJO (parámetros de fábrica, sin optimizar), extensión a símbolos nuevos: ruptura de la apertura de Nueva York (rango 16-18 h); criba +1.800 €, PF 1,14, por encima del p90 del azar H1."
+}

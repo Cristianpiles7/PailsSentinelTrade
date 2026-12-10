@@ -54,7 +54,14 @@ def main() -> None:
                 "optimizar": {"InpSemilla": [1, 1, a.semillas]}, "algoritmo": "completo", "criterio": 0,
                 "tramo": "is", "etapa": "linea_azar", "estrategia": "Calibracion",
                 "hipotesis_previa": "Línea base de entradas al azar (no es una estrategia)."}
-        pas = lanzador.correr(con, tester, spec)["pasadas"]
+        try:
+            pas = lanzador.correr(con, tester, spec)["pasadas"]
+        except mt5lab.ErrorMT5 as e:
+            print(f"   {s:8} ERROR: {e}", flush=True)
+            continue
+        if not pas:  # símbolo sin datos u operaciones (incidente 2026-12-10 con ANT): se salta
+            print(f"   {s:8} sin pasadas: se salta", flush=True)
+            continue
         netos = [p.get("neto") or 0 for p in pas]
         pfs = [p.get("pf") or 0 for p in pas]
         salida["simbolos"][s] = {k: round(v, 3) for k, v in {
@@ -65,6 +72,11 @@ def main() -> None:
         print(f"   {s:8} neto p10/p50/p90 {r['neto_p10']:>8.0f} / {r['neto_p50']:>7.0f} / {r['neto_p90']:>7.0f} €   "
               f"PF p10/p50/p90 {r['pf_p10']:.2f} / {r['pf_p50']:.2f} / {r['pf_p90']:.2f}   ~{r['ops_media']:.0f} ops",
               flush=True)
+        guardar(a, salida)  # tras cada símbolo: un fallo posterior no pierde lo hecho
+
+
+def guardar(a, salida: dict) -> None:
+    salida = dict(salida)
     dest = mt5lab.LAB / "datos" / "inventario" / f"linea_azar_{a.tf}.json"
     if dest.exists():  # se añaden símbolos al fichero existente si la calibración es la misma
         previo = json.loads(dest.read_text(encoding="utf-8"))

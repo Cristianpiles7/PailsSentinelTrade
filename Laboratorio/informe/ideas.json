@@ -553,6 +553,30 @@
     "rango asiático (02-10 h) en criptos"
    ],
    "hipotesis": []
+  },
+  {
+   "id": "extension_54",
+   "nombre": "Las ideas que funcionan, en 54 símbolos nuevos (acciones y metales)",
+   "familia": "Extensión",
+   "donde": "14 acciones europeas, 35 de EE. UU., 5 metales",
+   "estado": "descartada",
+   "cayo_en": "spread ×2 / walk-forward",
+   "resumen": "Apertura de Londres/Xetra: 0 superan al azar. Ruptura de ayer: plata en EUR y AUD (PF 1,25 y 1,16) y Allianz pasan walk-forward, pero la plata muere con spread ×2 (−288 € y −910 €) y Allianz solo 3/6. Apertura de NY: Nike e IBM fallan walk-forward (y sus ticks tienen 13 % de calidad). Día de tendencia: XAGEUR walk-forward 143 % 5/6 pero spread ×2 −1.348 €; en acciones solo hay artefactos (<50 ops, DD 25-60 %). Nota: ANT sin datos en el tester.",
+   "clave": "0 aptas; los cruces de plata no aguantan el spread",
+   "cestas": [
+    "1.ª hora de Londres/Xetra (10-11 h) en acciones europeas",
+    "máximo/mínimo de ayer (10-15 h) en acciones europeas",
+    "apertura de Nueva York (rango 16-18 h servidor) en 35",
+    "Día de tendencia (18 h, 15 % extremo, salida 22:45) en las 54"
+   ],
+   "hipotesis": [
+    "fijo_ruptura_ayer_xageur_m15_v1",
+    "fijo_ruptura_ayer_xagaud_m15_v1",
+    "fijo_ruptura_ayer_alvg_m15_v1",
+    "fijo_dia_tendencia_xageur_m15_v1",
+    "fijo_orb_ny_nke_m15_v1",
+    "fijo_orb_ny_ibm_m15_v1"
+   ]
   }
  ]
 }
