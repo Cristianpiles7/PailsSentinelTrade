@@ -48,7 +48,7 @@ def main() -> None:
     salida: dict = {"tf": a.tf, "semillas": a.semillas, "desde": criba_cesta.DESDE, "hasta": criba_cesta.HASTA,
                     "inputs": json.loads(a.inputs), "simbolos": {}}
     print(f"{time.strftime('%H:%M:%S')} línea del azar {a.tf}: {a.semillas} semillas por símbolo", flush=True)
-    for s in [x.strip() for x in a.simbolos.split(",") if x.strip()]:
+    for s in criba_cesta.expandir_simbolos(a.simbolos):
         spec = {"fuente": FUENTE, "simbolo": s, "tf": a.tf, "desde": criba_cesta.DESDE, "hasta": criba_cesta.HASTA,
                 "modelo": 1, "deposito": 10000, "apalancamiento": 100, "inputs": json.loads(a.inputs),
                 "optimizar": {"InpSemilla": [1, 1, a.semillas]}, "algoritmo": "completo", "criterio": 0,

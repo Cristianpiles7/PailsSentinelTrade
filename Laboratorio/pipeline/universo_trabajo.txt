@@ -1,0 +1,10 @@
+# Universo de trabajo del Laboratorio (acordado con el usuario el 2026-12-10).
+# Toda idea nueva se prueba SOLO aquí, contra su línea de azar. Los demás símbolos descargados
+# se usan después, para confirmar en símbolos parecidos una estrategia que ya pasó el embudo aquí.
+# Formato: grupo: símbolos separados por comas (nombre exacto de FTMO).
+divisas: EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD, EURGBP, EURJPY, GBPJPY, AUDCAD, GBPAUD, CADJPY
+metales: XAUUSD, XAGUSD
+indices: GER40.cash, US500.cash, US100.cash, US30.cash, UK100.cash, JP225.cash
+energia: USOIL.cash
+cripto: BTCUSD, ETHUSD
+acciones: AAPL, MSFT, NVDA, AMZN, GOOG, META, TSLA, JPM, XOM, V

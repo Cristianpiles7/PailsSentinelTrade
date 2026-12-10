@@ -26,13 +26,35 @@ import registro  # noqa: E402
 DIVISAS = ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "USDCAD", "USDCHF", "NZDUSD",
            "EURGBP", "EURJPY", "GBPJPY", "AUDCAD", "GBPAUD", "CADJPY"]
 DESDE, HASTA = "2022-01-01", "2026-08-31"
+UNIVERSO = Path(__file__).resolve().parent / "universo_trabajo.txt"
+
+
+def grupos_universo() -> dict[str, list[str]]:
+    g: dict[str, list[str]] = {}
+    for linea in UNIVERSO.read_text(encoding="utf-8").splitlines():
+        if linea.strip() and not linea.lstrip().startswith("#") and ":" in linea:
+            nombre, _, resto = linea.partition(":")
+            g[nombre.strip()] = [s.strip() for s in resto.split(",") if s.strip()]
+    g["trabajo"] = [s for v in list(g.values()) for s in v]
+    return g
+
+
+def expandir_simbolos(texto: str) -> list[str]:
+    """Lista de símbolos y/o grupos del universo (divisas, metales, indices, energia, cripto, acciones, trabajo)."""
+    g = grupos_universo()
+    res: list[str] = []
+    for x in [s.strip() for s in texto.split(",") if s.strip()]:
+        for s in g.get(x.lower(), [x]):
+            if s not in res:
+                res.append(s)
+    return res
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--fuente", required=True, help="ruta del .mq5 relativa a repo\\")
     ap.add_argument("--tf", required=True)
-    ap.add_argument("--simbolos", default=",".join(DIVISAS))
+    ap.add_argument("--simbolos", default="divisas", help="símbolos y/o grupos de universo_trabajo.txt (p. ej. divisas,metales o trabajo)")
     ap.add_argument("--inputs", default="{}", help="inputs fijos en JSON")
     ap.add_argument("--estrategia", default=None)
     ap.add_argument("--hipotesis", default=None, help="texto de la hipótesis, escrito ANTES de ver resultados")
@@ -44,7 +66,7 @@ def main() -> None:
     mt5lab.limitar_cpu(a.nucleos, a.prioridad)
     tester = mt5lab.resolver_tester(a.tester)
     con = registro.abrir()
-    simbolos = [s.strip() for s in a.simbolos.split(",") if s.strip()]
+    simbolos = expandir_simbolos(a.simbolos)
     ea = Path(a.fuente).stem
     print(f"{time.strftime('%H:%M:%S')} criba de cesta {ea} {a.tf}: {len(simbolos)} símbolos, {DESDE} -> {HASTA}, "
           f"CPU {mt5lab.LIMITE['nucleos']} hilos / prioridad {mt5lab.LIMITE['prioridad']}", flush=True)
