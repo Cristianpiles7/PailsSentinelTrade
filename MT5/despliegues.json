@@ -176,6 +176,17 @@
       "version": "2.0",
       "origen": "Breakout/PST_GapAndGo_AAPL_H1.mq5",
       "referencia_historica": "H42"
+    },
+    {
+      "id": "PST_RupturaAsiatica_GBPUSD_M15",
+      "estrategia": "Ruptura del rango asiatico en la apertura de Londres",
+      "categoria": "Breakout",
+      "simbolo": "GBPUSD",
+      "tf": "M15",
+      "magic": 101903,
+      "version": "1.0",
+      "origen": "Laboratorio/eas/LAB_RupturaSesion.mq5",
+      "referencia_historica": "Laboratorio: ruptura_sesion_gbpusd_m15_v2_r035 (aprobada 2026-12-09)"
     }
   ]
 }

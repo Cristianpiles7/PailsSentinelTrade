@@ -39,6 +39,7 @@ Versión 2.0 = la misma lógica que la v1 del proyecto original + control desde 
 | `PST_DonchianVolumen_AAPL_H1` | Ruptura Donchian + volumen + tendencia | AAPL | H1 | 101900 | 2.0 | pausada |
 | `PST_DonchianVolumen_TSLA_H1` | Ruptura Donchian + volumen + tendencia | TSLA | H1 | 101901 | 2.0 | **activa ×0,5** |
 | `PST_GapAndGo_AAPL_H1` | Gap and go (hueco confirmado tras 1h) | AAPL | H1 | 101902 | 2.0 | pausada |
+| `PST_RupturaAsiatica_GBPUSD_M15` | Ruptura del rango asiático (02-10 h servidor) en la apertura de Londres; cierre 22 h, sin swap | GBPUSD | M15 | 101903 | 1.0 | pausada, sin instalar |
 
 Notas:
 - `PST_VwapAdx_UK100_H1` fue el mejor resultado del proyecto original (Sharpe 5,45).
@@ -102,6 +103,7 @@ Notas:
 | 2026-09-02 | Los 9 EAs | Migrados desde `PailsSentinelMT5TradeV2` a `MT5/` | — | — |
 | 2026-11-04 | DonchianVolumen_TSLA_H1, BollingerRsi_GBPUSD_H4, Ichimoku_GER40_H1 | Instalados en el terminal vivo y **activados con riesgo ×0,5** (interruptor general encendido). Aprobados en la línea base (Ichimoku con ×0,5) | Claude | Usuario |
 | 2026-11-04 | Todos | v2.0: un fichero por despliegue (9 → 16), control desde la app, posiciones por magic, nombres sin códigos de hipótesis. Magics nuevos: 100501–100503, 101001–101002 | Claude | Usuario |
+| 2026-12-10 | RupturaAsiatica_GBPUSD_M15 | Nuevo (v1.0), primer EA aprobado por el embudo del Laboratorio (walk-forward 53 %, Monte Carlo DD95 9,2 %, examen 1-sep..9-dic +217 €, PF 1,51, DD 1,5 % con riesgo 0,35 %). Reproduce exactamente al EA de laboratorio (mismos resultados con ticks reales). Riesgo por defecto 0,35 %. Pausado y sin instalar | Claude | Usuario |
 
 ## 4. Ideas y descartadas
 
