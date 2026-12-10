@@ -17,6 +17,7 @@
 
 input group    "--- Estrategia: ruptura tras el dia mas estrecho (NR7) ---"
 input int      InpDias          = 7;
+input bool     InpFiltroNR      = true;  // false: ruptura del max/min de ayer cualquier dia
 input int      InpHoraDesde     = 3;
 input int      InpHoraHasta     = 20;
 input int      InpCierre        = 22;
@@ -71,6 +72,7 @@ void OnTick()
    ArraySetAsSeries(d, true);
    if(CopyRates(_Symbol, PERIOD_D1, 1, InpDias, d) < InpDias) return;
    double rAyer = d[0].high - d[0].low;
+   if(InpFiltroNR)
    for(int i = 1; i < InpDias; i++)
       if(d[i].high - d[i].low <= rAyer) { diaOperado = dt.day_of_year; return; }   // ayer no fue NR
 

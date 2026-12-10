@@ -1,0 +1,35 @@
+{
+ "familia": "ruptura",
+ "origen": "laboratorio",
+ "estrategia": "Breakout",
+ "fuente": "Laboratorio/eas/LAB_RupturaSesion.mq5",
+ "tf": "M15",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "id": "fijo_orb_local_hk50_m15_v1",
+ "simbolo": "HK50.cash",
+ "inputs": {
+  "InpRangoDesde": 4,
+  "InpRangoHasta": 5,
+  "InpUltimaEntrada": 8,
+  "InpCierre": 10,
+  "InpObjetivoR": 1.5,
+  "InpRangoMinAtr": 0.05,
+  "InpRangoMaxAtr": 1.2
+ },
+ "texto_previo": "Modo FIJO: ruptura de la 1.ª hora de Hong Kong (rango 04-05 h servidor, entrada hasta 08 h, cierre 10 h, objetivo 1,5 R, rango 0,05-1,2 ATR); sin comisión. En la criba PF 1,05, +320 €, por encima del p90 del azar."
+}

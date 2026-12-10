@@ -35,7 +35,7 @@ def grupos_universo() -> dict[str, list[str]]:
         if linea.strip() and not linea.lstrip().startswith("#") and ":" in linea:
             nombre, _, resto = linea.partition(":")
             g[nombre.strip()] = [s.strip() for s in resto.split(",") if s.strip()]
-    g["trabajo"] = [s for v in list(g.values()) for s in v]
+    g["trabajo"] = list(dict.fromkeys(s for k, v in list(g.items()) if k != "sin_comision" for s in v))
     return g
 
 

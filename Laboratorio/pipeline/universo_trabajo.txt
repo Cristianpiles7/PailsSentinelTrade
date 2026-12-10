@@ -8,3 +8,6 @@ indices: GER40.cash, US500.cash, US100.cash, US30.cash, UK100.cash, JP225.cash
 energia: USOIL.cash
 cripto: BTCUSD, ETHUSD
 acciones: AAPL, MSFT, NVDA, AMZN, GOOG, META, TSLA, JPM, XOM, V
+# Símbolos SIN comisión en FTMO (comprobado en los informes con ticks el 2026-12-10: comisión 0,00 en todos los .cash).
+# Petición del usuario: buscar estrategias aquí, donde solo se paga spread. Los .c (agrícolas) se verifican antes de usarlos.
+sin_comision: GER40.cash, US500.cash, US100.cash, US30.cash, UK100.cash, JP225.cash, USOIL.cash, EU50.cash, FRA40.cash, SPN35.cash, N25.cash, AUS200.cash, HK50.cash, US2000.cash, UKOIL.cash, NATGAS.cash

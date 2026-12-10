@@ -2,6 +2,25 @@
  "_nota": "Lista curada de ideas del Laboratorio para el informe. 'cestas' son trozos del texto de la hipotesis de cada criba de cesta (etapa criba_cesta) y 'hipotesis' son ids de la tabla hipotesis (embudos). Lo demas lo rellena el informe desde laboratorio.db. Estados: aprobada, descartada, en_curso, pendiente.",
  "ideas": [
   {
+   "id": "ruptura_ayer",
+   "nombre": "Ruptura del máximo/mínimo de ayer (sesión europea)",
+   "familia": "Ruptura intradía",
+   "donde": "USDJPY, JP225 M15",
+   "estado": "aprobada",
+   "cayo_en": "",
+   "resumen": "APTA PARA DEMO en USDJPY y JP225 (modo fijo, sin examen). Entre 10 y 15 h servidor, primer cierre M15 fuera del rango de ayer a favor; stop al otro lado (mín. 0,3 ATR), objetivo 2 R, cierre 22 h, riesgo 0,5 %. USDJPY: walk-forward 284 % (4/6), ticks +1.365 €, spread ×2 +1.287 €, DD95 6,0 %; correlación diaria con la ruptura de Londres de USDJPY 0,23. JP225 (sin comisión): walk-forward 69 % (4/6), ticks +520 €, spread ×2 solo +65 €, DD95 6,5 % (floja). Plata: walk-forward 144 % 5/6 y ticks +2.165 €, pero DD95 11,4 % y con 10.000 € el lote mínimo no deja bajar el riesgo: descartada.",
+   "clave": "USDJPY ticks +1.365 €, DD95 6,0 % (apta para demo)",
+   "cestas": [
+    "máximo/mínimo de ayer"
+   ],
+   "hipotesis": [
+    "fijo_ruptura_ayer_usdjpy_m15_v1",
+    "fijo_ruptura_ayer_jp225_m15_v1",
+    "fijo_ruptura_ayer_xagusd_m15_v2_r040",
+    "fijo_ruptura_ayer_xagusd_m15_v1"
+   ]
+  },
+  {
    "id": "dia_tendencia",
    "nombre": "Día de tendencia (metales y cripto)",
    "familia": "Momento",
@@ -503,6 +522,22 @@
     "Reversión en la sesión asiática"
    ],
    "hipotesis": []
+  },
+  {
+   "id": "orb_local_indices",
+   "nombre": "Ruptura de la apertura local de cada índice (sin comisión)",
+   "familia": "Ruptura intradía",
+   "donde": "14 índices y petróleos .cash M15",
+   "estado": "descartada",
+   "cayo_en": "cesta / walk-forward",
+   "resumen": "Rango de la 1.ª hora de cada mercado en su hora local (Europa 10-11, EE. UU. y petróleo 16-17, Hong Kong 04-05, Australia 02-03 h servidor). Solo 3 de 14 superan al azar; GER40 y US500 ya fallaron el walk-forward fijo; HK50 lo falla (3/6). Nota: el spread ×2 de HK50 se calculó en 0 € (valor del punto en HKD sin convertir): revisar si se usa HK50.",
+   "clave": "3/14 superan al azar",
+   "cestas": [
+    "apertura de cada índice en su sesión local"
+   ],
+   "hipotesis": [
+    "fijo_orb_local_hk50_m15_v1"
+   ]
   }
  ]
 }

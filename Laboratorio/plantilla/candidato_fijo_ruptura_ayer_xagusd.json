@@ -1,0 +1,31 @@
+{
+ "familia": "ruptura",
+ "origen": "laboratorio",
+ "estrategia": "Breakout",
+ "fuente": "Laboratorio/eas/LAB_NR7.mq5",
+ "tf": "M15",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {
+  "InpFiltroNR": "false",
+  "InpHoraDesde": 10,
+  "InpHoraHasta": 15
+ },
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "id": "fijo_ruptura_ayer_xagusd_m15_v1",
+ "simbolo": "XAGUSD",
+ "texto_previo": "Modo FIJO: ruptura del máximo/mínimo de ayer entre 10 y 15 h servidor (stop al otro lado del rango de ayer, mín. 0,3 ATR; objetivo 2 R; cierre 22 h), parámetros escritos antes de la criba. En la criba de 34: XAGUSD PF 1.3, por encima del p90 del azar."
+}
