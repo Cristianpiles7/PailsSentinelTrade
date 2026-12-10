@@ -190,7 +190,7 @@ def montecarlo_dd(resultados: list[float], deposito: float, n: int, semilla: int
 
 
 # ------------------------------------------------------------------ embudo
-def ejecutar_embudo(cand: dict, tester: Path, sin_cortar: bool = False) -> None:
+def ejecutar_embudo(cand: dict, tester: Path, sin_cortar: bool = False, con_examen: bool = False) -> None:
     con = registro.abrir()
     u = {**UMBRALES_DEF, **cand.get("umbrales", {})}
     # modo "fijo" (acordado con el usuario el 2026-12-10): los parámetros se deciden ANTES de mirar
@@ -360,7 +360,20 @@ def ejecutar_embudo(cand: dict, tester: Path, sin_cortar: bool = False) -> None:
         if not ok_mc:
             fallo("estres", motivo)
 
-        # 6. examen en el periodo reservado (una sola vez)
+        # 6. Decisión del usuario (2026-12-10): lo que pasa el embudo va a DEMO, no al examen del
+        # periodo reservado. El examen solo se hace si se pide expresamente con --examen.
+        aceptados = cand.get("aceptar_fallos") or {}
+        if not con_examen:
+            for et, mot in [f for f in fallos if f[0] in aceptados]:
+                p(f"   fallo en {et} ACEPTADO por el usuario ({aceptados[et]}): {mot}")
+            fallos = [f for f in fallos if f[0] not in aceptados]
+            if fallos:
+                raise Descartado(fallos[0][0], f"{fallos[0][1]} (+{len(fallos) - 1} fallos más)")
+            con.execute("UPDATE hipotesis SET estado='apta para demo' WHERE id=?", (cand["id"],))
+            con.commit()
+            p(f"RESULTADO: APTA PARA DEMO (embudo superado; periodo reservado sin tocar) con {params}")
+            print(json.dumps(resumen, ensure_ascii=False, default=str, indent=1))
+            return
         p("6/6 examen final en el periodo reservado")
         previo = con.execute("SELECT 1 FROM experimentos WHERE hipotesis_id=? AND etapa='examen'",
                              (cand["id"],)).fetchone()
@@ -398,6 +411,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("candidato", type=Path)
     ap.add_argument("--tester", default="tester_2")
+    ap.add_argument("--examen", action="store_true",
+                    help="hacer el examen en el periodo reservado (por defecto NO: lo que pasa va a demo)")
     ap.add_argument("--sin-cortar", action="store_true",
                     help="no parar en el primer fallo (anota y sigue; nunca hace el examen si algo falló)")
     ap.add_argument("--nucleos", type=int, default=None, help="núcleos para el tester (por defecto 12)")
@@ -417,7 +432,7 @@ def main() -> None:
     for k in ("id", "texto_previo") + (() if cand.get("modo") == "fijo" else ("optimizar",)):
         if not cand.get(k):
             sys.exit(f"falta '{k}' en el candidato")
-    ejecutar_embudo(cand, mt5lab.resolver_tester(a.tester), a.sin_cortar)
+    ejecutar_embudo(cand, mt5lab.resolver_tester(a.tester), a.sin_cortar, a.examen)
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "informe"))
     import generar_informe  # noqa: E402
     generar_informe.regenerar_silencioso()

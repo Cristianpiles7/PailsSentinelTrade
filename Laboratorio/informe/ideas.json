@@ -425,6 +425,20 @@
     "Momento intradía"
    ],
    "hipotesis": []
+  },
+  {
+   "id": "retroceso_tendencia",
+   "nombre": "Retroceso a la media en tendencia",
+   "familia": "Tendencia",
+   "donde": "34 símbolos H1",
+   "estado": "descartada",
+   "cayo_en": "cesta",
+   "resumen": "Con el diario sobre/bajo la EMA50, comprar/vender la vela H1 que toca la EMA20 y cierra a favor; stop 0,5 ATR, objetivo 2 R, cierre 22 h. Pierde en 27 de 34 y solo 3 superan al azar.",
+   "clave": "3/34 superan al azar",
+   "cestas": [
+    "Retroceso a la media en tendencia"
+   ],
+   "hipotesis": []
   }
  ]
 }
