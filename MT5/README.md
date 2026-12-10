@@ -27,7 +27,8 @@ MT5/
     TrendFollowing/         PST_MacdMomentum_GER40_H1, PST_Ichimoku_GER40_H1, PST_Ichimoku_CADJPY_H4,
                             PST_DiaTendencia_ETHUSD_M15
     Breakout/               PST_DonchianVolumen_AAPL_H1, PST_DonchianVolumen_TSLA_H1, PST_GapAndGo_AAPL_H1,
-                            PST_RupturaAsiatica_GBPUSD_M15, PST_RupturaLondres_USDJPY_M15
+                            PST_RupturaAsiatica_GBPUSD_M15, PST_RupturaLondres_USDJPY_M15,
+                            PST_RupturaAyer_USDJPY_M15
     Experimental/           EAs en investigacion (solo tester)
     Sistema/                PST_Gestor.mq5 (pone/quita EAs de los graficos segun la app)
   Include/                  PST_RiskManager.mqh, PST_Logger.mqh, PST_OptExport.mqh, PST_Control.mqh

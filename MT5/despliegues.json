@@ -209,6 +209,17 @@
       "version": "1.0",
       "origen": "Laboratorio/eas/LAB_DiaTendencia.mq5",
       "referencia_historica": "Laboratorio: fijo_dia_tendencia_ethusd_m15_v1 (apta para demo 2026-12-10)"
+    },
+    {
+      "id": "PST_RupturaAyer_USDJPY_M15",
+      "estrategia": "Ruptura del maximo/minimo de ayer en la sesion europea",
+      "categoria": "Breakout",
+      "simbolo": "USDJPY",
+      "tf": "M15",
+      "magic": 102200,
+      "version": "1.0",
+      "origen": "Laboratorio/eas/LAB_NR7.mq5",
+      "referencia_historica": "Laboratorio: fijo_ruptura_ayer_usdjpy_m15_v1 (apta para demo 2026-12-10)"
     }
   ]
 }
