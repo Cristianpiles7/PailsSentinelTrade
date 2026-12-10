@@ -198,6 +198,17 @@
       "version": "1.0",
       "origen": "Laboratorio/eas/LAB_RupturaSesion.mq5",
       "referencia_historica": "Laboratorio: fijo_orb_londres_usdjpy_m15_v2_r025 (apta para demo 2026-12-10)"
+    },
+    {
+      "id": "PST_DiaTendencia_ETHUSD_M15",
+      "estrategia": "Dia de tendencia (a favor del extremo del rango del dia)",
+      "categoria": "TrendFollowing",
+      "simbolo": "ETHUSD",
+      "tf": "M15",
+      "magic": 102100,
+      "version": "1.0",
+      "origen": "Laboratorio/eas/LAB_DiaTendencia.mq5",
+      "referencia_historica": "Laboratorio: fijo_dia_tendencia_ethusd_m15_v1 (apta para demo 2026-12-10)"
     }
   ]
 }

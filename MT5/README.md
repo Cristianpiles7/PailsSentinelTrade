@@ -24,7 +24,8 @@ MT5/
   Experts/
     MeanReversion/          PST_BollingerRsi_* (4), PST_GapFill_JP225_D1, PST_RelativeStrength_* (3),
                             PST_VwapAdx_UK100_H1, PST_LiquiditySweep_EURUSD_M5
-    TrendFollowing/         PST_MacdMomentum_GER40_H1, PST_Ichimoku_GER40_H1, PST_Ichimoku_CADJPY_H4
+    TrendFollowing/         PST_MacdMomentum_GER40_H1, PST_Ichimoku_GER40_H1, PST_Ichimoku_CADJPY_H4,
+                            PST_DiaTendencia_ETHUSD_M15
     Breakout/               PST_DonchianVolumen_AAPL_H1, PST_DonchianVolumen_TSLA_H1, PST_GapAndGo_AAPL_H1,
                             PST_RupturaAsiatica_GBPUSD_M15, PST_RupturaLondres_USDJPY_M15
     Experimental/           EAs en investigacion (solo tester)
