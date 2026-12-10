@@ -24,12 +24,14 @@ input int      InpCierre        = 22;    // cierra lo abierto a esta hora
 input double   InpObjetivoR     = 1.5;   // objetivo en multiplos del riesgo (0 = sin objetivo)
 input double   InpRangoMinAtr   = 0.3;   // rango minimo en ATR diario (si no, no opera)
 input double   InpRangoMaxAtr   = 1.2;   // rango maximo en ATR diario (si no, no opera)
+input int      InpEmaTendencia  = 0;     // 0 = sin filtro; N = solo a favor del cierre D1 de ayer frente a su EMA(N) diaria
 input group    "--- Riesgo ---"
 input double   InpRiskPercent   = 0.5;
 input long     InpMagic         = 900501;
 
 CTrade   trade;
 int      hAtrD1;
+int      hEmaD1 = INVALID_HANDLE;
 datetime ultimaVela = 0;
 int      diaOperado = -1;
 
@@ -38,12 +40,13 @@ int OnInit()
    trade.SetExpertMagicNumber(InpMagic);
    trade.SetTypeFillingBySymbol(_Symbol);
    hAtrD1 = iATR(_Symbol, PERIOD_D1, 14);
+   if(InpEmaTendencia > 0) hEmaD1 = iMA(_Symbol, PERIOD_D1, InpEmaTendencia, 0, MODE_EMA, PRICE_CLOSE);
    if(hAtrD1 == INVALID_HANDLE || InpRangoHasta <= InpRangoDesde || InpUltimaEntrada <= InpRangoHasta)
       return INIT_PARAMETERS_INCORRECT;
    return INIT_SUCCEEDED;
   }
 
-void OnDeinit(const int reason) { IndicatorRelease(hAtrD1); }
+void OnDeinit(const int reason) { IndicatorRelease(hAtrD1); if(hEmaD1 != INVALID_HANDLE) IndicatorRelease(hEmaD1); }
 
 ulong MiPosicion()
   {
@@ -95,6 +98,13 @@ void OnTick()
    bool largo = c1 > alto, corto = c1 < bajo;
    if(!largo && !corto) return;
    diaOperado = dt.day_of_year;
+   if(hEmaD1 != INVALID_HANDLE)
+     {
+      double ema[];
+      if(CopyBuffer(hEmaD1, 0, 1, 1, ema) < 1) return;
+      double cD1 = iClose(_Symbol, PERIOD_D1, 1);
+      if((largo && cD1 < ema[0]) || (corto && cD1 > ema[0])) return;   // ruptura contra la tendencia: el dia se descarta
+     }
 
    int    dig = (int)SymbolInfoInteger(_Symbol, SYMBOL_DIGITS);
    double pt  = SymbolInfoDouble(_Symbol, SYMBOL_POINT);

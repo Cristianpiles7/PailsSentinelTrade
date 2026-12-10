@@ -1,0 +1,47 @@
+{
+ "id": "ruptura_asia_ema50_usdjpy_m15_v1",
+ "texto_previo": "Ruptura del rango asiático (02-10 h servidor) solo a favor de la tendencia diaria (cierre D1 de ayer frente a EMA50 D1), cierre 22 h. USDJPY sin filtro pasó criba y meseta pero falló el walk-forward; con filtro sube a PF 1,17 con la mitad de operaciones. Debe pasar el walk-forward.",
+ "familia": "ruptura",
+ "origen": "laboratorio",
+ "estrategia": "Breakout",
+ "fuente": "Laboratorio/eas/LAB_RupturaSesion.mq5",
+ "simbolo": "USDJPY",
+ "tf": "M15",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "inputs": {
+  "InpEmaTendencia": 50
+ },
+ "optimizar": {
+  "InpUltimaEntrada": [
+   12,
+   1,
+   16
+  ],
+  "InpObjetivoR": [
+   1.0,
+   0.5,
+   3.0
+  ],
+  "InpRangoMaxAtr": [
+   0.8,
+   0.2,
+   1.6
+  ]
+ },
+ "algoritmo": "completo",
+ "criterio": 0,
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ }
+}
