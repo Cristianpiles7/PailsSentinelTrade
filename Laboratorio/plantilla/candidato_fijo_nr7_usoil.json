@@ -1,0 +1,27 @@
+{
+ "familia": "volatilidad",
+ "origen": "laboratorio",
+ "estrategia": "Breakout",
+ "fuente": "Laboratorio/eas/LAB_NR7.mq5",
+ "tf": "M15",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {},
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "id": "fijo_nr7_usoil_m15_v1",
+ "simbolo": "USOIL.cash",
+ "texto_previo": "Modo FIJO: ruptura tras el día más estrecho de 7 (NR7) con parámetros de fábrica (entrada 3-20 h, stop al otro lado del rango de ayer, objetivo 2 R, cierre 22 h). En la criba de 34 símbolos superó al p90 del azar H1 en 13; USOIL.cash PF 1.17, positivo."
+}

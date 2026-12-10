@@ -30,8 +30,8 @@
    "donde": "US100 M15",
    "estado": "aprobada",
    "cayo_en": "",
-   "resumen": "Modo fijo (parámetros de fábrica, sin reoptimizar): rango 16-17 h servidor, entrada hasta las 20 h, objetivo 1,5 R, rango máx. 1,2 ATR, cierre 22 h, riesgo 0,30 %. Walk-forward 97 % (4/6), ticks +755 €, spread ×2 +313 €, Monte Carlo DD95 9,7 %. Examen aprobado por poco: ventaja pequeña.",
-   "clave": "examen sep-dic +34 €, PF 1,07, DD 1,6 %",
+   "resumen": "Modo fijo (parámetros de fábrica, sin reoptimizar): rango 16-17 h servidor, entrada hasta las 20 h, objetivo 1,5 R, rango máx. 1,2 ATR, cierre 22 h, riesgo 0,30 %. Walk-forward 97 % (4/6), ticks +755 €, spread ×2 +313 €, Monte Carlo DD95 9,7 %. Examen aprobado por poco: ventaja pequeña. Decisión del usuario (2026-12-10): EN OBSERVACIÓN, no se convierte en EA hasta acumular 2-3 meses más de datos fuera de muestra.",
+   "clave": "examen sep-dic +34 €, PF 1,07, DD 1,6 % · en observación",
    "cestas": [
     "apertura de Nueva York (16-17"
    ],
@@ -376,6 +376,26 @@
     "fijo_compresion_gbpaud_m15_v1",
     "fijo_compresion_gbpjpy_m15_v1",
     "fijo_compresion_usdjpy_m15_v1"
+   ]
+  },
+  {
+   "id": "nr7",
+   "nombre": "Ruptura tras el día más estrecho (NR7)",
+   "familia": "Volatilidad",
+   "donde": "34 símbolos M15",
+   "estado": "descartada",
+   "cayo_en": "walk-forward / examen",
+   "resumen": "Si ayer fue el día de rango más estrecho de 7, se opera la ruptura de su máximo/mínimo hoy (3-20 h), objetivo 2 R, cierre 22 h. Supera al azar en 13 de 34 (pero muchos en negativo). Modo fijo en los 5 mejores: GBPAUD pasó todo y SUSPENDIÓ el examen (−71 €, 8 ops); USDJPY 78 % pero solo 3/6; GBPJPY, JP225 y petróleo fallan el walk-forward.",
+   "clave": "GBPAUD: examen −71 €",
+   "cestas": [
+    "día más estrecho (NR7)"
+   ],
+   "hipotesis": [
+    "fijo_nr7_gbpaud_m15_v1",
+    "fijo_nr7_usdjpy_m15_v1",
+    "fijo_nr7_gbpjpy_m15_v1",
+    "fijo_nr7_jp225_m15_v1",
+    "fijo_nr7_usoil_m15_v1"
    ]
   }
  ]
