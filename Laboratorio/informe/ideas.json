@@ -2,6 +2,23 @@
  "_nota": "Lista curada de ideas del Laboratorio para el informe. 'cestas' son trozos del texto de la hipotesis de cada criba de cesta (etapa criba_cesta) y 'hipotesis' son ids de la tabla hipotesis (embudos). Lo demas lo rellena el informe desde laboratorio.db. Estados: aprobada, descartada, en_curso, pendiente.",
  "ideas": [
   {
+   "id": "orb_londres_usdjpy",
+   "nombre": "Ruptura de la 1.ª hora de Londres en USDJPY (parámetros fijos)",
+   "familia": "Ruptura intradía",
+   "donde": "USDJPY M15",
+   "estado": "aprobada",
+   "cayo_en": "",
+   "resumen": "APTA PARA DEMO (regla del usuario 2026-12-10: sin examen del periodo reservado). Rango 10-11 h servidor, entrada hasta 15 h, objetivo 1,5 R, rango 0,05-1,2 ATR, cierre 22 h, riesgo 0,25 %. Walk-forward fijo 72 % (5/6 trimestres positivos), ticks +1.832 €, spread ×2 +1.529 €, Monte Carlo DD95 8,9 %. En la criba solo 4 de 15 divisas/metales ganan: la ventaja es propia de USDJPY.",
+   "clave": "apta para demo · ticks +1.832 € en 4,7 años, DD95 8,9 %",
+   "cestas": [
+    "primera hora de Londres"
+   ],
+   "hipotesis": [
+    "fijo_orb_londres_usdjpy_m15_v2_r025",
+    "fijo_orb_londres_usdjpy_m15_v1"
+   ]
+  },
+  {
    "id": "ruptura_asiatica",
    "nombre": "Ruptura del rango asiático",
    "familia": "Ruptura intradía",
