@@ -27,7 +27,7 @@
    "donde": "XAUUSD, ETHUSD M15",
    "estado": "aprobada",
    "cayo_en": "",
-   "resumen": "APTA PARA DEMO en ETHUSD y XAUUSD (modo fijo, sin examen por regla del usuario). A las 18 h servidor, con rango del día >= 0,8 ATR D1 y precio en el 15 % extremo, a favor hasta las 22:45; stop 0,4 ATR D1; riesgo 0,5 %. ETHUSD: walk-forward 189 % (5/6), ticks +1.375 €, spread ×2 +1.198 €, DD95 6,9 %. XAUUSD: walk-forward 81 % (4/6), ticks +683 €, spread ×2 +225 € (justo), DD95 5,6 %. XAGUSD cae por spread ×2; BTCUSD por walk-forward (3/6). En divisas e índices pierde.",
+   "resumen": "APTA PARA DEMO en ETHUSD y XAUUSD (modo fijo, sin examen por regla del usuario). A las 18 h servidor, con rango del día >= 0,8 ATR D1 y precio en el 15 % extremo, a favor hasta las 22:45; stop 0,4 ATR D1; riesgo 0,5 %. ETHUSD: walk-forward 189 % (5/6), ticks +1.375 €, spread ×2 +1.198 €, DD95 6,9 %. XAUUSD: walk-forward 81 % (4/6), ticks +683 €, spread ×2 +225 € (justo), DD95 5,6 %. XAGUSD cae por spread ×2; BTCUSD por walk-forward (3/6). En divisas e índices pierde. Extensión a 10 criptos más: 4 ganan. DOGEUSD APTA PARA DEMO (walk-forward 138 % 4/6, ticks +874 €, spread ×2 +502 €, DD95 8,7 %), pero correlación diaria 0,73 con ETHUSD (mismo signo 85/98 días comunes) y por años −26/−241/+401/+424/+457 €: no diversifica, sería duplicar la apuesta cripto.",
    "clave": "ETHUSD ticks +1.375 €, XAUUSD +683 € (apta para demo)",
    "cestas": [
     "Día de tendencia"
@@ -36,7 +36,8 @@
     "fijo_dia_tendencia_ethusd_m15_v1",
     "fijo_dia_tendencia_xauusd_m15_v1",
     "fijo_dia_tendencia_xagusd_m15_v1",
-    "fijo_dia_tendencia_btcusd_m15_v1"
+    "fijo_dia_tendencia_btcusd_m15_v1",
+    "fijo_dia_tendencia_dogeusd_m15_v1"
    ]
   },
   {

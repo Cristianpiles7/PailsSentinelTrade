@@ -1,0 +1,27 @@
+{
+ "familia": "momento",
+ "origen": "laboratorio",
+ "estrategia": "Momentum",
+ "fuente": "Laboratorio/eas/LAB_DiaTendencia.mq5",
+ "tf": "M15",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {},
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "id": "fijo_dia_tendencia_dogeusd_m15_v1",
+ "simbolo": "DOGEUSD",
+ "texto_previo": "Modo FIJO: día de tendencia con parámetros de fábrica (18 h, 15 % extremo, rango >= 0,8 ATR, salida 22:45, stop 0,4 ATR). Extensión cripto: en 10 criptos más solo 4 ganan; DOGEUSD +985 €, PF 1,26, muy por encima del azar (p90 −2.969 €)."
+}
