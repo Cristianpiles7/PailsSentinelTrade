@@ -8,7 +8,7 @@
    "donde": "USDJPY, JP225 M15",
    "estado": "aprobada",
    "cayo_en": "",
-   "resumen": "APTA PARA DEMO en USDJPY y JP225 (modo fijo, sin examen). Entre 10 y 15 h servidor, primer cierre M15 fuera del rango de ayer a favor; stop al otro lado (mín. 0,3 ATR), objetivo 2 R, cierre 22 h, riesgo 0,5 %. USDJPY: walk-forward 284 % (4/6), ticks +1.365 €, spread ×2 +1.287 €, DD95 6,0 %; correlación diaria con la ruptura de Londres de USDJPY 0,23. JP225 (sin comisión): walk-forward 69 % (4/6), ticks +520 €, spread ×2 solo +65 €, DD95 6,5 % (floja). Plata: walk-forward 144 % 5/6 y ticks +2.165 €, pero DD95 11,4 % y con 10.000 € el lote mínimo no deja bajar el riesgo: descartada.",
+   "resumen": "APTA PARA DEMO en USDJPY y JP225 (modo fijo, sin examen). Entre 10 y 15 h servidor, primer cierre M15 fuera del rango de ayer a favor; stop al otro lado (mín. 0,3 ATR), objetivo 2 R, cierre 22 h, riesgo 0,5 %. USDJPY: walk-forward 284 % (4/6), ticks +1.365 €, spread ×2 +1.287 €, DD95 6,0 %; correlación diaria con la ruptura de Londres de USDJPY 0,23. JP225 (sin comisión): walk-forward 69 % (4/6), ticks +520 €, spread ×2 solo +65 €, DD95 6,5 % (floja). Plata: walk-forward 144 % 5/6 y ticks +2.165 €, pero DD95 11,4 % y con 10.000 € el lote mínimo no deja bajar el riesgo: descartada. Extensión a las 15 divisas fuera del núcleo: pierde en 14 de 15 (aunque 13 superan al p90 del azar, que en esos cruces es muy negativo). Ventaja propia de USDJPY.",
    "clave": "USDJPY ticks +1.365 €, DD95 6,0 % (apta para demo)",
    "cestas": [
     "máximo/mínimo de ayer"
@@ -46,7 +46,7 @@
    "donde": "USDJPY M15",
    "estado": "aprobada",
    "cayo_en": "",
-   "resumen": "APTA PARA DEMO (regla del usuario 2026-12-10: sin examen del periodo reservado). Rango 10-11 h servidor, entrada hasta 15 h, objetivo 1,5 R, rango 0,05-1,2 ATR, cierre 22 h, riesgo 0,25 %. Walk-forward fijo 72 % (5/6 trimestres positivos), ticks +1.832 €, spread ×2 +1.529 €, Monte Carlo DD95 8,9 %. En la criba solo 4 de 15 divisas/metales ganan: la ventaja es propia de USDJPY.",
+   "resumen": "APTA PARA DEMO (regla del usuario 2026-12-10: sin examen del periodo reservado). Rango 10-11 h servidor, entrada hasta 15 h, objetivo 1,5 R, rango 0,05-1,2 ATR, cierre 22 h, riesgo 0,25 %. Walk-forward fijo 72 % (5/6 trimestres positivos), ticks +1.832 €, spread ×2 +1.529 €, Monte Carlo DD95 8,9 %. En la criba solo 4 de 15 divisas/metales ganan: la ventaja es propia de USDJPY. Extensión a las 15 divisas fuera del núcleo: pierde en las 15. Ventaja propia de USDJPY. Por años (ticks): 2022 +819, 2023 −158, 2024 +702, 2025 +567, 2026 +301 €.",
    "clave": "apta para demo · ticks +1.832 € en 4,7 años, DD95 8,9 %",
    "cestas": [
     "primera hora de Londres"
