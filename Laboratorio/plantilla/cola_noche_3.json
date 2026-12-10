@@ -1,0 +1,94 @@
+{
+ "ideas": [
+  {
+   "clave": "oro_orb_preny",
+   "nombre": "Oro: ruptura del rango previo a Nueva York",
+   "fuente": "Laboratorio/eas/LAB_RupturaSesion.mq5",
+   "tf": "M15",
+   "estrategia": "Breakout",
+   "familia": "ruptura",
+   "simbolos": "XAUUSD,XAUEUR,XAUAUD",
+   "inputs": {
+    "InpRangoDesde": 15,
+    "InpRangoHasta": 16,
+    "InpUltimaEntrada": 19,
+    "InpCierre": 22,
+    "InpObjetivoR": 1.5,
+    "InpRangoMinAtr": 0.05,
+    "InpRangoMaxAtr": 1.2
+   },
+   "ops_min": 100,
+   "hipotesis": "Inspirada en ideas públicas sobre el oro (blogs de MQL5 y Forex Tester, sin validar): ruptura del rango de 15-16 h servidor (08-09 h de Nueva York, antes de los datos de EE. UU.), entradas hasta las 19 h, objetivo 1,5 R, cierre 22 h."
+  },
+  {
+   "clave": "oro_orb_ny",
+   "nombre": "Oro: ruptura de la apertura de Nueva York",
+   "fuente": "Laboratorio/eas/LAB_RupturaSesion.mq5",
+   "tf": "M15",
+   "estrategia": "Breakout",
+   "familia": "ruptura",
+   "simbolos": "XAUUSD,XAUEUR,XAUAUD",
+   "inputs": {
+    "InpRangoDesde": 16,
+    "InpRangoHasta": 17,
+    "InpUltimaEntrada": 20,
+    "InpCierre": 22,
+    "InpObjetivoR": 1.5,
+    "InpRangoMinAtr": 0.05,
+    "InpRangoMaxAtr": 1.2
+   },
+   "ops_min": 100,
+   "hipotesis": "Inspirada en ideas públicas sobre el oro (blogs de MQL5 y Forex Tester, sin validar): ruptura de la primera hora de Nueva York (16-17 h servidor), entradas hasta las 20 h, objetivo 1,5 R, cierre 22 h (sin pasar la noche: el blog de 3,7 años dice que mantener tras NY no mejora)."
+  },
+  {
+   "clave": "oro_senal_londres",
+   "nombre": "Oro: la 1.ª hora de Londres marca el día",
+   "fuente": "Laboratorio/eas/LAB_MomentoIntradia.mq5",
+   "tf": "M5",
+   "estrategia": "Momentum",
+   "familia": "momento",
+   "simbolos": "XAUUSD,XAUEUR,XAUAUD",
+   "inputs": {
+    "InpInicioSenal": 1000,
+    "InpFinSenal": 1100,
+    "InpEntrada": 1100,
+    "InpSalida": 1555,
+    "InpStopAtr": 0.5
+   },
+   "ops_min": 200,
+   "hipotesis": "Inspirada en ideas públicas sobre el oro (blogs de MQL5 y Forex Tester, sin validar): el signo de la primera hora de Londres (10-11 h servidor) se mantiene hasta el inicio de Nueva York: entra a las 11 h a favor, sale a las 15:55, stop 0,5 ATR."
+  },
+  {
+   "clave": "oro_senal_ny",
+   "nombre": "Oro: la 1.ª media hora de Nueva York marca el cierre",
+   "fuente": "Laboratorio/eas/LAB_MomentoIntradia.mq5",
+   "tf": "M5",
+   "estrategia": "Momentum",
+   "familia": "momento",
+   "simbolos": "XAUUSD,XAUEUR,XAUAUD",
+   "inputs": {
+    "InpInicioSenal": 1630,
+    "InpFinSenal": 1700,
+    "InpEntrada": 1700,
+    "InpSalida": 2200,
+    "InpStopAtr": 0.5
+   },
+   "ops_min": 200,
+   "hipotesis": "Inspirada en ideas públicas sobre el oro (blogs de MQL5 y Forex Tester, sin validar): el signo de la primera media hora de Nueva York (16:30-17:00 servidor) continúa el resto de la sesión: entrada 17:00, salida 22:00, stop 0,5 ATR."
+  },
+  {
+   "clave": "oro_tendencia_fix",
+   "nombre": "Oro: día de tendencia al fixing de Londres (17 h)",
+   "fuente": "Laboratorio/eas/LAB_DiaTendencia.mq5",
+   "tf": "M15",
+   "estrategia": "Momentum",
+   "familia": "momento",
+   "simbolos": "XAUUSD,XAUEUR,XAUAUD",
+   "inputs": {
+    "InpHora": 17
+   },
+   "ops_min": 80,
+   "hipotesis": "Inspirada en ideas públicas sobre el oro (blogs de MQL5 y Forex Tester, sin validar): día de tendencia decidido a las 17 h servidor (fixing de la tarde de Londres, 15 h Londres), en vez de las 18 h: si el día es direccional al fixing, sigue hasta las 22:45."
+  }
+ ]
+}
