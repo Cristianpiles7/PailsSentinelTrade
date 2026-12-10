@@ -66,6 +66,10 @@ def main() -> None:
               f"PF p10/p50/p90 {r['pf_p10']:.2f} / {r['pf_p50']:.2f} / {r['pf_p90']:.2f}   ~{r['ops_media']:.0f} ops",
               flush=True)
     dest = mt5lab.LAB / "datos" / "inventario" / f"linea_azar_{a.tf}.json"
+    if dest.exists():  # se añaden símbolos al fichero existente si la calibración es la misma
+        previo = json.loads(dest.read_text(encoding="utf-8"))
+        if previo.get("inputs") == salida["inputs"] and previo.get("semillas") == salida["semillas"]:
+            salida["simbolos"] = {**previo.get("simbolos", {}), **salida["simbolos"]}
     dest.write_text(json.dumps(salida, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{time.strftime('%H:%M:%S')} guardado {dest}", flush=True)
 
