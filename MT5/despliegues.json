@@ -176,6 +176,116 @@
       "version": "2.0",
       "origen": "Breakout/PST_GapAndGo_AAPL_H1.mq5",
       "referencia_historica": "H42"
+    },
+    {
+      "id": "PST_RupturaAsiatica_GBPUSD_M15",
+      "estrategia": "Ruptura del rango asiatico en la apertura de Londres",
+      "categoria": "Breakout",
+      "simbolo": "GBPUSD",
+      "tf": "M15",
+      "magic": 101903,
+      "version": "1.0",
+      "origen": "Laboratorio/eas/LAB_RupturaSesion.mq5",
+      "referencia_historica": "Laboratorio: ruptura_sesion_gbpusd_m15_v2_r035 (aprobada 2026-12-09)"
+    },
+    {
+      "id": "PST_RupturaLondres_USDJPY_M15",
+      "estrategia": "Ruptura de la primera hora de Londres",
+      "categoria": "Breakout",
+      "simbolo": "USDJPY",
+      "tf": "M15",
+      "magic": 101904,
+      "version": "1.0",
+      "origen": "Laboratorio/eas/LAB_RupturaSesion.mq5",
+      "referencia_historica": "Laboratorio: fijo_orb_londres_usdjpy_m15_v2_r025 (apta para demo 2026-12-10)"
+    },
+    {
+      "id": "PST_DiaTendencia_ETHUSD_M15",
+      "estrategia": "Dia de tendencia (a favor del extremo del rango del dia)",
+      "categoria": "TrendFollowing",
+      "simbolo": "ETHUSD",
+      "tf": "M15",
+      "magic": 102100,
+      "version": "1.0",
+      "origen": "Laboratorio/eas/LAB_DiaTendencia.mq5",
+      "referencia_historica": "Laboratorio: fijo_dia_tendencia_ethusd_m15_v1 (apta para demo 2026-12-10)"
+    },
+    {
+      "id": "PST_RupturaAyer_USDJPY_M15",
+      "estrategia": "Ruptura del maximo/minimo de ayer en la sesion europea",
+      "categoria": "Breakout",
+      "simbolo": "USDJPY",
+      "tf": "M15",
+      "magic": 102200,
+      "version": "1.0",
+      "origen": "Laboratorio/eas/LAB_NR7.mq5",
+      "referencia_historica": "Laboratorio: fijo_ruptura_ayer_usdjpy_m15_v1 (apta para demo 2026-12-10)"
+    },
+    {
+      "id": "PST_Keltner_BTCUSD_D1",
+      "estrategia": "Ruptura del canal de Keltner con stop arrastrado",
+      "categoria": "TrendFollowing",
+      "simbolo": "BTCUSD",
+      "tf": "D1",
+      "magic": 102300,
+      "version": "1.0",
+      "origen": "Laboratorio/eas/LAB_KeltnerTendencia.mq5",
+      "referencia_historica": "Laboratorio: noche_keltner_d1_btcusd_d1_v1 (apta para demo 2026-12-11)"
+    },
+    {
+      "id": "PST_DiaTendencia_XAUUSD_H1",
+      "estrategia": "Dia de tendencia (a favor del extremo del rango del dia)",
+      "categoria": "TrendFollowing",
+      "simbolo": "XAUUSD",
+      "tf": "H1",
+      "magic": 102400,
+      "version": "1.0",
+      "origen": "Laboratorio/eas/LAB_DiaTendencia.mq5",
+      "referencia_historica": "Laboratorio: noche_dia_tendencia_h1_metales_xauusd_h1_v1 (apta para demo 2026-12-11)"
+    },
+    {
+      "id": "PST_RetrocesoRsi2_US2000_D1",
+      "estrategia": "Retroceso con RSI(2) a favor de la tendencia",
+      "categoria": "MeanReversion",
+      "simbolo": "US2000.cash",
+      "tf": "D1",
+      "magic": 102500,
+      "version": "1.0",
+      "origen": "Laboratorio/eas/LAB_PullbackRsi2.mq5",
+      "referencia_historica": "Laboratorio: noche_rsi2_d1_indices_us2000_d1_v1 (apta para demo 2026-12-11)"
+    },
+    {
+      "id": "PST_Compresion_XAUEUR_H4",
+      "estrategia": "Ruptura tras compresion de volatilidad",
+      "categoria": "Breakout",
+      "simbolo": "XAUEUR",
+      "tf": "H4",
+      "magic": 102600,
+      "version": "1.0",
+      "origen": "Laboratorio/eas/LAB_Compresion.mq5",
+      "referencia_historica": "Laboratorio: noche_compresion_h4_cripto_xaueur_h4_v1 (apta para demo 2026-12-11)"
+    },
+    {
+      "id": "PST_MomentoSerie_SOLUSD_H4",
+      "estrategia": "Momento de serie temporal",
+      "categoria": "TrendFollowing",
+      "simbolo": "SOLUSD",
+      "tf": "H4",
+      "magic": 102700,
+      "version": "1.0",
+      "origen": "Laboratorio/eas/LAB_MomentumSerie.mq5",
+      "referencia_historica": "Laboratorio: noche_momento_h4_solusd_h4_v1 (apta para demo 2026-12-11)"
+    },
+    {
+      "id": "PST_VelaInterior_BNBUSD_D1",
+      "estrategia": "Ruptura de vela interior",
+      "categoria": "Breakout",
+      "simbolo": "BNBUSD",
+      "tf": "D1",
+      "magic": 102800,
+      "version": "1.0",
+      "origen": "Laboratorio/eas/LAB_BarraInterior.mq5",
+      "referencia_historica": "Laboratorio: noche_interior_d1_bnbusd_d1_v1 (apta para demo 2026-12-11)"
     }
   ]
 }

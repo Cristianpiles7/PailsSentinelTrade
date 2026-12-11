@@ -1,0 +1,16 @@
+{
+  "id": "donchian_tsla_h1_v1",
+  "texto_previo": "Ruptura del canal de Donchian en TSLA H1 durante la sesión de Nueva York, confirmada por volumen por encima de su media y tendencia de la EMA 200; stop a ATR y TP según régimen de ADX. EA activa en real: debe sostenerse con un rango amplio de periodo, filtro de volumen y stop, no solo con los valores de fábrica.",
+  "familia": "ruptura",
+  "origen": "laboratorio",
+  "estrategia": "Breakout",
+  "fuente": "MT5/Experts/Breakout/PST_DonchianVolumen_TSLA_H1.mq5",
+  "simbolo": "TSLA", "tf": "H1",
+  "modelo": 1, "deposito": 10000, "apalancamiento": 100,
+  "inputs": {"InpMaxTotalLossAmount": 1000000},
+  "optimizar": {"InpDonchianPeriod": [20, 5, 60], "InpVolumeMult": [1.25, 0.25, 2.0], "InpAtrStopMult": [1.5, 0.5, 3.0]},
+  "algoritmo": "completo", "criterio": 0,
+  "is_desde": "2022-01-01",
+  "wfo": {"ventanas": 6, "meses_is": 12, "meses_oos": 3},
+  "umbrales": {"pf_min": 1.05, "ops_min": 30, "eficiencia_min": 0.5, "mc_dd95_max_pct": 10}
+}

@@ -1,0 +1,27 @@
+{
+ "familia": "tendencia",
+ "origen": "laboratorio",
+ "estrategia": "TrendFollowing",
+ "fuente": "Laboratorio/eas/LAB_MomentumSerie.mq5",
+ "tf": "D1",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {},
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "simbolo": "SPN35.cash",
+ "id": "noche_momento_d1_sincom_spn35_d1_v1",
+ "texto_previo": "Tanda automática (modo FIJO, parámetros de fábrica de la cola, sin optimizar). Momento de serie temporal (retorno de 120 velas > 0,5 ATR → posición a favor, stop 4 ATR): falló en divisas, pero es la anomalía más documentada en índices, materias primas y cripto. Sin comisión en índices y energía. Criba: SPN35.cash neto 238 €, PF 1.61, 20 ops, p90 azar -318 €."
+}

@@ -1,0 +1,29 @@
+{
+ "familia": "tendencia",
+ "origen": "laboratorio",
+ "estrategia": "TrendFollowing",
+ "fuente": "Laboratorio/eas/LAB_MomentumSerie.mq5",
+ "tf": "H4",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {
+  "InpRiskPercent": 0.3
+ },
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "simbolo": "XAUUSD",
+ "id": "noche_momento_h4_xauusd_h4_v2_r030",
+ "texto_previo": "Tanda automática (modo FIJO, parámetros de fábrica de la cola, sin optimizar). Momento de serie temporal (retorno de 120 velas H4 ≈ 20 días > 0,5 ATR → a favor, stop 4 ATR): en D1 dio pocas operaciones; en H4 hay muestra y el seguimiento de tendencia funciona en oro y cripto (Keltner). Criba: XAUUSD neto 398 €, PF 1.11, 182 ops, p90 azar 315 €. v2 automática: solo falló el Monte Carlo (DD95 13.07 % con 0,5 %); único cambio, riesgo 0.30 % (regla fija de la tanda)."
+}

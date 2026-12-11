@@ -1,0 +1,45 @@
+{
+ "id": "ruptura_sesion_eurusd_m15_v1",
+ "texto_previo": "Ruptura del rango asiático (02-10 h servidor) en la apertura de Londres; entrada al primer cierre M15 fuera del rango hasta la hora límite, stop al otro lado del rango, objetivo en múltiplos del riesgo, cierre forzado a las 22 h (sin swap). En la criba de cesta superó al percentil 90 del azar H1 en 9 de 13 pares y a la mediana en 13 de 13. Debe sostenerse con un rango amplio de objetivo, hora límite y rango máximo.",
+ "familia": "ruptura",
+ "origen": "laboratorio",
+ "estrategia": "Breakout",
+ "fuente": "Laboratorio/eas/LAB_RupturaSesion.mq5",
+ "simbolo": "EURUSD",
+ "tf": "M15",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "inputs": {},
+ "optimizar": {
+  "InpObjetivoR": [
+   1.0,
+   0.5,
+   3.0
+  ],
+  "InpUltimaEntrada": [
+   12,
+   1,
+   16
+  ],
+  "InpRangoMaxAtr": [
+   0.8,
+   0.2,
+   1.6
+  ]
+ },
+ "algoritmo": "completo",
+ "criterio": 0,
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "familia": "tendencia",
+ "origen": "laboratorio",
+ "estrategia": "TrendFollowing",
+ "fuente": "Laboratorio/eas/LAB_DonchianTortuga.mq5",
+ "tf": "D1",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {},
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "simbolo": "DOGEUSD",
+ "id": "noche_tortuga_d1_cripto_dogeusd_d1_v1",
+ "texto_previo": "Tanda automática (modo FIJO, parámetros de fábrica de la cola, sin optimizar). El seguimiento de tendencia D1 (Keltner) es apto en BTC y ETH; la Tortuga (Donchian 55/20) en el resto de cripto, que tiene tendencias muy largas. Criba: DOGEUSD neto 217 €, PF 1.28, 27 ops, p90 azar -2969 €."
+}

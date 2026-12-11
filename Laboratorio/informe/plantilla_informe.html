@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio MT5 · Informe</title>
+<style>
+:root{
+  --plano:#f9f9f9;--superficie:#ffffff;--tinta:#191919;--tinta2:#666666;--rejilla:#e7e7e7;--eje:#c2c2c2;
+  --borde:#e2e2e2;--chip:#f0f0f0;--bien:#0a7a1f;--bien-f:#e6f4e8;--mal:#c2302f;--mal-f:#fbe9e8;
+  --aviso:#9a6200;--aviso-f:#fdf2dc;--info:#1f6fc7;--info-f:#e5effb;--gris:#8a8a8a;--gris-f:#f0f0f0;
+}
+@media (prefers-color-scheme: dark){:root:not([data-tema=claro]){
+  --plano:#0b0b0b;--superficie:#191919;--tinta:#efefef;--tinta2:#9c9c9c;--rejilla:#303030;--eje:#474747;
+  --borde:#2c2c2c;--chip:#262626;--bien:#5cc96a;--bien-f:#16301a;--mal:#ef6b6a;--mal-f:#3a1817;
+  --aviso:#e8b04a;--aviso-f:#3a2a0c;--info:#6aa9ef;--info-f:#14263b;--gris:#8a8a8a;--gris-f:#242424;}}
+:root[data-tema=oscuro]{
+  --plano:#0b0b0b;--superficie:#191919;--tinta:#efefef;--tinta2:#9c9c9c;--rejilla:#303030;--eje:#474747;
+  --borde:#2c2c2c;--chip:#262626;--bien:#5cc96a;--bien-f:#16301a;--mal:#ef6b6a;--mal-f:#3a1817;
+  --aviso:#e8b04a;--aviso-f:#3a2a0c;--info:#6aa9ef;--info-f:#14263b;--gris:#8a8a8a;--gris-f:#242424;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plano);color:var(--tinta);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+header{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px 16px;padding:20px 28px 6px}
+h1{font-size:20px;margin:0;font-weight:600}
+h2{font-size:16px;margin:4px 0 10px;font-weight:600}
+.sub{color:var(--tinta2);font-size:13px}
+.der{margin-left:auto;display:flex;gap:10px;align-items:center}
+button{font:inherit;color:var(--tinta);background:var(--superficie);border:1px solid var(--borde);border-radius:6px;padding:5px 10px;cursor:pointer}
+button:hover{border-color:var(--eje)}
+button.activo{background:var(--tinta);color:var(--superficie);border-color:var(--tinta)}
+main{padding:8px 28px 40px;display:grid;gap:16px;max-width:1300px}
+.panel{background:var(--superficie);border:1px solid var(--borde);border-radius:10px;padding:14px 16px}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tarjeta{background:var(--superficie);border:1px solid var(--borde);border-radius:10px;padding:12px 14px}
+.tarjeta .et{color:var(--tinta2);font-size:12px}
+.tarjeta .v{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.pasos{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.pasos .n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--chip);font-size:12px;font-weight:600;margin-right:4px}
+.flecha{color:var(--tinta2)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.idea{background:var(--superficie);border:1px solid var(--borde);border-left:4px solid var(--gris);border-radius:10px;padding:12px 16px}
+.idea.aprobada{border-left-color:var(--bien)} .idea.descartada{border-left-color:var(--mal)}
+.idea.en_curso{border-left-color:var(--info)} .idea.pendiente{border-left-color:var(--gris)}
+.idea-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;cursor:pointer}
+.idea-cab .nombre{font-weight:600;font-size:15px}
+.idea .meta{color:var(--tinta2);font-size:13px}
+.idea .clave{font-variant-numeric:tabular-nums;font-size:13px;margin-left:auto}
+.idea .resumen{margin:6px 0 0;font-size:13.5px}
+.insignia{display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.i-aprobada,.p-ok{color:var(--bien);background:var(--bien-f)}
+.i-descartada,.p-mal{color:var(--mal);background:var(--mal-f)}
+.i-en_curso{color:var(--info);background:var(--info-f)}
+.i-pendiente,.p-no{color:var(--gris);background:var(--gris-f)}
+.p-aceptado{color:var(--aviso);background:var(--aviso-f)}
+.detalle{margin-top:12px;display:none;gap:14px}
+.idea.abierta .detalle{display:grid}
+.flechita{color:var(--tinta2);font-size:12px}
+.tabla-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}
+th,td{padding:5px 9px;border-bottom:1px solid var(--rejilla);white-space:nowrap;text-align:left}
+th{color:var(--tinta2);font-weight:600;font-size:12px}
+td.num,th.num{text-align:right}
+.pos{color:var(--bien)} .neg{color:var(--mal)}
+.chip-paso{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;cursor:help}
+.tit-sec{font-size:13px;font-weight:600;margin:2px 0 6px}
+.texto-h{color:var(--tinta2);font-size:12.5px;white-space:normal;max-width:900px}
+details>summary{cursor:pointer;font-weight:600;padding:2px 0}
+.leyenda{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--tinta2);align-items:center}
+@media (max-width:700px){header,main{padding-left:12px;padding-right:12px}.idea .clave{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Laboratorio MT5</h1>
+  <span class="sub" id="generado"></span>
+  <span class="der"><label class="sub" title="Recarga la página cada minuto (el laboratorio regenera el informe al acabar cada trabajo)"><input type="checkbox" id="auto"> Actualizar sola</label>
+  <button id="tema" title="Cambiar entre modo claro y oscuro">◐ Tema</button></span>
+</header>
+<main>
+  <section class="tarjetas" id="tarjetas"></section>
+
+  <section class="panel">
+    <h2>Cómo se juzga una idea</h2>
+    <div class="pasos">
+      <span><span class="n">1</span><b>Criba</b>: gana al 90 % mejor del azar en el mismo símbolo</span><span class="flecha">→</span>
+      <span><span class="n">2</span><b>Meseta</b>: una zona de parámetros estable, no un pico</span><span class="flecha">→</span>
+      <span><span class="n">3</span><b>Walk-forward</b>: optimiza 12 meses, prueba los 3 siguientes (×6); conserva ≥ 50 %</span><span class="flecha">→</span>
+      <span><span class="n">4</span><b>Estrés</b>: ticks reales, spread ×2, Monte Carlo (caída 95 % ≤ 10 %)</span><span class="flecha">→</span>
+      <span><span class="n">5</span><b>Examen</b>: una sola vez, en meses que nada ha tocado (desde <span id="reservado"></span>)</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="filtros" id="filtros"></div>
+  </section>
+  <section id="ideas" style="display:grid;gap:10px"></section>
+
+  <section class="panel">
+    <details id="sueltos-d"><summary>Embudos antiguos o sin idea asignada (<span id="n-sueltos"></span>)</summary>
+      <p class="sub">Los ids sin «_corregido» de tus EAs reales son anteriores al arreglo del 9-dic (el tester heredaba parámetros de la prueba anterior): no son fiables.</p>
+      <div id="sueltos"></div></details>
+  </section>
+  <section class="panel">
+    <details><summary>Últimos 200 experimentos (registro técnico)</summary><div class="tabla-wrap" id="recientes"></div></details>
+  </section>
+</main>
+<script>
+const DATOS = /*__DATOS__*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur = v => v == null ? "—" : (v >= 0 ? "+" : "−") + Math.abs(v).toLocaleString("es-ES", {maximumFractionDigits: 0}) + " €";
+const num = (v, d=2) => v == null ? "—" : Number(v).toLocaleString("es-ES", {minimumFractionDigits: d, maximumFractionDigits: d});
+const cls = v => v == null ? "" : (v > 0 ? "pos" : v < 0 ? "neg" : "");
+
+// ---------- tema y recarga automática
+const raiz = document.documentElement;
+try { const t = localStorage.getItem("lab_tema"); if (t) raiz.dataset.tema = t; } catch {}
+$("#tema").onclick = () => {
+  const oscuroAhora = raiz.dataset.tema ? raiz.dataset.tema === "oscuro" : matchMedia("(prefers-color-scheme: dark)").matches;
+  raiz.dataset.tema = oscuroAhora ? "claro" : "oscuro";
+  try { localStorage.setItem("lab_tema", raiz.dataset.tema); } catch {}
+};
+const auto = $("#auto");
+try { auto.checked = localStorage.getItem("lab_auto") !== "0"; } catch { auto.checked = true; }
+let temporizador = null;
+function programarRecarga() { clearTimeout(temporizador); if (auto.checked) temporizador = setTimeout(() => location.reload(), 60000); }
+auto.onchange = () => { try { localStorage.setItem("lab_auto", auto.checked ? "1" : "0"); } catch {} programarRecarga(); };
+programarRecarga();
+
+// ---------- cabecera y tarjetas
+$("#generado").textContent = "Actualizado " + DATOS.generado;
+$("#reservado").textContent = DATOS.periodo_reservado_desde;
+const ESTADOS = {aprobada: ["✓", "Aprobada"], descartada: ["✗", "Descartada"], en_curso: ["◔", "En curso"], pendiente: ["○", "Por probar"]};
+const cuenta = e => DATOS.ideas.filter(i => i.estado === e).length;
+$("#tarjetas").innerHTML = [
+  ["Aprobadas", cuenta("aprobada")], ["Descartadas", cuenta("descartada")], ["En curso", cuenta("en_curso")],
+  ["Por probar", cuenta("pendiente")], ["Experimentos", DATOS.total_experimentos.toLocaleString("es-ES")],
+  ["Símbolos descargados", DATOS.simbolos_descargados]
+].map(([e, v]) => `<div class="tarjeta"><div class="et">${e}</div><div class="v">${v}</div></div>`).join("");
+
+// ---------- filtros
+let filtro = "todas";
+const FILTROS = [["todas", "Todas"], ["aprobada", "✓ Aprobadas"], ["descartada", "✗ Descartadas"], ["en_curso", "◔ En curso"], ["pendiente", "○ Por probar"]];
+function pintarFiltros() {
+  $("#filtros").innerHTML = FILTROS.map(([k, t]) => `<button data-f="${k}" class="${k === filtro ? "activo" : ""}">${t}</button>`).join("");
+  $("#filtros").querySelectorAll("button").forEach(b => b.onclick = () => { filtro = b.dataset.f; pintarFiltros(); pintarIdeas(); });
+}
+
+// ---------- piezas
+const PASO_ICONO = {ok: "✓", mal: "✗", aceptado: "!", no: "–"};
+function chipPaso(p) {
+  const extra = p.estado === "aceptado" ? " (fallo aceptado por el usuario)" : "";
+  return `<span class="chip-paso p-${p.estado}" title="${esc(p.nombre + ": " + (p.motivo || "") + extra)}">${PASO_ICONO[p.estado]} ${esc(p.nombre)}</span>`;
+}
+function tablaEmbudos(embudos) {
+  if (!embudos.length) return "";
+  const cab = embudos[0].pasos.map(p => `<th>${esc(p.nombre)}</th>`).join("");
+  const filas = embudos.map(e => `<tr><td><b>${esc(e.simbolo || "")}</b> <span class="sub">${esc(e.tf || "")}</span></td>
+    <td><span class="insignia ${e.estado === "aprobada" ? "i-aprobada" : "i-descartada"}">${e.estado === "aprobada" ? "✓ aprobada" : "✗ " + esc(e.estado.replace("descartada en ", "cayó en "))}</span></td>
+    ${e.pasos.map(p => `<td>${chipPaso(p)}${p.neto != null && ["estres_ticks", "examen", "wfo"].includes(p.etapa) ? `<div class="sub ${cls(p.neto)}">${eur(p.neto)}</div>` : ""}</td>`).join("")}</tr>`).join("");
+  return `<div><div class="tit-sec">Embudo completo (pasa el ratón por cada paso para ver el motivo)</div>
+    <div class="tabla-wrap"><table><thead><tr><th>Símbolo</th><th>Resultado</th>${cab}</tr></thead><tbody>${filas}</tbody></table></div></div>`;
+}
+function tablaCesta(c) {
+  const filas = [...c.filas].sort((a, b) => (b.neto ?? -1e9) - (a.neto ?? -1e9)).map(f => `<tr>
+    <td><b>${esc(f.simbolo)}</b></td><td class="num ${cls(f.neto)}">${eur(f.neto)}</td><td class="num">${num(f.pf)}</td>
+    <td class="num">${f.ops ?? "—"}</td><td class="num">${num(f.dd, 1)} %</td>
+    <td class="num">${eur(f.azar_p50)}</td><td class="num">${eur(f.azar_p90)}</td>
+    <td>${f.azar_p90 == null ? '<span class="sub">sin azar</span>' : f.supera ? '<span class="chip-paso p-ok">✓ supera</span>' : '<span class="chip-paso p-no">– no</span>'}</td></tr>`).join("");
+  return `<div><div class="tit-sec">Criba en cesta · ${esc(c.ea)} ${esc(c.tf)} · ${esc(c.fecha)} · ${c.positivos}/${c.filas.length} en positivo · ${c.superan}/${c.filas.length} superan al azar</div>
+    <div class="texto-h">${esc(c.hipotesis)}</div>
+    <div class="tabla-wrap"><table><thead><tr><th>Símbolo</th><th class="num">Neto</th><th class="num">PF</th><th class="num">Ops</th><th class="num">Caída</th>
+    <th class="num">Azar mediana</th><th class="num">Azar 90 % mejor</th><th>¿Supera?</th></tr></thead><tbody>${filas}</tbody></table></div></div>`;
+}
+function tarjetaIdea(i) {
+  const [ic, et] = ESTADOS[i.estado] || ["", i.estado];
+  const tieneDetalle = i.embudos.length || i.cestas_det.length;
+  return `<article class="idea ${i.estado}" data-id="${esc(i.id)}">
+    <div class="idea-cab">
+      <span class="insignia i-${i.estado}">${ic} ${et}</span>
+      <span class="nombre">${esc(i.nombre)}</span>
+      <span class="meta">${esc(i.familia)} · ${esc(i.donde)}${i.cayo_en ? ` · cayó en <b>${esc(i.cayo_en)}</b>` : ""}</span>
+      <span class="clave">${esc(i.clave || "")}</span>
+      ${tieneDetalle ? '<span class="flechita">▸ detalle</span>' : ""}
+    </div>
+    <p class="resumen">${esc(i.resumen)}</p>
+    ${tieneDetalle ? `<div class="detalle">${tablaEmbudos(i.embudos)}${i.cestas_det.map(tablaCesta).join("")}</div>` : ""}
+  </article>`;
+}
+const ORDEN = {aprobada: 0, en_curso: 1, descartada: 2, pendiente: 3};
+function pintarIdeas() {
+  const lista = DATOS.ideas.filter(i => filtro === "todas" || i.estado === filtro).sort((a, b) => ORDEN[a.estado] - ORDEN[b.estado]);
+  $("#ideas").innerHTML = lista.map(tarjetaIdea).join("") || '<p class="sub">Nada en este filtro.</p>';
+  document.querySelectorAll(".idea").forEach(el => {
+    const cab = el.querySelector(".idea-cab");
+    if (!el.querySelector(".detalle")) return;
+    cab.onclick = () => { el.classList.toggle("abierta"); const f = el.querySelector(".flechita"); if (f) f.textContent = el.classList.contains("abierta") ? "▾ ocultar" : "▸ detalle"; };
+  });
+}
+pintarFiltros(); pintarIdeas();
+
+// ---------- sueltos y registro
+$("#n-sueltos").textContent = DATOS.sueltos.length;
+$("#sueltos").innerHTML = DATOS.sueltos.length ? tablaEmbudos(DATOS.sueltos).replace("<div class=\"tit-sec\">", "<div class=\"tit-sec\" hidden>")
+  + DATOS.sueltos.map(e => `<div class="texto-h"><b>${esc(e.id)}</b>: ${esc(e.texto)}</div>`).join("") : '<p class="sub">Ninguno.</p>';
+$("#recientes").innerHTML = `<table><thead><tr><th>Fecha</th><th>Etapa</th><th>EA</th><th>Símbolo</th><th>TF</th><th>Tramo</th>
+  <th class="num">Neto</th><th class="num">PF</th><th class="num">Ops</th><th>Veredicto</th><th>Motivo</th></tr></thead><tbody>` +
+  DATOS.recientes.map(r => `<tr><td>${esc((r.creado_en || "").replace("T", " ").slice(0, 16))}</td><td>${esc(r.etapa || "")}</td><td>${esc(r.ea_id)}</td>
+  <td>${esc(r.simbolo)}</td><td>${esc(r.tf)}</td><td>${esc(r.tramo)}</td><td class="num ${cls(r.neto_eur)}">${eur(r.neto_eur)}</td>
+  <td class="num">${num(r.pf)}</td><td class="num">${r.n_operaciones ?? "—"}</td><td>${esc(r.veredicto || "")}</td>
+  <td class="texto-h">${esc(r.motivo || "")}</td></tr>`).join("") + "</tbody></table>";
+</script>
+</body>
+</html>

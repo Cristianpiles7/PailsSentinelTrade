@@ -1,0 +1,13 @@
+# Universo de trabajo del Laboratorio (acordado con el usuario el 2026-12-10).
+# Toda idea nueva se prueba SOLO aquí, contra su línea de azar. Los demás símbolos descargados
+# se usan después, para confirmar en símbolos parecidos una estrategia que ya pasó el embudo aquí.
+# Formato: grupo: símbolos separados por comas (nombre exacto de FTMO).
+divisas: EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD, EURGBP, EURJPY, GBPJPY, AUDCAD, GBPAUD, CADJPY
+metales: XAUUSD, XAGUSD
+indices: GER40.cash, US500.cash, US100.cash, US30.cash, UK100.cash, JP225.cash
+energia: USOIL.cash
+cripto: BTCUSD, ETHUSD
+acciones: AAPL, MSFT, NVDA, AMZN, GOOG, META, TSLA, JPM, XOM, V
+# Símbolos SIN comisión en FTMO (comprobado en los informes con ticks el 2026-12-10: comisión 0,00 en todos los .cash).
+# Petición del usuario: buscar estrategias aquí, donde solo se paga spread. Los .c (agrícolas) se verifican antes de usarlos.
+sin_comision: GER40.cash, US500.cash, US100.cash, US30.cash, UK100.cash, JP225.cash, USOIL.cash, EU50.cash, FRA40.cash, SPN35.cash, N25.cash, AUS200.cash, HK50.cash, US2000.cash, UKOIL.cash, NATGAS.cash

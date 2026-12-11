@@ -1,0 +1,52 @@
+{
+ "id": "orb_eu_ger40_m15_v1",
+ "texto_previo": "Ruptura del rango de la primera hora europea (10-11 h servidor, apertura Xetra) en GER40.cash; entrada hasta la hora límite, stop al otro lado del rango, objetivo en R, cierre 22 h. En la criba superó al percentil 90 del azar H1 de GER40.cash con el doble de operaciones.",
+ "familia": "ruptura",
+ "origen": "laboratorio",
+ "estrategia": "Breakout",
+ "fuente": "Laboratorio/eas/LAB_RupturaSesion.mq5",
+ "simbolo": "GER40.cash",
+ "tf": "M15",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "inputs": {
+  "InpRangoDesde": 10,
+  "InpRangoHasta": 11,
+  "InpUltimaEntrada": 15,
+  "InpCierre": 22,
+  "InpRangoMinAtr": 0.05,
+  "InpRangoMaxAtr": 1.2
+ },
+ "optimizar": {
+  "InpUltimaEntrada": [
+   12,
+   1,
+   16
+  ],
+  "InpObjetivoR": [
+   1.0,
+   0.5,
+   3.0
+  ],
+  "InpRangoMaxAtr": [
+   0.4,
+   0.2,
+   1.2
+  ]
+ },
+ "algoritmo": "completo",
+ "criterio": 0,
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ }
+}

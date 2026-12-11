@@ -23,9 +23,15 @@ MT5/
   despliegues.json          lista de EAs (la app da de alta desde aqui)
   Experts/
     MeanReversion/          PST_BollingerRsi_* (4), PST_GapFill_JP225_D1, PST_RelativeStrength_* (3),
-                            PST_VwapAdx_UK100_H1, PST_LiquiditySweep_EURUSD_M5
-    TrendFollowing/         PST_MacdMomentum_GER40_H1, PST_Ichimoku_GER40_H1, PST_Ichimoku_CADJPY_H4
-    Breakout/               PST_DonchianVolumen_AAPL_H1, PST_DonchianVolumen_TSLA_H1, PST_GapAndGo_AAPL_H1
+                            PST_VwapAdx_UK100_H1, PST_LiquiditySweep_EURUSD_M5,
+                            PST_RetrocesoRsi2_US2000_D1
+    TrendFollowing/         PST_MacdMomentum_GER40_H1, PST_Ichimoku_GER40_H1, PST_Ichimoku_CADJPY_H4,
+                            PST_DiaTendencia_ETHUSD_M15, PST_DiaTendencia_XAUUSD_H1,
+                            PST_Keltner_BTCUSD_D1, PST_MomentoSerie_SOLUSD_H4
+    Breakout/               PST_DonchianVolumen_AAPL_H1, PST_DonchianVolumen_TSLA_H1, PST_GapAndGo_AAPL_H1,
+                            PST_RupturaAsiatica_GBPUSD_M15, PST_RupturaLondres_USDJPY_M15,
+                            PST_RupturaAyer_USDJPY_M15, PST_Compresion_XAUEUR_H4,
+                            PST_VelaInterior_BNBUSD_D1
     Experimental/           EAs en investigacion (solo tester)
     Sistema/                PST_Gestor.mq5 (pone/quita EAs de los graficos segun la app)
   Include/                  PST_RiskManager.mqh, PST_Logger.mqh, PST_OptExport.mqh, PST_Control.mqh

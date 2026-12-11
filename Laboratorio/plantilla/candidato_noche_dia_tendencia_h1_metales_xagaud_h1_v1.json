@@ -1,0 +1,27 @@
+{
+ "familia": "momento",
+ "origen": "laboratorio",
+ "estrategia": "Momentum",
+ "fuente": "Laboratorio/eas/LAB_DiaTendencia.mq5",
+ "tf": "H1",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {},
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "simbolo": "XAGAUD",
+ "id": "noche_dia_tendencia_h1_metales_xagaud_h1_v1",
+ "texto_previo": "Tanda automática (modo FIJO, parámetros de fábrica de la cola, sin optimizar). Día de tendencia (decisión a las 18 h con la vela H1 cerrada, 15 % extremo, rango >= 0,8 ATR, stop 0,4 ATR, salida 22:45): en metales tuvo ventaja en M15; en H1 la señal es la misma con menos ruido de entrada. Criba: XAGAUD neto 1072 €, PF 1.33, 243 ops, p90 azar 478 €."
+}

@@ -1,0 +1,31 @@
+{
+ "familia": "ruptura",
+ "origen": "laboratorio",
+ "estrategia": "Breakout",
+ "fuente": "Laboratorio/eas/LAB_NR7.mq5",
+ "tf": "H1",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {
+  "InpFiltroNR": "false",
+  "InpHoraDesde": 10,
+  "InpHoraHasta": 15
+ },
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "simbolo": "XAGUSD",
+ "id": "noche_ayer_h1_metales_xagusd_h1_v1",
+ "texto_previo": "Tanda automática (modo FIJO, parámetros de fábrica de la cola, sin optimizar). La ruptura del máximo/mínimo de ayer (10-15 h) tiene ventaja en la plata en M15 pero el spread se la come; en H1 hay menos operaciones falsas y el spread pesa menos. Parámetros de fábrica: objetivo 2 R, stop al otro lado (mín. 0,3 ATR), cierre 22 h. Criba: XAGUSD neto 1059 €, PF 1.16, 529 ops, p90 azar -548 €."
+}

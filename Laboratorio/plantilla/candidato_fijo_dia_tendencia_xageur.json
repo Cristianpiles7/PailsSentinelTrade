@@ -1,0 +1,27 @@
+{
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "origen": "laboratorio",
+ "tf": "M15",
+ "fuente": "Laboratorio/eas/LAB_DiaTendencia.mq5",
+ "estrategia": "Momentum",
+ "familia": "momento",
+ "inputs": {},
+ "id": "fijo_dia_tendencia_xageur_m15_v1",
+ "simbolo": "XAGEUR",
+ "texto_previo": "Modo FIJO (parámetros de fábrica, sin optimizar), extensión a símbolos nuevos: día de tendencia de fábrica; criba +1.172 €, PF 1,31, por encima del p90 del azar H1."
+}

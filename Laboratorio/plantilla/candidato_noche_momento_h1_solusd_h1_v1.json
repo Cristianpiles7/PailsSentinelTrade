@@ -1,0 +1,27 @@
+{
+ "familia": "tendencia",
+ "origen": "laboratorio",
+ "estrategia": "TrendFollowing",
+ "fuente": "Laboratorio/eas/LAB_MomentumSerie.mq5",
+ "tf": "H1",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {},
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "simbolo": "SOLUSD",
+ "id": "noche_momento_h1_solusd_h1_v1",
+ "texto_previo": "Tanda automática (modo FIJO, parámetros de fábrica de la cola, sin optimizar). El momento de serie temporal es apto en H4 en DOGE y SOL; en H1 (retorno de 120 velas ≈ 5 días) hay más operaciones y el horizonte es más corto. Criba: SOLUSD neto 622 €, PF 1.13, 297 ops, p90 azar 124 €."
+}

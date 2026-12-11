@@ -1,0 +1,29 @@
+{
+ "familia": "reversion",
+ "origen": "laboratorio",
+ "estrategia": "MeanReversion",
+ "fuente": "Laboratorio/eas/LAB_ExtremoDiario.mq5",
+ "tf": "H1",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {
+  "InpHoraEntrada": 2
+ },
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "simbolo": "XAUEUR",
+ "id": "noche_extremo_metales_cripto_xaueur_h1_v1",
+ "texto_previo": "Tanda automática (modo FIJO, parámetros de fábrica de la cola, sin optimizar). Tras un día con cuerpo >= 1,5 ATR, metales y cripto recuperan parte al día siguiente (objetivo 0,7 ATR, stop 1 ATR, entrada a las 02 h, cierre 22 h). Criba: XAUEUR neto 208 €, PF 1.41, 44 ops, p90 azar -12 €."
+}

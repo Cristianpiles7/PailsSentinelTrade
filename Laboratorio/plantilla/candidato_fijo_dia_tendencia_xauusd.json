@@ -1,0 +1,27 @@
+{
+ "familia": "momento",
+ "origen": "laboratorio",
+ "estrategia": "Momentum",
+ "fuente": "Laboratorio/eas/LAB_DiaTendencia.mq5",
+ "tf": "M15",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {},
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "id": "fijo_dia_tendencia_xauusd_m15_v1",
+ "simbolo": "XAUUSD",
+ "texto_previo": "Modo FIJO: día de tendencia con parámetros de fábrica (18 h servidor, rango del día >= 0,8 ATR, precio en el 15 % extremo, salida 22:45, stop 0,4 ATR D1). En la criba de 34 superó al p90 del azar H1 en 7; los metales y las cripto son la familia que gana (XAUUSD PF 1.23)."
+}

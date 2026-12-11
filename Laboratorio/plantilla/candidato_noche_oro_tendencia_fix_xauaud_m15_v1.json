@@ -1,0 +1,29 @@
+{
+ "familia": "momento",
+ "origen": "laboratorio",
+ "estrategia": "Momentum",
+ "fuente": "Laboratorio/eas/LAB_DiaTendencia.mq5",
+ "tf": "M15",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {
+  "InpHora": 17
+ },
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "simbolo": "XAUAUD",
+ "id": "noche_oro_tendencia_fix_xauaud_m15_v1",
+ "texto_previo": "Tanda automática (modo FIJO, parámetros de fábrica de la cola, sin optimizar). Inspirada en ideas públicas sobre el oro (blogs de MQL5 y Forex Tester, sin validar): día de tendencia decidido a las 17 h servidor (fixing de la tarde de Londres, 15 h Londres), en vez de las 18 h: si el día es direccional al fixing, sigue hasta las 22:45. Criba: XAUAUD neto 346 €, PF 1.1, 219 ops, p90 azar -419 €."
+}

@@ -1,0 +1,78 @@
+{
+ "ideas": [
+  {
+   "clave": "ibs_d1_indices",
+   "nombre": "IBS D1 en índices sin comisión",
+   "fuente": "Laboratorio/eas/LAB_IBS.mq5",
+   "tf": "D1",
+   "estrategia": "MeanReversion",
+   "familia": "reversion",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,US2000.cash,UKOIL.cash,HK50.cash",
+   "inputs": {},
+   "ops_min": 60,
+   "hipotesis": "IBS (fuerza interna de la vela) < 0,2 sobre la EMA 200 → compra; sale con IBS > 0,8, cierre sobre el máximo anterior, 5 velas o stop 2,5 ATR. Efecto documentado en índices de EE. UU.; el RSI(2) D1 ya es apto en US2000."
+  },
+  {
+   "clave": "ibs_h4_indices",
+   "nombre": "IBS H4 en índices sin comisión",
+   "fuente": "Laboratorio/eas/LAB_IBS.mq5",
+   "tf": "H4",
+   "estrategia": "MeanReversion",
+   "familia": "reversion",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,US2000.cash,UKOIL.cash,HK50.cash",
+   "inputs": {},
+   "ops_min": 100,
+   "hipotesis": "El mismo IBS en velas H4: más operaciones; el RSI(2) H4 es apto en US2000."
+  },
+  {
+   "clave": "ibs_d1_acciones",
+   "nombre": "IBS D1 en acciones de EE. UU.",
+   "fuente": "Laboratorio/eas/LAB_IBS.mq5",
+   "tf": "D1",
+   "estrategia": "MeanReversion",
+   "familia": "reversion",
+   "simbolos": "AAPL,AMZN,MSFT,GOOG,META,NVDA,TSLA,JPM,V,XOM,AMD,AVGO,BAC,CVX,KO,MCD,WMT,JNJ",
+   "inputs": {},
+   "ops_min": 60,
+   "hipotesis": "IBS D1 (< 0,2 sobre la EMA 200) en 18 acciones grandes de EE. UU., donde se documentó el efecto."
+  },
+  {
+   "clave": "interior_h4",
+   "nombre": "Ruptura de vela interior H4",
+   "fuente": "Laboratorio/eas/LAB_BarraInterior.mq5",
+   "tf": "H4",
+   "estrategia": "Breakout",
+   "familia": "volatilidad",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,US2000.cash,UKOIL.cash,HK50.cash,XAUUSD,XAUEUR,XAUAUD,XAGUSD,XPTUSD,BTCUSD,ETHUSD,SOLUSD,XRPUSD,DOGEUSD,LTCUSD,BNBUSD,ADAUSD,EURUSD,GBPUSD,USDJPY,AUDUSD,USDCAD,USDCHF,NZDUSD,EURJPY,GBPJPY,AUDJPY,NZDJPY,CADJPY",
+   "inputs": {},
+   "ops_min": 80,
+   "hipotesis": "Una vela interior es una compresión de un paso; la ruptura de la vela madre (órdenes stop OCO, stop al otro lado, 2 R, salida a 10 velas) arranca un movimiento. La compresión de Bollinger es apta en H1/H4; esta es la versión de una sola vela."
+  },
+  {
+   "clave": "interior_d1",
+   "nombre": "Ruptura de vela interior D1",
+   "fuente": "Laboratorio/eas/LAB_BarraInterior.mq5",
+   "tf": "D1",
+   "estrategia": "Breakout",
+   "familia": "volatilidad",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,US2000.cash,UKOIL.cash,HK50.cash,XAUUSD,XAUEUR,XAUAUD,XAGUSD,XPTUSD,BTCUSD,ETHUSD,SOLUSD,XRPUSD,DOGEUSD,LTCUSD,BNBUSD,ADAUSD,EURUSD,GBPUSD,USDJPY,AUDUSD,USDCAD,USDCHF,NZDUSD,EURJPY,GBPJPY,AUDJPY,NZDJPY,CADJPY",
+   "inputs": {},
+   "ops_min": 40,
+   "hipotesis": "Lo mismo en D1: el día interior (inside day) es un patrón clásico de ruptura."
+  },
+  {
+   "clave": "interior_h1_tendencia",
+   "nombre": "Ruptura de vela interior H1 a favor de la EMA 200",
+   "fuente": "Laboratorio/eas/LAB_BarraInterior.mq5",
+   "tf": "H1",
+   "estrategia": "Breakout",
+   "familia": "volatilidad",
+   "simbolos": "XAUUSD,XAUEUR,XAUAUD,XAGUSD,XPTUSD,USDJPY,AUDJPY,NZDJPY,HK50.cash,US2000.cash,ETHUSD,BTCUSD",
+   "inputs": {
+    "InpEmaTendencia": 200
+   },
+   "ops_min": 150,
+   "hipotesis": "Vela interior H1 solo a favor de la EMA 200 en los símbolos donde la compresión H1 ya es apta."
+  }
+ ]
+}

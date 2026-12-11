@@ -1,0 +1,40 @@
+{
+ "ideas": [
+  {
+   "clave": "interior_d1_resto_cripto",
+   "nombre": "Ruptura de vela interior D1 en el resto de cripto",
+   "fuente": "Laboratorio/eas/LAB_BarraInterior.mq5",
+   "tf": "D1",
+   "estrategia": "Breakout",
+   "familia": "volatilidad",
+   "simbolos": "AVAUSD,DOTUSD,LNKUSD,BCHUSD",
+   "inputs": {},
+   "ops_min": 40,
+   "hipotesis": "La ruptura de la vela interior D1 es apta y robusta en BNB: probada igual en las cripto que faltaban."
+  },
+  {
+   "clave": "compresion_h4_fx",
+   "nombre": "Compresión H4 en divisas mayores y cruces",
+   "fuente": "Laboratorio/eas/LAB_Compresion.mq5",
+   "tf": "H4",
+   "estrategia": "Breakout",
+   "familia": "volatilidad",
+   "simbolos": "EURUSD,GBPUSD,AUDUSD,USDCAD,USDCHF,NZDUSD,EURGBP,EURAUD,GBPAUD,AUDCAD,AUDNZD,EURCHF,GBPCHF",
+   "inputs": {},
+   "ops_min": 30,
+   "hipotesis": "La compresión es apta y robusta en H1 en tres yenes y en H4 en el oro: probada en H4 en las demás divisas."
+  },
+  {
+   "clave": "momento_h4_resto",
+   "nombre": "Momento de serie temporal H4 en el resto de cripto y metales",
+   "fuente": "Laboratorio/eas/LAB_MomentumSerie.mq5",
+   "tf": "H4",
+   "estrategia": "TrendFollowing",
+   "familia": "tendencia",
+   "simbolos": "AVAUSD,DOTUSD,LNKUSD,BCHUSD,XAGEUR,XAGAUD",
+   "inputs": {},
+   "ops_min": 40,
+   "hipotesis": "El momento H4 es apto y robusto en DOGE y SOL: probado igual en las cripto y metales que faltaban."
+  }
+ ]
+}

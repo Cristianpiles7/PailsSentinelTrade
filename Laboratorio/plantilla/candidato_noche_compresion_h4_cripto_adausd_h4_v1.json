@@ -1,0 +1,27 @@
+{
+ "familia": "volatilidad",
+ "origen": "laboratorio",
+ "estrategia": "Breakout",
+ "fuente": "Laboratorio/eas/LAB_Compresion.mq5",
+ "tf": "H4",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {},
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "simbolo": "ADAUSD",
+ "id": "noche_compresion_h4_cripto_adausd_h4_v1",
+ "texto_previo": "Tanda automática (modo FIJO, parámetros de fábrica de la cola, sin optimizar). La compresión H4 es apta en oro: probada igual en cripto y otros metales. Criba: ADAUSD neto 305 €, PF 1.21, 43 ops, p90 azar -2574 €."
+}

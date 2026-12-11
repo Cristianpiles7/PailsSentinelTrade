@@ -1,0 +1,66 @@
+{
+ "ideas": [
+  {
+   "clave": "momento_h1",
+   "nombre": "Momento de serie temporal H1 (cripto y metales)",
+   "fuente": "Laboratorio/eas/LAB_MomentumSerie.mq5",
+   "tf": "H1",
+   "estrategia": "TrendFollowing",
+   "familia": "tendencia",
+   "simbolos": "BTCUSD,ETHUSD,SOLUSD,XRPUSD,DOGEUSD,LTCUSD,BNBUSD,ADAUSD,AVAUSD,DOTUSD,LNKUSD,BCHUSD,XAUUSD,XAUEUR,XAUAUD,XAGUSD,XAGEUR,XPTUSD",
+   "inputs": {},
+   "ops_min": 100,
+   "hipotesis": "El momento de serie temporal es apto en H4 en DOGE y SOL; en H1 (retorno de 120 velas ≈ 5 días) hay más operaciones y el horizonte es más corto."
+  },
+  {
+   "clave": "compresion_h4_cripto",
+   "nombre": "Compresión H4 en cripto y metales",
+   "fuente": "Laboratorio/eas/LAB_Compresion.mq5",
+   "tf": "H4",
+   "estrategia": "Breakout",
+   "familia": "volatilidad",
+   "simbolos": "BTCUSD,ETHUSD,SOLUSD,XRPUSD,DOGEUSD,LTCUSD,BNBUSD,ADAUSD,AVAUSD,DOTUSD,LNKUSD,BCHUSD,XAUEUR,XAUAUD,XAGUSD,XPTUSD",
+   "inputs": {},
+   "ops_min": 30,
+   "hipotesis": "La compresión H4 es apta en oro: probada igual en cripto y otros metales."
+  },
+  {
+   "clave": "tortuga_d1_cripto",
+   "nombre": "Tortuga D1 en toda la cripto",
+   "fuente": "Laboratorio/eas/LAB_DonchianTortuga.mq5",
+   "tf": "D1",
+   "estrategia": "TrendFollowing",
+   "familia": "tendencia",
+   "simbolos": "BTCUSD,ETHUSD,SOLUSD,XRPUSD,DOGEUSD,LTCUSD,BNBUSD,ADAUSD,AVAUSD,DOTUSD,LNKUSD,BCHUSD",
+   "inputs": {},
+   "ops_min": 20,
+   "hipotesis": "El seguimiento de tendencia D1 (Keltner) es apto en BTC y ETH; la Tortuga (Donchian 55/20) en el resto de cripto, que tiene tendencias muy largas."
+  },
+  {
+   "clave": "rsi2_d1_cripto_metales",
+   "nombre": "Retroceso RSI(2) D1 en cripto y metales",
+   "fuente": "Laboratorio/eas/LAB_PullbackRsi2.mq5",
+   "tf": "D1",
+   "estrategia": "MeanReversion",
+   "familia": "reversion",
+   "simbolos": "BTCUSD,ETHUSD,SOLUSD,XRPUSD,DOGEUSD,LTCUSD,BNBUSD,ADAUSD,AVAUSD,DOTUSD,LNKUSD,BCHUSD,XAUUSD,XAUEUR,XAUAUD,XAGUSD,XAGEUR,XPTUSD",
+   "inputs": {},
+   "ops_min": 30,
+   "hipotesis": "El retroceso RSI(2) D1 es apto en US2000; en cripto y metales, los retrocesos de pocos días dentro de una tendencia larga también se recuperan."
+  },
+  {
+   "clave": "extremo_divisas_yen",
+   "nombre": "Reversión tras día extremo en yenes e índices (02 h)",
+   "fuente": "Laboratorio/eas/LAB_ExtremoDiario.mq5",
+   "tf": "H1",
+   "estrategia": "MeanReversion",
+   "familia": "reversion",
+   "simbolos": "USDJPY,EURJPY,GBPJPY,AUDJPY,NZDJPY,CADJPY,JP225.cash,HK50.cash,AUS200.cash,US500.cash,US100.cash,GER40.cash",
+   "inputs": {
+    "InpHoraEntrada": 2
+   },
+   "ops_min": 40,
+   "hipotesis": "La reversión tras día extremo es apta en plata y oro entrando a las 02 h; probada igual (02 h) en yenes e índices: la sobrerreacción se corrige en la sesión asiática."
+  }
+ ]
+}

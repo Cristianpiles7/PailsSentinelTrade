@@ -1,0 +1,104 @@
+{
+ "ideas": [
+  {
+   "clave": "keltner_h4_amplia",
+   "nombre": "Keltner H4 en más metales y cripto",
+   "fuente": "Laboratorio/eas/LAB_KeltnerTendencia.mq5",
+   "tf": "H4",
+   "estrategia": "TrendFollowing",
+   "familia": "tendencia",
+   "simbolos": "XAUEUR,XAUAUD,XPTUSD,XCUUSD,XAGEUR,LTCUSD,BNBUSD,ADAUSD,BCHUSD,DOTUSD,LNKUSD,AVAUSD",
+   "inputs": {},
+   "ops_min": 60,
+   "hipotesis": "Keltner H4 (EMA20 ± 2 ATR, stop chandelier 3 ATR) es apto en oro y ETH: probado igual en el resto de metales y cripto."
+  },
+  {
+   "clave": "keltner_d1",
+   "nombre": "Keltner D1 (índices, metales, cripto)",
+   "fuente": "Laboratorio/eas/LAB_KeltnerTendencia.mq5",
+   "tf": "D1",
+   "estrategia": "TrendFollowing",
+   "familia": "tendencia",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,US2000.cash,UKOIL.cash,XAUUSD,XAUEUR,XAUAUD,XAGUSD,XPTUSD,XCUUSD,BTCUSD,ETHUSD,SOLUSD,XRPUSD,DOGEUSD,LTCUSD,BNBUSD,ADAUSD,BCHUSD,DOTUSD,LNKUSD,AVAUSD",
+   "inputs": {},
+   "ops_min": 30,
+   "hipotesis": "La ruptura de Keltner funciona en H4 en oro y ETH; en D1 las tendencias son más largas y el coste pesa menos."
+  },
+  {
+   "clave": "keltner_h1",
+   "nombre": "Keltner H1 (índices, metales, cripto)",
+   "fuente": "Laboratorio/eas/LAB_KeltnerTendencia.mq5",
+   "tf": "H1",
+   "estrategia": "TrendFollowing",
+   "familia": "tendencia",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,US2000.cash,UKOIL.cash,XAUUSD,XAUEUR,XAUAUD,XAGUSD,XPTUSD,XCUUSD,BTCUSD,ETHUSD,SOLUSD",
+   "inputs": {},
+   "ops_min": 150,
+   "hipotesis": "La ruptura de Keltner funciona en H4 en oro y ETH; en H1 da más operaciones (riesgo: más ruido y coste)."
+  },
+  {
+   "clave": "compresion_h1_amplia",
+   "nombre": "Compresión H1 en yenes y cripto",
+   "fuente": "Laboratorio/eas/LAB_Compresion.mq5",
+   "tf": "H1",
+   "estrategia": "Breakout",
+   "familia": "volatilidad",
+   "simbolos": "USDJPY,EURJPY,GBPJPY,AUDJPY,CADJPY,CHFJPY,NZDJPY,EURUSD,GBPUSD,AUDUSD,BTCUSD,SOLUSD,XRPUSD",
+   "inputs": {},
+   "ops_min": 60,
+   "hipotesis": "La ruptura tras compresión H1 es apta en USDJPY: probada igual en los cruces del yen, las mayores y la cripto."
+  },
+  {
+   "clave": "compresion_h4",
+   "nombre": "Compresión H4 (índices, metales, cripto, yenes)",
+   "fuente": "Laboratorio/eas/LAB_Compresion.mq5",
+   "tf": "H4",
+   "estrategia": "Breakout",
+   "familia": "volatilidad",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,US2000.cash,UKOIL.cash,XAUUSD,XAGUSD,BTCUSD,ETHUSD,USDJPY,EURJPY,GBPJPY,AUDJPY,CADJPY,CHFJPY,NZDJPY",
+   "inputs": {},
+   "ops_min": 30,
+   "hipotesis": "La compresión H1 funciona en USDJPY y HK50; en H4 la compresión es de varios días y la expansión mayor."
+  },
+  {
+   "clave": "rsi2_d1_acciones",
+   "nombre": "Retroceso RSI(2) D1 en acciones de EE. UU.",
+   "fuente": "Laboratorio/eas/LAB_PullbackRsi2.mq5",
+   "tf": "D1",
+   "estrategia": "MeanReversion",
+   "familia": "reversion",
+   "simbolos": "AAPL,AMZN,MSFT,GOOG,META,NVDA,TSLA,JPM,V,XOM,AMD,AVGO,BAC,BRK.B,CSCO,CVX,DIS,GE,IBM,INTC,JNJ,KO,MCD,NFLX,NKE,PFE,QCOM,WMT,T,LMT",
+   "inputs": {},
+   "ops_min": 35,
+   "hipotesis": "El retroceso de Connors (RSI 2 < 10 sobre la EMA 200) nació en acciones de EE. UU. y es apto en US2000: probado en 30 acciones grandes."
+  },
+  {
+   "clave": "rsi2_h4_amplia",
+   "nombre": "Retroceso RSI(2) H4 en metales y cripto",
+   "fuente": "Laboratorio/eas/LAB_PullbackRsi2.mq5",
+   "tf": "H4",
+   "estrategia": "MeanReversion",
+   "familia": "reversion",
+   "simbolos": "XAUUSD,XAUEUR,XAUAUD,XAGUSD,XPTUSD,XCUUSD,BTCUSD,ETHUSD,SOLUSD",
+   "inputs": {},
+   "ops_min": 60,
+   "hipotesis": "El retroceso RSI(2) H4 es apto en US2000; en metales y cripto los retrocesos dentro de tendencia también se recuperan."
+  },
+  {
+   "clave": "ayer_asia_amplia",
+   "nombre": "Ruptura de ayer en Asia: más símbolos",
+   "fuente": "Laboratorio/eas/LAB_NR7.mq5",
+   "tf": "M15",
+   "estrategia": "Breakout",
+   "familia": "ruptura",
+   "simbolos": "EURJPY,CHFJPY,AUDNZD,AUDCAD,NZDCAD,XAUUSD,XAUAUD,BTCUSD,ETHUSD,HK50.cash",
+   "inputs": {
+    "InpFiltroNR": "false",
+    "InpHoraDesde": 2,
+    "InpHoraHasta": 9
+   },
+   "ops_min": 100,
+   "hipotesis": "La ruptura de ayer en la sesión asiática (02-09 h) es apta en USDJPY: probada igual en otros pares de Asia-Pacífico, oro, cripto y HK50."
+  }
+ ]
+}
