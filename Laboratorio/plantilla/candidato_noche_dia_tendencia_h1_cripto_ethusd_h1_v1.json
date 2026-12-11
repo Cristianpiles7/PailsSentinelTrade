@@ -1,0 +1,27 @@
+{
+ "familia": "momento",
+ "origen": "laboratorio",
+ "estrategia": "Momentum",
+ "fuente": "Laboratorio/eas/LAB_DiaTendencia.mq5",
+ "tf": "H1",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {},
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "simbolo": "ETHUSD",
+ "id": "noche_dia_tendencia_h1_cripto_ethusd_h1_v1",
+ "texto_previo": "Tanda automática (modo FIJO, parámetros de fábrica de la cola, sin optimizar). El día de tendencia funciona en ETH (M15) y oro (H1): en H1 en cripto la señal de las 18 h es la misma con menos ruido. Criba: ETHUSD neto 1484 €, PF 1.37, 243 ops, p90 azar -1594 €."
+}
