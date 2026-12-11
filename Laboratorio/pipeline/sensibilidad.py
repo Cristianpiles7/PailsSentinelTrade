@@ -44,10 +44,16 @@ def main() -> None:
         ids = [r[0] for r in con.execute("SELECT id FROM hipotesis WHERE estado='apta para demo' ORDER BY creado_en")]
     tester = mt5lab.resolver_tester("tester_2")
     hasta = criba_cesta.HASTA
+    indice = {}
+    for f in (LAB / "plantilla").glob("candidato_*.json"):
+        try:
+            indice.setdefault(json.loads(f.read_text(encoding="utf-8")).get("id"), f)
+        except ValueError:
+            pass
     print(f"{'hipótesis':58} {'parámetro':14} {'bajo':>16} {'base':>16} {'alto':>16}  veredicto")
     for hid in ids:
-        ruta = LAB / "plantilla" / f"candidato_{hid}.json"
-        if not ruta.exists():
+        ruta = indice.get(hid)
+        if not ruta:
             continue
         cand = json.loads(ruta.read_text(encoding="utf-8"))
         if cand.get("modo") != "fijo":

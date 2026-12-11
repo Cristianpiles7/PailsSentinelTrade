@@ -1,0 +1,27 @@
+{
+ "familia": "ruptura",
+ "origen": "laboratorio",
+ "estrategia": "Breakout",
+ "fuente": "Laboratorio/eas/LAB_RupturaSemana.mq5",
+ "tf": "H1",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {},
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "simbolo": "AUS200.cash",
+ "id": "noche_semana_h1_aus200_h1_v1",
+ "texto_previo": "Tanda automática (modo FIJO, parámetros de fábrica de la cola, sin optimizar). La ruptura del máximo/mínimo de ayer es apta en USDJPY y JP225; la versión semanal (cierre H1 fuera del rango de la semana anterior, stop a mitad del rango semanal o 0,5 ATR D1, 2 R, cierre el viernes 21 h) captura movimientos de varios días con menos coste. Criba: AUS200.cash neto 490 €, PF 1.13, 193 ops, p90 azar 82 €."
+}
