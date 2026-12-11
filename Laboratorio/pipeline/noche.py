@@ -118,7 +118,7 @@ def main() -> None:
                 f"Criba: {f['s']} neto {f['neto']:.0f} €, PF {f['pf']}, {f['ops']} ops, p90 azar {f['p90']:.0f} €.")}
             txt = embudo(cand, LAB / "datos" / "logs" / f"embudo_{cid}.txt")
             res = linea(txt, "RESULTADO")
-            wfo, mc, sx2 = linea(txt, "WFO:"), linea(txt, "Monte Carlo"), linea(txt, "spread x2:")
+            wfo, mc, sx2 = linea(txt, "WFO:"), linea(txt, "Monte Carlo ("), linea(txt, "spread x2:")
             anotar(md, f"- **{f['s']}** (criba PF {f['pf']}, {f['ops']} ops): {res[:160]}")
             anotar(md, f"    - {wfo[:150]}\n    - {sx2[-60:]}\n    - {mc[:120]}")
             m_dd = re.search(r"DD 95 % ([\d.]+) %", mc)
@@ -132,7 +132,7 @@ def main() -> None:
                                          f"(DD95 {m_dd[1]} % con 0,5 %); único cambio, riesgo {riesgo:.2f} % (regla fija de la tanda)."}
                 txt = embudo(cand2, LAB / "datos" / "logs" / f"embudo_{cand2['id']}.txt")
                 res = linea(txt, "RESULTADO")
-                anotar(md, f"    - v2 riesgo {riesgo:.2f} %: {res[:160]} | {linea(txt, 'Monte Carlo')[:90]}")
+                anotar(md, f"    - v2 riesgo {riesgo:.2f} %: {res[:160]} | {linea(txt, "Monte Carlo (")[:90]}")
                 cid = cand2["id"]
             if "APTA PARA DEMO" in res:
                 aptas.append((idea["nombre"], f["s"], cid, linea(txt, "ticks reales: neto")[:90]))

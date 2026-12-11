@@ -1,0 +1,16 @@
+{
+ "ideas": [
+  {
+   "clave": "momento_h4",
+   "nombre": "Momento de serie temporal H4 (repetición solo de XAUUSD para la v2 automática que no se lanzó por un fallo de lectura)",
+   "fuente": "Laboratorio/eas/LAB_MomentumSerie.mq5",
+   "tf": "H4",
+   "estrategia": "TrendFollowing",
+   "familia": "tendencia",
+   "simbolos": "XAUUSD",
+   "inputs": {},
+   "ops_min": 40,
+   "hipotesis": "Momento de serie temporal (retorno de 120 velas H4 ≈ 20 días > 0,5 ATR → a favor, stop 4 ATR): en D1 dio pocas operaciones; en H4 hay muestra y el seguimiento de tendencia funciona en oro y cripto (Keltner)."
+  }
+ ]
+}
