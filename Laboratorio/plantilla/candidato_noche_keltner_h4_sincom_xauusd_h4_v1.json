@@ -1,0 +1,27 @@
+{
+ "familia": "tendencia",
+ "origen": "laboratorio",
+ "estrategia": "TrendFollowing",
+ "fuente": "Laboratorio/eas/LAB_KeltnerTendencia.mq5",
+ "tf": "H4",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {},
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "simbolo": "XAUUSD",
+ "id": "noche_keltner_h4_sincom_xauusd_h4_v1",
+ "texto_previo": "Tanda automática (modo FIJO, parámetros de fábrica de la cola, sin optimizar). Cierre fuera del canal de Keltner (EMA20 ± 2 ATR) con stop chandelier 3 ATR: falló en divisas (0/13); en índices, metales y cripto las tendencias son más persistentes. Criba: XAUUSD neto 920 €, PF 1.33, 185 ops, p90 azar 315 €."
+}

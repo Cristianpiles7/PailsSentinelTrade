@@ -1,0 +1,78 @@
+{
+ "ideas": [
+  {
+   "clave": "momento_h4",
+   "nombre": "Momento de serie temporal H4",
+   "fuente": "Laboratorio/eas/LAB_MomentumSerie.mq5",
+   "tf": "H4",
+   "estrategia": "TrendFollowing",
+   "familia": "tendencia",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,US2000.cash,UKOIL.cash,HK50.cash,XAUUSD,XAUEUR,XAUAUD,XAGUSD,XPTUSD,XCUUSD,BTCUSD,ETHUSD,SOLUSD,XRPUSD,DOGEUSD,LTCUSD,BNBUSD,ADAUSD",
+   "inputs": {},
+   "ops_min": 40,
+   "hipotesis": "Momento de serie temporal (retorno de 120 velas H4 ≈ 20 días > 0,5 ATR → a favor, stop 4 ATR): en D1 dio pocas operaciones; en H4 hay muestra y el seguimiento de tendencia funciona en oro y cripto (Keltner)."
+  },
+  {
+   "clave": "extremo_metales_cripto",
+   "nombre": "Reversión tras día extremo en metales y cripto",
+   "fuente": "Laboratorio/eas/LAB_ExtremoDiario.mq5",
+   "tf": "H1",
+   "estrategia": "MeanReversion",
+   "familia": "reversion",
+   "simbolos": "XAUUSD,XAUEUR,XAUAUD,XAGUSD,XPTUSD,XCUUSD,BTCUSD,ETHUSD,SOLUSD,XRPUSD,DOGEUSD,LTCUSD,BNBUSD,ADAUSD",
+   "inputs": {
+    "InpHoraEntrada": 2
+   },
+   "ops_min": 40,
+   "hipotesis": "Tras un día con cuerpo >= 1,5 ATR, metales y cripto recuperan parte al día siguiente (objetivo 0,7 ATR, stop 1 ATR, entrada a las 02 h, cierre 22 h)."
+  },
+  {
+   "clave": "volumen_h4",
+   "nombre": "Ruptura con volumen alto H4",
+   "fuente": "Laboratorio/eas/LAB_RupturaVolumen.mq5",
+   "tf": "H4",
+   "estrategia": "Breakout",
+   "familia": "ruptura",
+   "simbolos": "GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,US2000.cash,UKOIL.cash,HK50.cash,XAUUSD,XAUEUR,XAUAUD,XAGUSD,XPTUSD,XCUUSD,BTCUSD,ETHUSD,SOLUSD,XRPUSD,DOGEUSD,LTCUSD,BNBUSD,ADAUSD",
+   "inputs": {},
+   "ops_min": 40,
+   "hipotesis": "La ruptura del canal de 20 velas con volumen de ticks >= 1,8x la media falló en H1 (5/34); en H4 las rupturas con volumen son de varios días, como las de Keltner que sí funcionan."
+  },
+  {
+   "clave": "dia_tendencia_h1_cripto",
+   "nombre": "Día de tendencia H1 en cripto",
+   "fuente": "Laboratorio/eas/LAB_DiaTendencia.mq5",
+   "tf": "H1",
+   "estrategia": "Momentum",
+   "familia": "momento",
+   "simbolos": "BTCUSD,ETHUSD,SOLUSD,XRPUSD,DOGEUSD,LTCUSD,BNBUSD,ADAUSD,AVAUSD,DOTUSD,LNKUSD,BCHUSD",
+   "inputs": {},
+   "ops_min": 80,
+   "hipotesis": "El día de tendencia funciona en ETH (M15) y oro (H1): en H1 en cripto la señal de las 18 h es la misma con menos ruido."
+  },
+  {
+   "clave": "compresion_h1_metales_cruces",
+   "nombre": "Compresión H1 en cruces de oro e índices asiáticos",
+   "fuente": "Laboratorio/eas/LAB_Compresion.mq5",
+   "tf": "H1",
+   "estrategia": "Breakout",
+   "familia": "volatilidad",
+   "simbolos": "XAUEUR,XAUAUD,XPTUSD,JP225.cash,AUS200.cash,NZDUSD,AUDUSD,EURJPY,GBPJPY,CADJPY,CHFJPY",
+   "inputs": {},
+   "ops_min": 60,
+   "hipotesis": "La compresión H1 es apta en USDJPY, AUDJPY, NZDJPY y HK50: probada igual en cruces del oro, índices de Asia-Pacífico y el resto de yenes."
+  },
+  {
+   "clave": "keltner_h4_indices",
+   "nombre": "Keltner H4 en índices con HK50 y acciones grandes",
+   "fuente": "Laboratorio/eas/LAB_KeltnerTendencia.mq5",
+   "tf": "H4",
+   "estrategia": "TrendFollowing",
+   "familia": "tendencia",
+   "simbolos": "HK50.cash,NATGAS.cash,AAPL,MSFT,NVDA,AMZN,GOOG,META,TSLA,JPM,XOM,AMD,AVGO",
+   "inputs": {},
+   "ops_min": 60,
+   "hipotesis": "Keltner H4 es apto en oro y ETH: probado igual en HK50, gas natural y acciones grandes de EE. UU. con tendencias largas."
+  }
+ ]
+}

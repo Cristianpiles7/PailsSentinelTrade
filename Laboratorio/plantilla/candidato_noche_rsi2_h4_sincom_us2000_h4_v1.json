@@ -1,0 +1,27 @@
+{
+ "familia": "reversion",
+ "origen": "laboratorio",
+ "estrategia": "MeanReversion",
+ "fuente": "Laboratorio/eas/LAB_PullbackRsi2.mq5",
+ "tf": "H4",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {},
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "simbolo": "US2000.cash",
+ "id": "noche_rsi2_h4_sincom_us2000_h4_v1",
+ "texto_previo": "Tanda automática (modo FIJO, parámetros de fábrica de la cola, sin optimizar). Retroceso de Connors en H4 (más operaciones que en D1): RSI(2) < 10 sobre la EMA 200 en índices sin comisión. Criba: US2000.cash neto 692 €, PF 1.21, 348 ops, p90 azar -11 €."
+}

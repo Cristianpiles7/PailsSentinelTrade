@@ -1,0 +1,27 @@
+{
+ "familia": "tendencia",
+ "origen": "laboratorio",
+ "estrategia": "TrendFollowing",
+ "fuente": "Laboratorio/eas/LAB_KeltnerTendencia.mq5",
+ "tf": "H4",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {},
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "simbolo": "XAGEUR",
+ "id": "noche_keltner_h4_amplia_xageur_h4_v1",
+ "texto_previo": "Tanda automática (modo FIJO, parámetros de fábrica de la cola, sin optimizar). Keltner H4 (EMA20 ± 2 ATR, stop chandelier 3 ATR) es apto en oro y ETH: probado igual en el resto de metales y cripto. Criba: XAGEUR neto 459 €, PF 1.11, 181 ops, p90 azar 334 €."
+}
