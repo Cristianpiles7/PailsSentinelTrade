@@ -52,6 +52,7 @@ lt = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(lt)
 import gestion_salidas                 # break-even y parcial por reglas (PST_LLM/gestion_salidas.py)
 import brazo_sombra                    # brazo base sin LLM en sombra (PST_LLM/brazo_sombra.py)
+import marcador                        # entrada tonta del marcador de agentes (PST_LLM/marcador.py)
 
 REV_PROMPT = (
     "You are an independent RISK REVIEWER for a DEMO account. Another trader opened the position you "
@@ -306,6 +307,7 @@ def main():
     sesion = lt.SesionContinua(prompt=REV_PROMPT, schema=REV_SCHEMA)
     ultima, abiertos_antes = {}, None
     ultima_sombra = {"t": 0.0}
+    ultimo_marcador = {"t": 0.0}
     try:
         cfg = cargar_config()
         print(f"[revisor] cada {cfg['intervalo_min']} min · {'CIERRA de verdad' if cfg['cerrar'] else 'solo avisa'} "
@@ -326,6 +328,9 @@ def main():
                         brazo_sombra.actualizar(mt5, lote=6)
                 except Exception as e:
                     print(f"[revisor] salidas por reglas: {type(e).__name__}: {e}", flush=True)
+            if time.time() - ultimo_marcador["t"] > 300:      # entrada tonta del marcador; sin LLM, por lotes
+                ultimo_marcador["t"] = time.time()
+                marcador.actualizar(mt5, lote=20)
             if cfg["enabled"]:
                 try:
                     if any(p.magic in lt.MAGICS_FLOTA for p in (mt5.positions_get() or [])):

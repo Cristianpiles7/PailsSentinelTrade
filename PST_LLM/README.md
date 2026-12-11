@@ -11,6 +11,7 @@ configuración, ficheros STOP) siguen en `.agents/data/` (en `.gitignore`).
 | `llm_trader_flota.py` | Arranca, para y lista los agentes (`--estado`, `--iniciar`, `--parar`, `--resultados`). La lista de agentes está en el propio fichero. |
 | `llm_revisor.py` | Revisa cada 5 min solo las posiciones de los magic 109001-109019 y puede cerrarlas si la tesis se rompió. |
 | `llm_telegram_bot.py` | Panel de Telegram de solo lectura: posiciones, cierres, resultados y avisos. |
+| `marcador.py` | Marcador: R por agente, setup, hora o símbolo frente a la "entrada tonta" (a favor del día en el mismo instante). La entrada tonta la calcula el revisor cada 5 min; la app lo enseña en Resumen de la flota y del scalping (`GET /api/llm/marcador`). |
 | `universo.py` | Los 10 símbolos del universo LLM con su clase, magic y modelo. Fuente única. |
 | `calendario.py` | Puerta de calendario FTMO: no abre posiciones alrededor de CPI/PPI/RPI/PSNB/inventarios. |
 | `registro.py` | Registro compartido: tablas `llm_agentes`, `llm_decisions` y `llm_prompts` en `pst_trading.db`; activar y parar agentes desde la app. |
@@ -30,7 +31,8 @@ Los cambios de código en `llm_trader.py` solo aplican a los agentes que se rein
 1. Mercado sin cotizaciones nuevas durante 20 min → no se llama (noche, fin de semana).
 2. Sin posición: calendario FTMO (bloquea 30 min antes y 15 min después de un evento restringido).
 3. Filtro de setup (solo agentes con `sin_filtro: false`).
-4. Cuota: freno al 60 % de la ventana de 5 h y al 70 % semanal por defecto. Ambos topes se configuran en la app (Ajustes > Flota LLM) y se guardan en `.agents/data/cuota_topes.json`.
+4. Parada diaria en R: −2 R por agente y −4 R para toda la flota (realizado + flotante; 1 R = riesgo por operación sobre el balance). Se cambia en la app (Flota > Configuración > Límites). Los topes en EUR siguen existiendo.
+5. Cuota: freno al 60 % de la ventana de 5 h y al 70 % semanal por defecto. Ambos topes se configuran en la app (Ajustes > Flota LLM) y se guardan en `.agents/data/cuota_topes.json`.
 
 ## Uso
 

@@ -4,6 +4,7 @@ import { ConfigForm } from './ConfigForm'
 import { LlmCriterioPanel } from './LlmCriterioPanel'
 import { PuntuadorPanel } from './PuntuadorPanel'
 import { EasPanel } from './EasPanel'
+import { MarcadorPanel } from './MarcadorPanel'
 
 // Una pantalla por estrategia. Pestañas: Resumen (que hace y como va), Simbolos (los agentes de esa
 // estrategia, con su configuracion propia desplegable) y Configuracion (parametros de la estrategia).
@@ -229,6 +230,9 @@ export function EstrategiaView({ api, API_BASE, agentes, symbols }) {
                 </button>
               )}
             </div>
+          )}
+          {(estrategia.id === 'flota' || estrategia.id === 'scalping') && (
+            <MarcadorPanel api={api} API_BASE={API_BASE} />
           )}
           <p className="text-[11px] text-zinc-600 font-bold uppercase tracking-wider">
             Para cambiar el comportamiento de un símbolo, ábrelo en la pestaña Símbolos. Los parámetros comunes están en Configuración.
