@@ -10,6 +10,7 @@ const TARJETA = 'bg-[#050505] border border-zinc-800/40 rounded-2xl p-4'
 const BTN = 'flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1.5 rounded-lg border transition-all disabled:opacity-40'
 const BTN_NEUTRO = `${BTN} border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-600`
 const ESTADOS = ['idea', 'experimental', 'propuesta', 'demo-reducido', 'activa', 'pausada', 'retirada']
+const SECCION_LAB = 'Cartera del Laboratorio (aptas para demo)'
 const PESTANAS = [['despliegues', 'Despliegues', <Cpu size={12} />], ['backtests', 'Backtests', <FlaskConical size={12} />],
   ['historial', 'Historial', <History size={12} />], ['config', 'Configuración', <Settings size={12} />]]
 
@@ -307,10 +308,17 @@ export function EasPanel({ api, API_BASE }) {
   useEffect(() => { cargar() }, [cargar])
   usePollingWhenVisible(cargar, 5000)
 
+  // Los EAs aprobados por el Laboratorio (referencia "Laboratorio: ...") van juntos en su propia
+  // sección, arriba; el resto se agrupa por categoría como siempre.
   const porCategoria = useMemo(() => {
     const g = {}
-    for (const d of datos?.despliegues || []) (g[d.categoria] ||= []).push(d)
-    return g
+    for (const d of datos?.despliegues || []) {
+      const cat = String(d.referencia || '').startsWith('Laboratorio') ? SECCION_LAB : d.categoria
+      ;(g[cat] ||= []).push(d)
+    }
+    if (!g[SECCION_LAB]) return g
+    const { [SECCION_LAB]: lab, ...resto } = g
+    return { [SECCION_LAB]: lab, ...resto }
   }, [datos])
 
   if (!datos) return <p className="text-[11px] text-zinc-600 font-bold uppercase tracking-wider">{error || 'Cargando EAs…'}</p>
@@ -373,8 +381,10 @@ export function EasPanel({ api, API_BASE }) {
       </div>
 
       {pestana === 'despliegues' && Object.entries(porCategoria).map(([cat, lista]) => (
-        <div key={cat} className={TARJETA}>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">{cat}</p>
+        <div key={cat} className={cat === SECCION_LAB ? `${TARJETA} border-emerald-700/50` : TARJETA}>
+          <p className={`text-[10px] font-bold uppercase tracking-widest mb-2 ${cat === SECCION_LAB ? 'text-emerald-400' : 'text-zinc-500'}`}>
+            {cat}{cat === SECCION_LAB && <span className="ml-2 normal-case tracking-normal font-normal text-zinc-500">· superaron el embudo del Laboratorio (walk-forward, ticks reales, spread ×2, Monte Carlo)</span>}
+          </p>
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead><tr className="text-left text-[10px] uppercase tracking-widest text-zinc-600">
