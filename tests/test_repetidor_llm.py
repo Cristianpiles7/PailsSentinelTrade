@@ -24,7 +24,7 @@ T0 = 1_700_000_000 - 1_700_000_000 % 86400      # medianoche del broker
 TFS = ["M5", "M15", "H1"]
 
 
-def m1_sintetico(dias=12, semilla=1, precio=18000.0):
+def m1_sintetico(dias=16, semilla=1, precio=18000.0):
     rnd = np.random.default_rng(semilla)
     n = dias * 1440
     c = precio + np.cumsum(rnd.normal(0, 3, n))
@@ -77,7 +77,7 @@ class Mt5Falso(unittest.TestCase):
 
     def test_sin_mirar_el_futuro(self):
         """El estado en t no cambia si se borran las velas posteriores a t."""
-        t = T0 + 11 * 86400 + 13 * 3600 + 30
+        t = T0 + 15 * 86400 + 13 * 3600 + 30
         e1 = rp.estado_en(self.f, "US100.cash", t, "M5", TFS)[0]
         corto = MT5Falso({"US100.cash": (self.m1[self.m1["time"] < t - 60], INFO)})
         e2 = rp.estado_en(corto, "US100.cash", t, "M5", TFS)[0]
@@ -85,7 +85,7 @@ class Mt5Falso(unittest.TestCase):
         self.assertTrue(rp.fiel(rp.comparar(e1, e2)))
 
     def test_instante_de_estado_reproduce_el_mismo_estado(self):
-        t = T0 + 11 * 86400 + 13 * 3600 + 30
+        t = T0 + 15 * 86400 + 13 * 3600 + 30
         e = rp.estado_en(self.f, "US100.cash", t, "M5", TFS)[0]
         t2 = rp.instante_de_estado(e, "2023-11-26 15:00:00")
         e2 = rp.estado_en(self.f, "US100.cash", t2, "M5", TFS)[0]
@@ -95,7 +95,7 @@ class Mt5Falso(unittest.TestCase):
 class Anonimizar(unittest.TestCase):
     def setUp(self):
         f = MT5Falso({"US100.cash": (m1_sintetico(), INFO)})
-        self.e = rp.estado_en(f, "US100.cash", T0 + 11 * 86400 + 13 * 3600 + 30, "M5", TFS)[0]
+        self.e = rp.estado_en(f, "US100.cash", T0 + 15 * 86400 + 13 * 3600 + 30, "M5", TFS)[0]
 
     def test_quita_nombre_fecha_y_escala_precios(self):
         a, k = anon.anonimizar(self.e)
@@ -149,7 +149,7 @@ class ConCache(unittest.TestCase):
 
     def test_repetir_y_memoria(self):
         f = MT5Falso({"US100.cash": (m1_sintetico(), INFO), "USDJPY": (m1_sintetico(semilla=2, precio=150), INFO)})
-        desde = T0 + 11 * 86400 + 13 * 3600
+        desde = T0 + 15 * 86400 + 13 * 3600
         with mock.patch.object(rp.lt, "TF_ANALISIS_DEFECTO", TFS):
             res = rp.repetir("US100.cash", desde, desde + 3600, reps=2, criterio="Regla de prueba para US100",
                              sin_filtro=True, max_llamadas=50, llamar=self.falso_llm, falso=f, comprobar_cuota=False,
@@ -167,6 +167,16 @@ class ConCache(unittest.TestCase):
     def test_p_binomial(self):
         self.assertAlmostEqual(rp.p_binomial(0, 10, 0.5), 1.0)
         self.assertLess(rp.p_binomial(10, 10, 0.5), 0.001)
+
+
+class Descartes(unittest.TestCase):
+    def test_sin_velas_recientes_o_historia_corta(self):
+        m1 = m1_sintetico()
+        f = MT5Falso({"US100.cash": (m1, INFO)})
+        despues = int(m1["time"][-1]) + 3 * 3600                    # fuera de los datos
+        self.assertIsNone(rp.estado_en(f, "US100.cash", despues, "M5", TFS))
+        pronto = T0 + 2 * 86400 + 30                                  # menos de 320 velas H1
+        self.assertIsNone(rp.estado_en(f, "US100.cash", pronto, "M5", TFS))
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ Diferencias conocidas con el vivo (se documentan en cada informe):
   * El spread es el de la vela M1 (MT5 guarda el minimo del minuto), no el del tick exacto.
 
 Subcomandos (desde la raiz del repo):
-  python PST_LLM/repetidor/backtest_llm.py exportar --terminal <terminal64.exe> --simbolos US100.cash,USDJPY --desde 2026-06-01 --hasta 2026-12-10
+  python PST_LLM/repetidor/backtest_llm.py exportar --terminal <terminal64.exe> --simbolos US100.cash,USDJPY --desde 2024-06-01 --hasta 2026-12-10   (D1 necesita 320 velas antes del periodo)
   python PST_LLM/repetidor/backtest_llm.py fidelidad --simbolo US100.cash [--max 200]
   python PST_LLM/repetidor/backtest_llm.py memoria --simbolos US100.cash,USDJPY,XAUUSD --n 50 [--sin-anonimizar]
   python PST_LLM/repetidor/backtest_llm.py repetir --simbolo US100.cash --desde 2026-08-01 --hasta 2026-08-05 [--reps 3] [--max-llamadas 300]
@@ -48,6 +48,7 @@ DIR_VELAS = DIR / "velas"
 CACHE_DB = DIR / "cache.db"
 REPS_DB = DIR / "repeticiones.db"
 MERCADO_VIVO_S = 1200
+VELAS_SNAPSHOT = 320              # las que pide llm_trader.snapshot por marco; con menos, las EMA no cuadran
 DESFASE_DECISION_S = 30           # el agente decide unos segundos despues del cierre de la vela del reloj
 
 
@@ -121,8 +122,15 @@ def mercado_vivo(falso, simbolo, t):
 def estado_en(falso, simbolo, t, cadencia="M5", tfs=None):
     """(estado, ind_por_tf) que habria visto el agente en el instante t (hora del broker), o None."""
     _sin_historial()
+    if not mercado_vivo(falso, simbolo, t):
+        return None                                        # sin velas recientes: se reconstruiria con velas viejas
     falso.reloj(t)
-    r = lt.snapshot(falso, simbolo, cadencia, tfs or lt.TF_ANALISIS_DEFECTO)
+    tfs = tfs or lt.TF_ANALISIS_DEFECTO
+    for tf in set(tfs) | {cadencia}:
+        v = falso.copy_rates_from_pos(simbolo, SEGUNDOS[tf], 0, VELAS_SNAPSHOT)
+        if v is None or len(v) < VELAS_SNAPSHOT:
+            return None                                    # poca historia: EMA200 de D1 saldria distinta al vivo
+    r = lt.snapshot(falso, simbolo, cadencia, tfs)
     if r is None:
         return None
     estado, ind_por_tf = r[0], r[1]
@@ -200,7 +208,7 @@ def fidelidad(simbolo, maximo=200, log=print):
             resultados.append({"ts": ts, "error": f"{type(e).__name__}: {e}"})
             continue
         if r is None:
-            resultados.append({"ts": ts, "error": "sin velas suficientes"})
+            resultados.append({"ts": ts, "error": "sin velas recientes o historia corta (menos de 320 velas en algun marco)"})
             continue
         dif = comparar(real, r[0])
         resultados.append({"ts": ts, "fiel": fiel(dif), **dif})
