@@ -151,6 +151,15 @@ def _pst_conectar_mt5(mt5):
         from PST_Core.utils.terminal_mt5 import conectar
     return conectar(mt5)
 
+def _pst_asegurar_mt5(mt5):
+    """Reconecta si el terminal MT5 se ha cerrado o reiniciado (ver terminal_mt5.asegurar_conexion)."""
+    try:
+        from PST_Core.utils.terminal_mt5 import asegurar_conexion
+    except ImportError:
+        return True
+    return asegurar_conexion(mt5)
+
+
 
 def montar_prompt(simbolos):
     """Prompt del lote: la parte fija y el criterio de cada simbolo, leido de la BBDD en cada llamada."""
@@ -1044,6 +1053,9 @@ def main():
         vuelo = None            # llamada al modelo en curso: {"futuro", "pendientes", "ts"}
         ult_vigilancia = 0.0
         while True:
+            if not _pst_asegurar_mt5(mt5):      # terminal cerrado o reiniciado: esperar a que vuelva
+                time.sleep(10)
+                continue
             cfg = leer_config()
             if cfg["live"] and not es_demo:
                 print("[scalping] live solo en cuenta DEMO: se queda en simulacion", flush=True)

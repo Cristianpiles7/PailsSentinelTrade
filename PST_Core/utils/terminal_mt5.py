@@ -16,6 +16,8 @@ Solo libreria estandar: lo importan procesos muy distintos (API, agentes, MCP, T
 """
 import logging
 import os
+import threading
+import time
 from pathlib import Path
 
 logger = logging.getLogger("PST-MT5")
@@ -62,3 +64,34 @@ def conectar(mt5, **kwargs):
     if os.environ.get("PST_MT5_PORTABLE") == "1":
         kwargs.setdefault("portable", True)
     return mt5.initialize(**kwargs)
+
+
+_ultimo_intento = {"t": 0.0}
+_cerrojo = threading.Lock()
+
+
+def asegurar_conexion(mt5, cada_s=30, **kwargs):
+    """Reconecta si el terminal se ha cerrado o reiniciado. Llamarlo en cada vuelta de los bucles largos.
+
+    Tras reiniciar MT5 la conexion del proceso queda muerta: copy_rates/symbol_select devuelven None/False
+    sin lanzar error y el agente se queda mudo para siempre (visto el 2026-12-11: scalping y flota
+    parados desde el reinicio del terminal). Devuelve True si hay conexion. Reintenta como mucho cada `cada_s`.
+    Seguro entre hilos: los agentes de llm_worker comparten la conexion y solo uno reconecta.
+    """
+    with _cerrojo:
+        try:
+            if mt5.terminal_info() is not None and mt5.account_info() is not None:
+                return True
+        except Exception:
+            pass
+        if time.time() - _ultimo_intento["t"] < cada_s:
+            return False
+        _ultimo_intento["t"] = time.time()
+        try:
+            mt5.shutdown()
+        except Exception:
+            pass
+        ok = bool(conectar(mt5, **kwargs))
+    print(f"[mt5] conexion perdida con el terminal: {'reconectado' if ok else 'reintento fallido ' + str(mt5.last_error())}",
+          flush=True)
+    return ok

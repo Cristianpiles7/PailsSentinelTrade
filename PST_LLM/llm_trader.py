@@ -88,6 +88,15 @@ def _pst_conectar_mt5(mt5):
         from PST_Core.utils.terminal_mt5 import conectar
     return conectar(mt5)
 
+def _pst_asegurar_mt5(mt5):
+    """Reconecta si el terminal MT5 se ha cerrado o reiniciado (ver terminal_mt5.asegurar_conexion)."""
+    try:
+        from PST_Core.utils.terminal_mt5 import asegurar_conexion
+    except ImportError:
+        return True
+    return asegurar_conexion(mt5)
+
+
 
 def cwd_agente(nombre):
     d = Path.home() / ".pst_llm_trader" / nombre
@@ -1811,6 +1820,11 @@ def main(argv=None, mt5_compartido=None):
         ultima, (simbolo_ant, tf_ant) = None, (args.symbol, args.timeframe)
         while not (STOP_FILE.exists() or STOP_GLOBAL.exists()):
             mantener_despierto()
+            if not _pst_asegurar_mt5(mt5):                       # terminal cerrado o reiniciado
+                time.sleep(10)
+                continue
+            if mt5.symbol_info(args.symbol) is None:
+                mt5.symbol_select(args.symbol, True)                    # tras reconectar, el simbolo otra vez visible
             for c in aplicar_config(args):
                 print(f"[llm_trader] config: {c}", flush=True)
             if args.live and not es_demo:
