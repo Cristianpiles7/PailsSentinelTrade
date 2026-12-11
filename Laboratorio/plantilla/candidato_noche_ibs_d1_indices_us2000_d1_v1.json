@@ -1,0 +1,27 @@
+{
+ "familia": "reversion",
+ "origen": "laboratorio",
+ "estrategia": "MeanReversion",
+ "fuente": "Laboratorio/eas/LAB_IBS.mq5",
+ "tf": "D1",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {},
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "simbolo": "US2000.cash",
+ "id": "noche_ibs_d1_indices_us2000_d1_v1",
+ "texto_previo": "Tanda automática (modo FIJO, parámetros de fábrica de la cola, sin optimizar). IBS (fuerza interna de la vela) < 0,2 sobre la EMA 200 → compra; sale con IBS > 0,8, cierre sobre el máximo anterior, 5 velas o stop 2,5 ATR. Efecto documentado en índices de EE. UU.; el RSI(2) D1 ya es apto en US2000. Criba: US2000.cash neto 131 €, PF 1.18, 98 ops, p90 azar -11 €."
+}

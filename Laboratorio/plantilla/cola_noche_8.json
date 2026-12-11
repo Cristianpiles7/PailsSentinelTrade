@@ -1,0 +1,28 @@
+{
+ "ideas": [
+  {
+   "clave": "semana_h1",
+   "nombre": "Ruptura de la semana anterior (H1)",
+   "fuente": "Laboratorio/eas/LAB_RupturaSemana.mq5",
+   "tf": "H1",
+   "estrategia": "Breakout",
+   "familia": "ruptura",
+   "simbolos": "EURUSD,GBPUSD,USDJPY,AUDUSD,USDCAD,USDCHF,NZDUSD,EURJPY,GBPJPY,AUDJPY,NZDJPY,CADJPY,EURGBP,GBPAUD,GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,US2000.cash,UKOIL.cash,HK50.cash,XAUUSD,XAUEUR,XAUAUD,XAGUSD,XPTUSD,BTCUSD,ETHUSD,SOLUSD,XRPUSD,DOGEUSD,BNBUSD",
+   "inputs": {},
+   "ops_min": 60,
+   "hipotesis": "La ruptura del máximo/mínimo de ayer es apta en USDJPY y JP225; la versión semanal (cierre H1 fuera del rango de la semana anterior, stop a mitad del rango semanal o 0,5 ATR D1, 2 R, cierre el viernes 21 h) captura movimientos de varios días con menos coste."
+  },
+  {
+   "clave": "semana_h4",
+   "nombre": "Ruptura de la semana anterior (H4)",
+   "fuente": "Laboratorio/eas/LAB_RupturaSemana.mq5",
+   "tf": "H4",
+   "estrategia": "Breakout",
+   "familia": "ruptura",
+   "simbolos": "EURUSD,GBPUSD,USDJPY,AUDUSD,USDCAD,USDCHF,NZDUSD,EURJPY,GBPJPY,AUDJPY,NZDJPY,CADJPY,EURGBP,GBPAUD,GER40.cash,US500.cash,US100.cash,US30.cash,UK100.cash,JP225.cash,USOIL.cash,EU50.cash,FRA40.cash,SPN35.cash,N25.cash,AUS200.cash,US2000.cash,UKOIL.cash,HK50.cash,XAUUSD,XAUEUR,XAUAUD,XAGUSD,XPTUSD,BTCUSD,ETHUSD,SOLUSD,XRPUSD,DOGEUSD,BNBUSD",
+   "inputs": {},
+   "ops_min": 60,
+   "hipotesis": "La misma ruptura semanal con confirmación al cierre de vela H4 (menos rupturas falsas)."
+  }
+ ]
+}
