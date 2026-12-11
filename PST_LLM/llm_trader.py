@@ -334,7 +334,8 @@ CONFIG_CLAVES = {"enabled": bool, "symbol": str, "timeframe": str, "model": str,
                  "sesion_continua": bool, "sesion_gracia_min": int, "reiniciar_cada": int,
                  "telegram": bool, "aviso_cooldown_min": int,
                  "timeframes_analisis": list, "max_perdida_flota_dia": float, "equity_minima": float,
-                 "enfriamiento_min": int, "min_cierre_min": int, "margen_sesion_min": int, "riesgo_pct": float}
+                 "enfriamiento_min": int, "min_cierre_min": int, "margen_sesion_min": int, "riesgo_pct": float,
+                 "max_perdida_dia_r": float, "max_perdida_flota_dia_r": float}
 TF_SEGUNDOS = {"M1": 60, "M5": 300, "M15": 900, "M30": 1800, "H1": 3600, "H4": 14400, "D1": 86400}
 # "timeframe" es CADA CUANTO se llama al agente (el reloj). "timeframes_analisis" son los marcos
 # que ve en cada llamada; el agente elige en cual se apoya cada operacion.
@@ -933,6 +934,29 @@ def pnl_flota(mt5, magics):
     return realizado, flotante
 
 
+def r_en_eur(cuenta):
+    """1 R en EUR: el riesgo por operacion (RIESGO_PCT) sobre el balance. Se usa el balance y no el equity
+    para que el tope no encoja mientras hay perdidas flotantes."""
+    return max(float(cuenta.balance), 0.0) * RIESGO_PCT / 100
+
+
+def parada_diaria(pnl_agente, pnl_flota_total, r_eur, args):
+    """Motivo de la parada diaria, o None si se puede abrir. Topes en R (por defecto -2 R por agente y
+    -4 R para toda la flota, decision del usuario 2026-12-11) y, ademas, los antiguos en EUR.
+    pnl_* = realizado hoy + flotante, en EUR. Un tope <= 0 queda desactivado."""
+    tope_r = getattr(args, "max_perdida_dia_r", 0) or 0
+    if tope_r > 0 and r_eur > 0 and pnl_agente <= -tope_r * r_eur:
+        return f"parada diaria del agente: {pnl_agente / r_eur:.2f} R <= -{tope_r:g} R"
+    if pnl_agente <= -args.max_perdida_dia:
+        return f"parada diaria del agente: {pnl_agente:.2f} <= -{args.max_perdida_dia}"
+    tope_r = getattr(args, "max_perdida_flota_dia_r", 0) or 0
+    if tope_r > 0 and r_eur > 0 and pnl_flota_total <= -tope_r * r_eur:
+        return f"parada diaria de la flota: {pnl_flota_total / r_eur:.2f} R <= -{tope_r:g} R"
+    if pnl_flota_total <= -args.max_perdida_flota_dia:
+        return f"parada diaria de la flota: {pnl_flota_total:.2f} <= -{args.max_perdida_flota_dia}"
+    return None
+
+
 def bloqueo_cierre(p, invalidada_por, ahora_broker, min_cierre_min):
     """Motivo por el que un cierre a mano NO se acepta, o None si se acepta. Lo usan agentes y revisor."""
     min_abierta = (ahora_broker - p.time) / 60
@@ -1014,11 +1038,10 @@ def ejecutar(mt5, d, ind, tick, info, pos, cuenta, args):
 
     # Limites duros, de menor a mayor alcance. Cuentan lo realizado hoy MAS lo flotante.
     real, flot = pnl_flota(mt5, {MAGIC})
-    if real + flot <= -args.max_perdida_dia:
-        return False, f"parada diaria del agente: {real + flot:.2f} <= -{args.max_perdida_dia}", None
-    real, flot = pnl_flota(mt5, MAGICS_FLOTA)
-    if real + flot <= -args.max_perdida_flota_dia:
-        return False, f"parada diaria de la flota: {real + flot:.2f} <= -{args.max_perdida_flota_dia}", None
+    real_f, flot_f = pnl_flota(mt5, MAGICS_FLOTA)
+    parada = parada_diaria(real + flot, real_f + flot_f, r_en_eur(cuenta), args)
+    if parada:
+        return False, parada, None
     if cuenta.equity < args.equity_minima:
         return False, f"equity {cuenta.equity:.0f} por debajo del minimo {args.equity_minima:.0f}", None
     resta = enfriamiento_restante(mt5, MAGIC, args.enfriamiento_min, tick.time)
@@ -1747,6 +1770,10 @@ def main(argv=None, mt5_compartido=None):
                     help="EUR; parada diaria de ESTE agente (realizado + flotante)")
     ap.add_argument("--max-perdida-flota-dia", dest="max_perdida_flota_dia", type=float, default=1000000.0,
                     help="EUR; parada diaria conjunta de todos los agentes LLM")
+    ap.add_argument("--max-perdida-dia-r", dest="max_perdida_dia_r", type=float, default=2.0,
+                    help="R; parada diaria de ESTE agente (realizado + flotante). 1 R = riesgo_pct del balance. 0 = sin tope")
+    ap.add_argument("--max-perdida-flota-dia-r", dest="max_perdida_flota_dia_r", type=float, default=4.0,
+                    help="R; parada diaria conjunta de todos los agentes LLM. 0 = sin tope")
     ap.add_argument("--equity-minima", dest="equity_minima", type=float, default=0.0,
                     help="EUR; no se abren operaciones si el equity de la cuenta baja de esto")
     ap.add_argument("--telegram", type=lambda s: s.lower() != "false", default=True,

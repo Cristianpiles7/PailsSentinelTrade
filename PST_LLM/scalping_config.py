@@ -24,7 +24,7 @@ DEFECTO = {
     "riesgo_por_simbolo": {},       # {simbolo: %} de equity por operacion, por simbolo de scalping
     "max_hold_min": 20,             # tiempo maximo dentro de la operacion; despues se cierra
     "max_abiertas": 2,              # operaciones simultaneas, en todos los simbolos del scalping
-    "max_perdida_dia_r": 3.0,       # si el dia suma -R, no se abre nada mas
+    "max_perdida_dia_r": 2.0,       # si el dia suma -R, no se abre nada mas (2 R desde 2026-12-11)
     "sl_atr": [1.0, 2.0],           # stop en ATR de M1, rango que puede elegir el modelo
     "tp_r": [2.0, 3.0],             # objetivo en R de los setups de tendencia (minimo 2: con 1,5 el acierto necesario era 40 %, y se acierta 25-33 %)
     "tp_r_reversion": [1.2, 2.0],   # objetivo en R de reversion y rechazo_nivel: en rango el recorrido es corto (necesita mas acierto)
@@ -41,6 +41,7 @@ DEFECTO = {
     "orden_max_dist_atr": 3.0,      # una orden pendiente no puede estar a mas de esto (ATR de M1) del precio
     "max_perdidas_seguidas": 3,     # tras tantas perdidas seguidas en un simbolo, no se entra en el ese dia. 0 = sin tope
     "bloquear_misma_direccion": True,  # no abrir el mismo sentido en dos simbolos a la vez (los indices se mueven juntos)
+    "rupturas": "a_favor",          # breakout: a_favor = solo con M15 y H1 a favor (2026-12-11) | ninguna | todas
 }
 
 # Claves editables desde la app y su rango. Lo que no esta aqui no se puede cambiar desde la API.
