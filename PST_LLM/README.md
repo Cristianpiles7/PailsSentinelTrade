@@ -12,6 +12,7 @@ configuración, ficheros STOP) siguen en `.agents/data/` (en `.gitignore`).
 | `llm_revisor.py` | Revisa cada 5 min solo las posiciones de los magic 109001-109019 y puede cerrarlas si la tesis se rompió. |
 | `llm_telegram_bot.py` | Panel de Telegram de solo lectura: posiciones, cierres, resultados y avisos. |
 | `marcador.py` | Marcador: R por agente, setup, hora o símbolo frente a la "entrada tonta" (a favor del día en el mismo instante). La entrada tonta la calcula el revisor cada 5 min; la app lo enseña en Resumen de la flota y del scalping (`GET /api/llm/marcador`). |
+| `repetidor/` | Backtest de LLM: `backtest_llm.py` reconstruye el estado del agente en un instante pasado con un MT5 falso (`mt5_falso.py`) y velas M1 exportadas de un terminal portable, anonimiza (`anonimizar.py`), pregunta al modelo con caché y comprueba fidelidad y memoria. |
 | `universo.py` | Los 10 símbolos del universo LLM con su clase, magic y modelo. Fuente única. |
 | `calendario.py` | Puerta de calendario FTMO: no abre posiciones alrededor de CPI/PPI/RPI/PSNB/inventarios. |
 | `registro.py` | Registro compartido: tablas `llm_agentes`, `llm_decisions` y `llm_prompts` en `pst_trading.db`; activar y parar agentes desde la app. |
