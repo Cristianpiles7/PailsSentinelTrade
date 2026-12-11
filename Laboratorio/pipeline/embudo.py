@@ -147,7 +147,8 @@ def costes_simbolo(con, tester: Path, simbolo: str) -> dict:
     finally:
         mt5.shutdown()
         cerrar_terminal(tester)
-    con.execute("INSERT OR REPLACE INTO costes_ftmo (simbolo, vigente_desde, spread_mediano_pts, spread_p90_pts, "
+    if not fila:  # si ya había spread medido y solo faltaba el valor del punto, no se reescribe (FK)
+      con.execute("INSERT OR REPLACE INTO costes_ftmo (simbolo, vigente_desde, spread_mediano_pts, spread_p90_pts, "
                 "fuente) VALUES (?, ?, ?, ?, ?)", (simbolo, desde.isoformat(), med, p90,
                                                     f"ticks FTMO {desde}..{hasta} ({len(ticks)} ticks)"))
     con.commit()
