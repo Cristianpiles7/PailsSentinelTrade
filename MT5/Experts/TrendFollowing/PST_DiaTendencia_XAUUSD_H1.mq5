@@ -25,7 +25,7 @@
 //|  - Stop InpStopAtr x ATR diario; sin objetivo; cierre a InpSalida (22:45).
 //+------------------------------------------------------------------+
 #property copyright "PailsSentinelMT5Trade"
-#property version   "1.00"
+#property version   "1.01"
 #property strict
 
 #include <Trade\Trade.mqh>
@@ -278,4 +278,11 @@ double OnTester()
                  TesterStatistics(STAT_EXPECTED_PAYOFF));
    PST_AppendOptCsv(fileName, header, line);
    return TesterStatistics(STAT_PROFIT_FACTOR);
+  }
+
+//+------------------------------------------------------------------+
+// Latido, interruptores y cierre pedido desde la app (cada PST_CONTROL_SEG).
+void OnTimer()
+  {
+   PST_Control_OnTimer(trade);
   }
