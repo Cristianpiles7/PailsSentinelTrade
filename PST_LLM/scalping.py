@@ -408,9 +408,57 @@ def calcular(mt5, symbol, lado, snap, cfg, sl_atr, tp_r, cuenta, setup=None):
             "digits": info.digits}, None
 
 
+# Rupturas (2026-12-11): en 178 entradas frenadas las rupturas dieron -0,23 R de media y 26 % de aciertos, el peor
+# setup. Con cfg["rupturas"] = "a_favor" (defecto) solo se permiten si M15 y H1 van en el mismo sentido que la
+# entrada; "ninguna" las prohibe y "todas" deja el comportamiento anterior. Las frenadas siguen como sombras.
+MODOS_RUPTURA = ("a_favor", "ninguna", "todas")
+TF_TENDENCIA = ("M15", "H1")
+
+
+def tendencia_de_cierres(c):
+    """'alcista' si cierre > EMA20 > EMA50, 'bajista' si cierre < EMA20 < EMA50, si no 'lateral'.
+    c = cierres de velas CERRADAS, la ultima la mas reciente (hacen falta al menos 60)."""
+    c = np.asarray(c, dtype=float)
+    if len(c) < 60:
+        return None
+    e20, e50 = lt.ema(c, 20)[-1], lt.ema(c, 50)[-1]
+    if c[-1] > e20 > e50:
+        return "alcista"
+    if c[-1] < e20 < e50:
+        return "bajista"
+    return "lateral"
+
+
+def tendencias(mt5, symbol):
+    """{tf: tendencia} de M15 y H1 con velas cerradas (la vela en formacion no cuenta)."""
+    out = {}
+    for tf in TF_TENDENCIA:
+        r = mt5.copy_rates_from_pos(symbol, getattr(mt5, f"TIMEFRAME_{tf}"), 1, 120)
+        out[tf] = tendencia_de_cierres(r["close"]) if r is not None and len(r) >= 60 else None
+    return out
+
+
+def motivo_ruptura(modo, setup, lado, tend):
+    """None si la entrada puede seguir; si no, el motivo por el que se frena. tend = {tf: tendencia}."""
+    if setup != "breakout" or modo == "todas":
+        return None
+    if modo == "ninguna":
+        return "rupturas desactivadas en scalping"
+    quiere = "alcista" if lado == "buy" else "bajista"
+    contra = [f"{tf} {tend.get(tf) or 'sin datos'}" for tf in TF_TENDENCIA if tend.get(tf) != quiere]
+    if contra:
+        return f"ruptura {lado} sin tendencia a favor ({', '.join(contra)})"
+    return None
+
+
 def abrir(mt5, con, cfg, symbol, d, snap, cuenta, origen="mercado"):
     if len(abiertas(con)) >= cfg["max_abiertas"]:
         return False, f"tope de {cfg['max_abiertas']} operaciones abiertas"
+    modo = cfg.get("rupturas", "a_favor")
+    if d.get("setup") == "breakout" and modo != "todas":
+        motivo = motivo_ruptura(modo, d.get("setup"), d.get("action"), tendencias(mt5, symbol))
+        if motivo:
+            return False, motivo
     if r_del_dia(con) <= -cfg["max_perdida_dia_r"]:
         return False, f"parada del dia: {r_del_dia(con):.2f} R"
     confianza = d.get("confidence")

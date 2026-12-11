@@ -113,7 +113,11 @@ ESQUEMA = [
     dict(clave="max_abiertas", estrategia="scalping", tipo="int", defecto=2, min=1, max=5,
          grupo="Limites", etiqueta="Operaciones abiertas", ayuda="A la vez, en todos los simbolos de scalping",
          espejo=("llm_scalping.json", "max_abiertas")),
-    dict(clave="max_perdida_dia_r", estrategia="scalping", tipo="float", defecto=3.0, min=0.5, max=20, paso=0.5,
+    dict(clave="rupturas", estrategia="scalping", tipo="enum", opciones=("a_favor", "ninguna", "todas"),
+         defecto="a_favor", grupo="Entrada", etiqueta="Rupturas (breakout)",
+         ayuda="a_favor = solo si M15 y H1 van en el sentido de la entrada; ninguna = prohibidas; todas = sin filtro",
+         espejo=("llm_scalping.json", "rupturas")),
+    dict(clave="max_perdida_dia_r", estrategia="scalping", tipo="float", defecto=2.0, min=0.5, max=20, paso=0.5,
          grupo="Limites", etiqueta="Parada diaria (R)", ayuda="Si el dia suma esta perdida en R, no se abre nada mas",
          espejo=("llm_scalping.json", "max_perdida_dia_r")),
 
@@ -129,6 +133,12 @@ ESQUEMA = [
          grupo="Riesgo", etiqueta="Riesgo por operacion (todos, % de equity)", ayuda="Al guardar, los simbolos con riesgo propio usan este"),
     dict(clave="live", estrategia="flota", tipo="bool", defecto=False, ambitos=("estrategia",),
          grupo="Estado", etiqueta="Ordenes reales (todos, solo cuenta DEMO)", ayuda="Apagado = simulacion"),
+    dict(clave="max_perdida_dia_r", estrategia="flota", tipo="float", defecto=2.0, min=0, max=20, paso=0.5,
+         ambitos=("estrategia",), grupo="Limites", etiqueta="Parada diaria por agente (R)",
+         ayuda="Si un agente suma hoy esta perdida en R (realizado + flotante), no abre nada mas. 0 = sin tope"),
+    dict(clave="max_perdida_flota_dia_r", estrategia="flota", tipo="float", defecto=4.0, min=0, max=40, paso=0.5,
+         ambitos=("estrategia",), grupo="Limites", etiqueta="Parada diaria de la flota (R)",
+         ayuda="Si todos los agentes suman hoy esta perdida en R, ninguno abre nada mas. 0 = sin tope"),
 
     # --- Flota (por simbolo: cada agente tiene su fichero llm_trader_<nombre>.json) ---
     dict(clave="model", estrategia="flota", tipo="enum", opciones=MODELOS, defecto="haiku", simbolo=True,

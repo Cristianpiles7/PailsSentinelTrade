@@ -25,6 +25,7 @@ if _LLM not in sys.path:
     sys.path.insert(0, _LLM)
 
 import calendario     # noqa: E402  (PST_LLM/calendario.py)
+import marcador         # noqa: E402  (PST_LLM/marcador.py)
 import registro         # noqa: E402  (PST_LLM/registro.py)
 import scalping_config  # noqa: E402  (PST_LLM/scalping_config.py)
 import universo         # noqa: E402
@@ -206,6 +207,14 @@ async def cambiar_estrategia_simbolo(symbol: str, body: EstrategiaRequest):
         return await asyncio.to_thread(registro.fijar_estrategia, symbol, body.estrategia)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+
+@router.get("/api/llm/marcador")
+async def leer_marcador(dias: int = 30, por: str = "agente"):
+    """R por agente, setup, hora o simbolo frente a la entrada tonta (PST_LLM/marcador.py). Solo lectura."""
+    if por not in marcador.POR:
+        raise HTTPException(status_code=400, detail=f"por debe ser uno de {', '.join(marcador.POR)}")
+    return await asyncio.to_thread(marcador.marcador, max(1, min(int(dias), 365)), por)
 
 
 @router.get("/api/llm/scalping")

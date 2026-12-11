@@ -24,7 +24,7 @@ DEFECTO = {
     "riesgo_por_simbolo": {},       # {simbolo: %} de equity por operacion, por simbolo de scalping
     "max_hold_min": 20,             # tiempo maximo dentro de la operacion; despues se cierra
     "max_abiertas": 2,              # operaciones simultaneas, en todos los simbolos del scalping
-    "max_perdida_dia_r": 3.0,       # si el dia suma -R, no se abre nada mas
+    "max_perdida_dia_r": 2.0,       # si el dia suma -R, no se abre nada mas (2 R desde 2026-12-11)
     "sl_atr": [1.0, 2.0],           # stop en ATR de M1, rango que puede elegir el modelo
     "tp_r": [2.0, 3.0],             # objetivo en R de los setups de tendencia (minimo 2: con 1,5 el acierto necesario era 40 %, y se acierta 25-33 %)
     "tp_r_reversion": [1.2, 2.0],   # objetivo en R de reversion y rechazo_nivel: en rango el recorrido es corto (necesita mas acierto)
@@ -41,6 +41,7 @@ DEFECTO = {
     "orden_max_dist_atr": 3.0,      # una orden pendiente no puede estar a mas de esto (ATR de M1) del precio
     "max_perdidas_seguidas": 3,     # tras tantas perdidas seguidas en un simbolo, no se entra en el ese dia. 0 = sin tope
     "bloquear_misma_direccion": True,  # no abrir el mismo sentido en dos simbolos a la vez (los indices se mueven juntos)
+    "rupturas": "a_favor",          # breakout: a_favor = solo con M15 y H1 a favor (2026-12-11) | ninguna | todas
 }
 
 # Claves editables desde la app y su rango. Lo que no esta aqui no se puede cambiar desde la API.
@@ -53,16 +54,40 @@ MODELOS = ("haiku", "sonnet", "opus")
 ESFUERZOS = ("low", "medium", "high")
 
 
+# Migraciones del JSON: valores por defecto que cambiaron y que el fichero guardaba con el valor antiguo.
+# (clave, valor_antiguo, valor_nuevo). Solo se cambia si el fichero tiene exactamente el antiguo; lo guardado
+# desde la app vive en la BBDD (config_store) y manda igualmente por encima.
+MIGRACIONES = {1: [("max_perdida_dia_r", 3.0, 2.0)]}       # 1: parada diaria del scalping a 2 R (2026-12-11)
+VERSION_JSON = max(MIGRACIONES)
+
+
+def migrar(datos):
+    """Aplica las migraciones pendientes a un dict leido del JSON. Devuelve True si cambio algo."""
+    version = int(datos.get("_version", 0) or 0)
+    if version >= VERSION_JSON:
+        return False
+    for v in sorted(MIGRACIONES):
+        if v > version:
+            for clave, antiguo, nuevo in MIGRACIONES[v]:
+                if datos.get(clave) == antiguo:
+                    datos[clave] = nuevo
+    datos["_version"] = VERSION_JSON
+    return True
+
+
 def leer():
     """Config efectiva: JSON sobre los por defecto y, por encima, lo guardado en la BBDD (config_store).
     Sin fichero, lo crea con los por defecto."""
     cfg = dict(DEFECTO)
     try:
         if CONFIG_FILE.is_file():
-            cfg.update(json.loads(CONFIG_FILE.read_text(encoding="utf-8-sig")))
+            datos = json.loads(CONFIG_FILE.read_text(encoding="utf-8-sig"))
+            if migrar(datos):
+                CONFIG_FILE.write_text(json.dumps(datos, indent=2), encoding="utf-8")
+            cfg.update(datos)
         else:
             DATA.mkdir(parents=True, exist_ok=True)
-            CONFIG_FILE.write_text(json.dumps(DEFECTO, indent=2), encoding="utf-8")
+            CONFIG_FILE.write_text(json.dumps(dict(DEFECTO, _version=VERSION_JSON), indent=2), encoding="utf-8")
     except Exception as e:
         print(f"[scalping] config ilegible, uso la de por defecto: {e}", flush=True)
     cfg.update(config_store.overlay("scalping"))
