@@ -24,6 +24,9 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+# Raiz del repo, para PST_Core.config (registro.central): con PST_DATA_ROOT fuera del repo no esta en el path.
+if str(Path(__file__).resolve().parents[1]) not in sys.path:
+    sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
 import registro                                               # noqa: E402
 
 DATA = registro.DATA

@@ -58,5 +58,21 @@ class MotivoRuptura(unittest.TestCase):
         self.assertEqual(scalping_config.DEFECTO["max_perdida_dia_r"], 2.0)
 
 
+
+class MigracionJson(unittest.TestCase):
+    def test_parada_3_pasa_a_2_una_vez(self):
+        d = {"max_perdida_dia_r": 3.0}
+        self.assertTrue(scalping_config.migrar(d))
+        self.assertEqual(d["max_perdida_dia_r"], 2.0)
+        d["max_perdida_dia_r"] = 3.0                      # puesto otra vez a mano: ya no se toca
+        self.assertFalse(scalping_config.migrar(d))
+        self.assertEqual(d["max_perdida_dia_r"], 3.0)
+
+    def test_otro_valor_se_respeta(self):
+        d = {"max_perdida_dia_r": 5.0}
+        scalping_config.migrar(d)
+        self.assertEqual(d["max_perdida_dia_r"], 5.0)
+
+
 if __name__ == "__main__":
     unittest.main()

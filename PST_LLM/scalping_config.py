@@ -54,16 +54,40 @@ MODELOS = ("haiku", "sonnet", "opus")
 ESFUERZOS = ("low", "medium", "high")
 
 
+# Migraciones del JSON: valores por defecto que cambiaron y que el fichero guardaba con el valor antiguo.
+# (clave, valor_antiguo, valor_nuevo). Solo se cambia si el fichero tiene exactamente el antiguo; lo guardado
+# desde la app vive en la BBDD (config_store) y manda igualmente por encima.
+MIGRACIONES = {1: [("max_perdida_dia_r", 3.0, 2.0)]}       # 1: parada diaria del scalping a 2 R (2026-12-11)
+VERSION_JSON = max(MIGRACIONES)
+
+
+def migrar(datos):
+    """Aplica las migraciones pendientes a un dict leido del JSON. Devuelve True si cambio algo."""
+    version = int(datos.get("_version", 0) or 0)
+    if version >= VERSION_JSON:
+        return False
+    for v in sorted(MIGRACIONES):
+        if v > version:
+            for clave, antiguo, nuevo in MIGRACIONES[v]:
+                if datos.get(clave) == antiguo:
+                    datos[clave] = nuevo
+    datos["_version"] = VERSION_JSON
+    return True
+
+
 def leer():
     """Config efectiva: JSON sobre los por defecto y, por encima, lo guardado en la BBDD (config_store).
     Sin fichero, lo crea con los por defecto."""
     cfg = dict(DEFECTO)
     try:
         if CONFIG_FILE.is_file():
-            cfg.update(json.loads(CONFIG_FILE.read_text(encoding="utf-8-sig")))
+            datos = json.loads(CONFIG_FILE.read_text(encoding="utf-8-sig"))
+            if migrar(datos):
+                CONFIG_FILE.write_text(json.dumps(datos, indent=2), encoding="utf-8")
+            cfg.update(datos)
         else:
             DATA.mkdir(parents=True, exist_ok=True)
-            CONFIG_FILE.write_text(json.dumps(DEFECTO, indent=2), encoding="utf-8")
+            CONFIG_FILE.write_text(json.dumps(dict(DEFECTO, _version=VERSION_JSON), indent=2), encoding="utf-8")
     except Exception as e:
         print(f"[scalping] config ilegible, uso la de por defecto: {e}", flush=True)
     cfg.update(config_store.overlay("scalping"))
