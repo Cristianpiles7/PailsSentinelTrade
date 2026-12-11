@@ -1,0 +1,27 @@
+{
+ "familia": "tendencia",
+ "origen": "laboratorio",
+ "estrategia": "TrendFollowing",
+ "fuente": "Laboratorio/eas/LAB_MomentumSerie.mq5",
+ "tf": "H4",
+ "modelo": 1,
+ "deposito": 10000,
+ "apalancamiento": 100,
+ "modo": "fijo",
+ "inputs": {},
+ "is_desde": "2022-01-01",
+ "wfo": {
+  "ventanas": 6,
+  "meses_is": 12,
+  "meses_oos": 3
+ },
+ "umbrales": {
+  "pf_min": 1.05,
+  "ops_min": 30,
+  "eficiencia_min": 0.5,
+  "mc_dd95_max_pct": 10
+ },
+ "simbolo": "AVAUSD",
+ "id": "noche_momento_h4_resto_avausd_h4_v1",
+ "texto_previo": "Tanda automática (modo FIJO, parámetros de fábrica de la cola, sin optimizar). El momento H4 es apto y robusto en DOGE y SOL: probado igual en las cripto y metales que faltaban. Criba: AVAUSD neto 418 €, PF 1.1, 242 ops, p90 azar -1214 €."
+}
