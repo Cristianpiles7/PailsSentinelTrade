@@ -58,6 +58,7 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-corr", type=float, default=0.5)
+    ap.add_argument("--excluir", default="", help="ids que no entran (frágiles, en observación...)")
     ap.add_argument("--semanal", action="store_true", help="correlación con P&L semanal (mejor para operaciones de varios días)")
     ap.add_argument("--obligatorias", default="", help="ids que entran sí o sí (EAs ya creados)")
     a = ap.parse_args()
@@ -97,7 +98,7 @@ def main() -> None:
     elegidas = list(obligatorias)
     print("\nselección (corr < %.2f con todas las elegidas):" % a.max_corr)
     for hid in sorted(info, key=lambda h: -info[h]["ratio"]):
-        if hid in elegidas or info[hid]["neto"] <= 0:
+        if hid in elegidas or info[hid]["neto"] <= 0 or hid in a.excluir.split(","):
             continue
         cs = {e: corr(sc[hid], sc[e], dc) for e in elegidas}
         peor = max(cs.items(), key=lambda kv: kv[1], default=(None, 0.0))
